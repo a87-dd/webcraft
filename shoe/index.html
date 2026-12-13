@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صمم حذاء خطوة</title>
+<meta name="claude:search" content="صفحة هبوط تجريبية لمتجر أحذية رياضية وهمي اسمه خطوة، فيها حذاء ثلاثي الأبعاد واقعي يدوره الزائر ويغير لونه ويختار مقاسه ويضيفه للسلة، مع نقاط تشرح مميزات الحذاء. استوديو رمادي فاتح مع أسود ولون متغير حسب الحذاء. تشبه أدوات تخصيص المنتجات في متاجر الأحذية العالمية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ecebe8;--ink:#121212;--mut:#66645f;--acc:#1569a8;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:800}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:16px}
+.logo{font-weight:800;font-size:26px;letter-spacing:0}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;color:var(--mut)}
+.cart{display:flex;align-items:center;gap:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.cart b{background:var(--acc);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;transition:background .4s}
+@media(max-width:700px){nav ul{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:24px;align-items:stretch;padding-bottom:48px}
+#stage{position:relative;height:min(78vh,720px);min-height:420px;border-radius:32px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#ffffff 0%,#e4e2de 70%)}
+#stage canvas{display:block;width:100%!important;height:100%!important;cursor:grab;touch-action:pan-y}
+#stage canvas:active{cursor:grabbing}
+.big{position:absolute;inset-inline:0;top:6%;text-align:center;font-weight:800;font-size:clamp(90px,17vw,240px);line-height:.8;color:var(--acc);opacity:.12;pointer-events:none;transition:color .5s;white-space:nowrap}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px}
+.pin{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .3s}
+.pin span{display:flex;align-items:center;gap:8px;transform:translate(-12px,-12px);white-space:nowrap;font-size:14px;font-weight:600}
+.pin i{width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.45),0 2px 10px #0003;display:grid;place-items:center}
+.pin i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pin em{font-style:normal;background:#fff;border-radius:999px;padding:4px 12px;box-shadow:0 2px 10px #0002}
+.tip{position:absolute;bottom:18px;inset-inline-start:22px;color:var(--mut);font-size:14px}
+.panel{background:var(--card);border-radius:32px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:22px}
+.panel small{color:var(--mut);font-size:14px}
+.panel h1{font-size:clamp(34px,3.4vw,46px);margin-top:6px}
+.price{display:flex;align-items:baseline;gap:10px}
+.price b{font-size:32px}
+.price s{color:var(--mut)}
+.lbl{font-size:15px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.lbl span{color:var(--mut);font-weight:400}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw button{width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;padding:0;position:relative;box-shadow:inset 0 0 0 1px #0002}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.sz{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.sz button{border:1px solid #d6d4cf;background:#fff;border-radius:12px;min-height:48px;cursor:pointer}
+.sz button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.add{border:0;background:var(--acc);color:#fff;border-radius:999px;min-height:56px;font-weight:600;font-size:17px;cursor:pointer;transition:background .5s}
+.ship{display:flex;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin:0;padding:0;list-style:none}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;transition:transform .35s;z-index:9}
+#toast.on{transform:translate(-50%,0)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}#stage{height:62vh}}
+</style>
+<header class="wrap"><nav><span class="logo">خطوة</span><ul><li>رجالي</li><li>نسائي</li><li>جري</li><li>جديدنا</li></ul><button class="cart" type="button" id="cartb">السلة <b id="cn">٠</b></button></nav></header>
+<main class="wrap hero">
+<div id="stage"><div class="big" id="big">RUN</div><div id="load">جاري تحميل المجسم</div><span class="tip">اسحب للتدوير، والعجلة للتقريب</span></div>
+<div class="panel">
+<div><small>جري يومي، رجالي ونسائي</small><h1>خطوة رَن ١</h1></div>
+<div class="price"><b>٤٤٩ ر.س</b><s>٥٩٩ ر.س</s></div>
+<div><div class="lbl">اللون <span id="vn"></span></div><div class="sw" id="sw" role="group" aria-label="اللون"></div></div>
+<div><div class="lbl">المقاس <span>مقاسات أوروبية</span></div><div class="sz" id="sz" role="group" aria-label="المقاس"></div></div>
+<button class="add" type="button" id="add">أضف للسلة</button>
+<ul class="ship"><li>توصيل مجاني فوق ٢٠٠ ر.س</li><li>تبديل المقاس خلال ٣٠ يوم</li></ul>
+<small>منتج وأسعار تجريبية للعرض</small>
+</div>
+</main>
+
+<style>
+.feat{background:var(--ink);color:#fff;padding-block:clamp(56px,8vw,110px)}
+.feat h2{font-size:clamp(34px,4.5vw,56px);max-width:16ch;margin-bottom:44px}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#ffffff1f}
+.fg div{background:var(--ink);padding:28px 24px}
+.fg b{display:block;font-size:clamp(44px,5vw,68px);font-weight:800;color:var(--acc);line-height:1;transition:color .5s;filter:brightness(1.4)}
+.fg h3{font-size:20px;margin:14px 0 6px}
+.fg p{margin:0;color:#bdbbb5}
+@media(max-width:760px){.fg{grid-template-columns:1fr}}
+footer{padding-block:26px;color:var(--mut);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="feat"><div class="wrap">
+<h2>خفيف لدرجة تنسى إنك لابسه</h2>
+<div class="fg">
+<div><b>٢٤٠ غ</b><h3>وزن الفردة</h3><p>أخف بثلث من أحذية الجري التقليدية.</p></div>
+<div><b>١٢ مم</b><h3>فوم يرجّع الطاقة</h3><p>نعل يمتص الصدمة ويدفعك مع كل خطوة.</p></div>
+<div><b>٣٦٠°</b><h3>شبك يتنفس</h3><p>قماش منسوج يخلي رجلك باردة حتى في صيف الرياض.</p></div>
+</div></div></section>
+<footer><div class="wrap"><span>موقع تجريبي من تصميم <a href="../" style="color:inherit;font-weight:600">ويب كرافت</a>. البراند والأسعار للعرض فقط.</span><span>مجسم الحذاء: Shopify، رخصة CC BY 4.0</span></div></footer>
+<div id="toast" role="status"></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function makeR(el,o={}){const R=new THREE.WebGLRenderer({antialias:true,alpha:o.alpha!==false,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:1.25));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=o.exposure||1;if(o.shadows){R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap}el.appendChild(R.domElement);return R}
+function envOf(R,S,b){const p=new THREE.PMREMGenerator(R);const t=p.fromScene(new RoomEnvironment(),b??.04).texture;S.environment=t;return t}
+function blob(size,op,col){op=op??.5;col=col||'0,0,0';const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,`rgba(${col},${op})`);g.addColorStop(.35,`rgba(${col},${op*.55})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(0,0,256,256);const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,toneMapped:false}));m.rotation.x=-Math.PI/2;m.renderOrder=-1;return m}
+async function loadGLB(url,onP){const r=await fetch(url);if(!r.ok)throw new Error('http '+r.status);const tot=+r.headers.get('content-length')||0;let txt;
+if(r.body&&r.body.getReader){const rd=r.body.getReader(),parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onP&&onP(tot?got/tot:null,got)}const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}txt=new TextDecoder().decode(all)}else txt=await r.text();
+const bin=atob(txt.trim()),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+return await new Promise((res,rej)=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(u.buffer,'',res,rej))}
+async function selV(g,name){const vs=g.parser.json.extensions?.KHR_materials_variants?.variants;if(!vs)return;const vi=vs.map(v=>v.name).indexOf(name),jobs=[];g.scene.traverse(o=>{if(!o.isMesh)return;if(!o.userData.orig)o.userData.orig=o.material;const ex=o.userData.gltfExtensions?.KHR_materials_variants;if(!ex)return;const m=ex.mappings.find(m=>m.variants.includes(vi));jobs.push((m?g.parser.getDependency('material',m.material):Promise.resolve(o.userData.orig)).then(mat=>{o.material=mat;g.parser.assignFinalMaterial(o)}))});await Promise.all(jobs)}
+function fit(R,cam,el,cb){const f=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cb&&cb(w,h)};const ro=new ResizeObserver(f);ro.observe(el);f()}
+function normalize(obj,size){const b=new THREE.Box3().setFromObject(obj),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());const k=size/Math.max(s.x,s.y,s.z);obj.scale.multiplyScalar(k);obj.position.sub(c.multiplyScalar(k));obj.updateMatrixWorld(true);const b2=new THREE.Box3().setFromObject(obj);obj.position.y-=b2.min.y;obj.updateMatrixWorld(true);return new THREE.Box3().setFromObject(obj)}
+function prog(el){return(p,b)=>{if(!el)return;el.textContent=p!=null?`جاري تحميل المجسم ${Math.round(p*100).toLocaleString('ar-SA')}٪`:`جاري التحميل ${(b/1e6).toFixed(1)} م.ب`}}
+function pins(cam,el,list){const v=new THREE.Vector3(),d=new THREE.Vector3();return()=>{const w=el.clientWidth,h=el.clientHeight;for(const p of list){v.copy(p.at).project(cam);d.copy(cam.position).sub(p.at).normalize();const vis=!p.n||d.dot(p.n)>.1;p.el.style.transform=`translate(${(v.x*.5+.5)*w}px,${(-v.y*.5+.5)*h}px)`;p.el.style.opacity=vis&&v.z<1?1:0}}}
+
+let VIS=true;{const io=new IntersectionObserver(es=>{VIS=es.some(e=>e.isIntersecting)});requestAnimationFrame(()=>document.querySelectorAll('canvas').forEach(c=>io.observe(c)))}
+const live=()=>VIS&&!document.hidden;
+{let tb=document.getElementById('toast');if(!tb){tb=document.createElement('div');tb.id='toast';tb.setAttribute('role','status');document.body.appendChild(tb)}
+const st=document.createElement('style');st.textContent='#wcb{position:fixed;bottom:16px;inset-inline-end:16px;z-index:98;display:inline-flex;align-items:center;gap:8px;background:#1a2cff;color:#fff!important;text-decoration:none;font:600 13px/1 Alexandria,Tahoma,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 6px 20px #1a2cff55}#wcb i{width:8px;height:8px;border-radius:50%;background:#fff}#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140px);background:#111;color:#fff;padding:14px 22px;border-radius:999px;transition:transform .35s;z-index:99;max-width:calc(100% - 32px);text-align:center;font-size:15px}#toast.on{transform:translate(-50%,0)}';document.head.appendChild(st);
+{const b=document.createElement('a');b.id='wcb';b.href='../';b.innerHTML='<i></i>صمم موقعك مع ويب كرافت';document.body.appendChild(b)}
+let tt;window.toast=m=>{tb.textContent=m;tb.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>tb.classList.remove('on'),2800)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"],a.demo');if(!a)return;e.preventDefault();if(a.classList.contains('demo')){toast(a.dataset.msg||'في موقعك الحقيقي، هالزر يفتح واتساب متجرك مباشرة');return}const id=a.getAttribute('href').slice(1),t=id&&document.getElementById(id);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})})}
+
+const V=[{k:'midnight',n:'أزرق ليلي',c:'#1569a8',w:'RUN'},{k:'beach',n:'وردي شاطئ',c:'#c98f93',w:'SOFT'},{k:'street',n:'أسود ستريت',c:'#e2394a',w:'CITY'}];
+const SZ=[40,41,42,43,44,45];
+const sw=document.getElementById('sw'),sz=document.getElementById('sz'),vn=document.getElementById('vn'),big=document.getElementById('big');
+sw.innerHTML=V.map((v,i)=>`<button type="button" id="v${i}" aria-label="${v.n}" aria-pressed="${i==0}" style="background:${v.c}"></button>`).join('');
+sz.innerHTML=SZ.map((s,i)=>`<button type="button" id="z${s}" aria-pressed="${s==42}">${s.toLocaleString('ar-SA')}</button>`).join('');
+vn.textContent=V[0].n;
+let size=42,cart=0,gltf=null,vi=0;
+sz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=+b.id.slice(1);sz.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b))});
+const toast=document.getElementById('toast');let tt;
+document.getElementById('add').addEventListener('click',()=>{cart++;document.getElementById('cn').textContent=cart.toLocaleString('ar-SA');toast.textContent=`انضاف للسلة: خطوة رَن ١، ${V[vi].n}، مقاس ${size.toLocaleString('ar-SA')}`;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)});
+const setAcc=i=>{document.documentElement.style.setProperty('--acc',V[i].c);big.textContent=V[i].w;vn.textContent=V[i].n};
+const st=document.getElementById('stage'),load=document.getElementById('load');
+const R=makeR(st,{exposure:1.05});const S=new THREE.Scene();envOf(R,S,.03);
+const cam=new THREE.PerspectiveCamera(30,1,.05,50);cam.position.set(2.2,1.05,2.6);
+const ctl=new OrbitControls(cam,R.domElement);ctl.target.set(0,.32,0);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=1.6;ctl.maxDistance=4.5;ctl.maxPolarAngle=1.52;ctl.autoRotate=!RM;ctl.autoRotateSpeed=1.4;
+R.domElement.addEventListener('pointerdown',()=>{ctl.autoRotate=false});
+const key=new THREE.DirectionalLight(0xffffff,1.2);key.position.set(2,4,3);S.add(key);
+const sh=blob(1.9,.3);S.add(sh);
+fit(R,cam,st,(w)=>{cam.fov=w<600?40:30;cam.updateProjectionMatrix()});
+const pinsDef=[['نعل فوم ١٢ مم'],['شبك منسوج يتنفس'],['رباط مقوّى']].map(t=>{const e=document.createElement('div');e.className='pin';e.innerHTML=`<span><i></i><em>${t[0]}</em></span>`;st.appendChild(e);return{el:e,at:new THREE.Vector3(),n:null}});
+let upd=()=>{};
+const sel=async i=>{vi=i;setAcc(i);sw.querySelectorAll('button').forEach((q,k)=>q.setAttribute('aria-pressed',k==i));if(gltf)await selV(gltf,V[i].k)};
+sw.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(+b.id.slice(1))});
+try{
+gltf=await loadGLB('shoe.txt',prog(load));
+const m=gltf.scene;m.rotation.y=-.35;const bb=normalize(m,1.55);S.add(m);load.remove();
+const s=bb.getSize(new THREE.Vector3()),c=bb.getCenter(new THREE.Vector3());
+const lx=s.x>s.z;const L=lx?s.x:s.z,Wd=lx?s.z:s.x;
+const P=(a,y,b)=>lx?new THREE.Vector3(c.x+a,y,c.z+b):new THREE.Vector3(c.x+b,y,c.z+a);
+pinsDef[0].at=P(L*.18,s.y*.1,Wd*.5);pinsDef[0].n=P(0,0,1).sub(P(0,0,0)).normalize();
+pinsDef[1].at=P(-L*.05,s.y*.5,Wd*.48);pinsDef[1].n=pinsDef[0].n.clone();
+pinsDef[2].at=P(L*.08,s.y*.86,0);
+upd=pins(cam,st,pinsDef);
+await sel(0);
+}catch(e){load.textContent='تعذر تحميل المجسم'}
+R.setAnimationLoop(()=>{if(!live())return;ctl.update();upd();R.render(S,cam)});
+</script>
+</body>
+</html>

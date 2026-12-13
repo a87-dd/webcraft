@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ساعات ميقات</title>
+<meta name="claude:search" content="صفحة هبوط تجريبية لبراند ساعات رياضية وهمي اسمه ميقات تريك. ساعة ثلاثية الأبعاد واقعية فيها نقاط مرقمة، يضغط الزائر على أي نقطة فتقرب الكاميرا على التفصيلة وتشرحها: الشاشة والأزرار والإطار والسوار. زيتوني غامق مع رملي وأخضر. تشبه صفحات استكشاف المنتجات التقنية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1f221a;--deep:#14160f;--ink:#efe6d2;--mut:#aaa58f;--acc:#86c9a2;--card:#2a2e23}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:700}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.logo{font-weight:700;font-size:24px}.logo span{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:var(--deep);border-radius:999px;padding:12px 24px;min-height:48px;text-decoration:none;font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:20px;padding-bottom:56px}
+#stage{position:relative;height:min(80vh,740px);min-height:440px;border-radius:30px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#34392b 0%,#191b14 75%)}
+#stage canvas{display:block;width:100%!important;height:100%!important;cursor:grab;touch-action:pan-y}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
+.pin{position:absolute;left:0;top:0;transition:opacity .3s}
+.pin button{transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:0;background:var(--ink);color:var(--deep);font-weight:700;cursor:pointer;box-shadow:0 0 0 7px rgba(239,230,210,.22)}
+.pin button[aria-pressed=true]{background:var(--acc);box-shadow:0 0 0 7px rgba(134,201,162,.3)}
+.tip{position:absolute;bottom:16px;inset-inline-start:20px;color:var(--mut);font-size:14px;pointer-events:none}
+.side{display:flex;flex-direction:column;gap:16px}
+.side h1{font-size:clamp(36px,3.6vw,52px)}
+.side>p{color:var(--mut);margin:0}
+.list{display:flex;flex-direction:column;gap:8px}
+.list button{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;text-align:start;background:var(--card);border:1px solid transparent;border-radius:18px;padding:14px;cursor:pointer;min-height:56px}
+.list button[aria-pressed=true]{border-color:var(--acc);background:#323829}
+.list i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--deep);font-weight:700}
+.list button[aria-pressed=true] i{background:var(--acc)}
+.list b{display:block;font-weight:600}
+.list span span{display:block;color:var(--mut);font-size:14px;max-height:0;overflow:hidden;transition:max-height .35s}
+.list button[aria-pressed=true] span span{max-height:90px}
+.reset{align-self:flex-start;background:none;border:1px solid #4a4f3f;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;color:var(--mut)}
+.buy{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #3a3e31;padding-top:16px}
+.buy b{font-size:28px}
+.buy small{display:block;color:var(--mut);font-size:13px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}#stage{height:58vh;min-height:380px}}
+</style>
+<header class="wrap"><nav><span class="logo">ميقات <span>تريك</span></span><a class="btn demo" href="#">احجز ساعتك</a></nav></header>
+<main class="wrap hero">
+<div id="stage"><div id="load">جاري تحميل المجسم</div><span class="tip">اضغط على الأرقام، أو اسحب للتدوير</span></div>
+<div class="side">
+<h1>اكتشفها قطعة قطعة</h1>
+<p>ساعة رياضية مصممة للبر والرحلات. اضغط على أي ميزة وشوفها عن قرب.</p>
+<div class="list" id="list"></div>
+<button class="reset" type="button" id="reset">عرض الساعة كاملة</button>
+<div class="buy"><div><b>١,٢٤٩ ر.س</b><small>سعر تجريبي للعرض</small></div><a class="btn demo" href="#">اطلب عبر واتساب</a></div>
+</div>
+</main>
+<style>footer{background:var(--deep);color:var(--mut);padding-block:24px;font-size:13px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}</style>
+<footer><div class="wrap"><span>موقع تجريبي من تصميم <a href="../" style="color:inherit;font-weight:600">ويب كرافت</a>. البراند والأسعار للعرض فقط.</span><span>مجسم الساعة: Eric Chadwick عن graphiccompressor، رخصة CC BY 4.0</span></div></footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function makeR(el,o={}){const R=new THREE.WebGLRenderer({antialias:true,alpha:o.alpha!==false,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:1.25));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=o.exposure||1;if(o.shadows){R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap}el.appendChild(R.domElement);return R}
+function envOf(R,S,b){const p=new THREE.PMREMGenerator(R);const t=p.fromScene(new RoomEnvironment(),b??.04).texture;S.environment=t;return t}
+function blob(size,op,col){op=op??.5;col=col||'0,0,0';const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,`rgba(${col},${op})`);g.addColorStop(.35,`rgba(${col},${op*.55})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(0,0,256,256);const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,toneMapped:false}));m.rotation.x=-Math.PI/2;m.renderOrder=-1;return m}
+async function loadGLB(url,onP){const r=await fetch(url);if(!r.ok)throw new Error('http '+r.status);const tot=+r.headers.get('content-length')||0;let txt;
+if(r.body&&r.body.getReader){const rd=r.body.getReader(),parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onP&&onP(tot?got/tot:null,got)}const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}txt=new TextDecoder().decode(all)}else txt=await r.text();
+const bin=atob(txt.trim()),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+return await new Promise((res,rej)=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(u.buffer,'',res,rej))}
+async function selV(g,name){const vs=g.parser.json.extensions?.KHR_materials_variants?.variants;if(!vs)return;const vi=vs.map(v=>v.name).indexOf(name),jobs=[];g.scene.traverse(o=>{if(!o.isMesh)return;if(!o.userData.orig)o.userData.orig=o.material;const ex=o.userData.gltfExtensions?.KHR_materials_variants;if(!ex)return;const m=ex.mappings.find(m=>m.variants.includes(vi));jobs.push((m?g.parser.getDependency('material',m.material):Promise.resolve(o.userData.orig)).then(mat=>{o.material=mat;g.parser.assignFinalMaterial(o)}))});await Promise.all(jobs)}
+function fit(R,cam,el,cb){const f=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cb&&cb(w,h)};const ro=new ResizeObserver(f);ro.observe(el);f()}
+function normalize(obj,size){const b=new THREE.Box3().setFromObject(obj),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());const k=size/Math.max(s.x,s.y,s.z);obj.scale.multiplyScalar(k);obj.position.sub(c.multiplyScalar(k));obj.updateMatrixWorld(true);const b2=new THREE.Box3().setFromObject(obj);obj.position.y-=b2.min.y;obj.updateMatrixWorld(true);return new THREE.Box3().setFromObject(obj)}
+function prog(el){return(p,b)=>{if(!el)return;el.textContent=p!=null?`جاري تحميل المجسم ${Math.round(p*100).toLocaleString('ar-SA')}٪`:`جاري التحميل ${(b/1e6).toFixed(1)} م.ب`}}
+function pins(cam,el,list){const v=new THREE.Vector3(),d=new THREE.Vector3();return()=>{const w=el.clientWidth,h=el.clientHeight;for(const p of list){v.copy(p.at).project(cam);d.copy(cam.position).sub(p.at).normalize();const vis=!p.n||d.dot(p.n)>.1;p.el.style.transform=`translate(${(v.x*.5+.5)*w}px,${(-v.y*.5+.5)*h}px)`;p.el.style.opacity=vis&&v.z<1?1:0}}}
+
+let VIS=true;{const io=new IntersectionObserver(es=>{VIS=es.some(e=>e.isIntersecting)});requestAnimationFrame(()=>document.querySelectorAll('canvas').forEach(c=>io.observe(c)))}
+const live=()=>VIS&&!document.hidden;
+{let tb=document.getElementById('toast');if(!tb){tb=document.createElement('div');tb.id='toast';tb.setAttribute('role','status');document.body.appendChild(tb)}
+const st=document.createElement('style');st.textContent='#wcb{position:fixed;bottom:16px;inset-inline-end:16px;z-index:98;display:inline-flex;align-items:center;gap:8px;background:#1a2cff;color:#fff!important;text-decoration:none;font:600 13px/1 Alexandria,Tahoma,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 6px 20px #1a2cff55}#wcb i{width:8px;height:8px;border-radius:50%;background:#fff}#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140px);background:#111;color:#fff;padding:14px 22px;border-radius:999px;transition:transform .35s;z-index:99;max-width:calc(100% - 32px);text-align:center;font-size:15px}#toast.on{transform:translate(-50%,0)}';document.head.appendChild(st);
+{const b=document.createElement('a');b.id='wcb';b.href='../';b.innerHTML='<i></i>صمم موقعك مع ويب كرافت';document.body.appendChild(b)}
+let tt;window.toast=m=>{tb.textContent=m;tb.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>tb.classList.remove('on'),2800)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"],a.demo');if(!a)return;e.preventDefault();if(a.classList.contains('demo')){toast(a.dataset.msg||'في موقعك الحقيقي، هالزر يفتح واتساب متجرك مباشرة');return}const id=a.getAttribute('href').slice(1),t=id&&document.getElementById(id);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})})}
+
+const F=[{n:'شاشة مزدوجة',d:'عقارب للأناقة وشاشة رقمية بالتوقيت العالمي لـ ٤٨ مدينة، مع إضاءة ليلية.'},
+{n:'أزرار فولاذ محمية',d:'أزرار كبيرة تنضغط حتى وانت لابس قفازات، ومحمية من دخول الرمل.'},
+{n:'إطار ضد الصدمات',d:'إطار مطاطي مقوّى يتحمل السقوط من ١٠ أمتار، ومقاومة للماء حتى ٢٠٠ متر.'},
+{n:'سوار ألياف كربون',d:'خفيف ومرن، ما يتأثر بالعرق ولا بحرارة الصيف.'}];
+const ar=n=>n.toLocaleString('ar-SA');
+const list=document.getElementById('list');
+list.innerHTML=F.map((f,i)=>`<button type="button" id="f${i}" aria-pressed="false"><i>${ar(i+1)}</i><span><b>${f.n}</b><span>${f.d}</span></span></button>`).join('');
+const st=document.getElementById('stage'),load=document.getElementById('load');
+const R=makeR(st,{exposure:1.1});const S=new THREE.Scene();envOf(R,S,.03);
+const cam=new THREE.PerspectiveCamera(30,1,.02,60);cam.position.set(2.2,1,6);
+const ctl=new OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=1.2;ctl.maxDistance=8;
+const key=new THREE.DirectionalLight(0xfff2dc,2);key.position.set(-3,4,5);S.add(key);
+const rim=new THREE.DirectionalLight(0x86c9a2,2.2);rim.position.set(4,-1,-4);S.add(rim);
+let mob=false;fit(R,cam,st,w=>{mob=w<600;cam.fov=mob?40:30;cam.updateProjectionMatrix()});
+let views=[],home=null,goal=null,auto=!RM,sec=null,cur=-1;const pinL=[];let upd=()=>{};
+const pick=i=>{cur=i;list.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));pinL.forEach((p,k)=>p.el.firstChild.setAttribute('aria-pressed',k==i));goal=i<0?home:views[i];auto=false};
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.id.slice(1))});
+document.getElementById('reset').addEventListener('click',()=>{pick(-1);auto=!RM});
+ctl.addEventListener('start',()=>{goal=null;auto=false});
+try{
+const g=await loadGLB('watch.txt',prog(load));const m=g.scene;
+m.traverse(o=>{if(/Clasp|Backplate/.test(o.name))o.visible=false});
+await selV(g,'Commerce Green');
+const bb=normalize(m,2.6);const sz=bb.getSize(new THREE.Vector3());m.position.y-=sz.y/2;m.updateMatrixWorld(true);S.add(m);
+const bez=m.getObjectByName('Bezel_Frame')||m;const cb=new THREE.Box3().setFromObject(bez),c=cb.getCenter(new THREE.Vector3()),s=cb.getSize(new THREE.Vector3());
+const band=m.getObjectByName('Band_Carbon_Fiber')||m;const bnd=new THREE.Box3().setFromObject(band);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const P=[V(c.x-s.x*.12,c.y-s.y*.18,cb.max.z),V(cb.max.x,c.y+s.y*.05,c.z+s.z*.15),V(c.x-s.x*.42,c.y+s.y*.36,c.z+s.z*.4),V(c.x,bnd.min.y+(c.y-bnd.min.y)*.3,c.z-s.z*.3)];
+const k=s.x;
+views=[{t:P[0].clone(),p:P[0].clone().add(V(k*.25,k*.15,k*1.35))},{t:P[1].clone(),p:P[1].clone().add(V(k*1.4,k*.2,k*.5))},{t:P[2].clone(),p:P[2].clone().add(V(-k*.9,k*.7,k*1.0))},{t:P[3].clone(),p:P[3].clone().add(V(k*.4,-k*.6,k*1.8))}];
+home={t:c.clone(),p:c.clone().add(V(k*1.1,k*.45,k*3.6))};ctl.target.copy(home.t);cam.position.copy(home.p);
+F.forEach((f,i)=>{const e=document.createElement('div');e.className='pin';e.innerHTML=`<button type="button" aria-label="${f.n}" aria-pressed="false">${ar(i+1)}</button>`;e.firstChild.addEventListener('click',()=>pick(i));st.appendChild(e);pinL.push({el:e,at:P[i]})});
+upd=pins(cam,st,pinL);
+const face=m.getObjectByName('Watch_Face');if(face){const fc=new THREE.Box3().setFromObject(face).getCenter(new THREE.Vector3());const o=m.getObjectByName('Hand_Seconds');if(o){sec=new THREE.Group();sec.position.copy(fc);S.add(sec);sec.attach(o)}}
+load.remove();
+}catch(e){load.textContent='تعذر تحميل المجسم، حدّث الصفحة'}
+const clk=new THREE.Clock();
+R.setAnimationLoop(()=>{if(!live())return;const t=clk.getElapsedTime();
+if(goal){cam.position.lerp(goal.p,.07);ctl.target.lerp(goal.t,.07);if(cam.position.distanceTo(goal.p)<.003)goal=null}
+ctl.autoRotate=auto;ctl.autoRotateSpeed=.8;
+if(sec)sec.rotation.z=-Math.floor(t)/60*Math.PI*2;
+ctl.update();upd();R.render(S,cam)});
+</script>
+</body>
+</html>

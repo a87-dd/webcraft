@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أثاث دار</title>
+<meta name="claude:search" content="صفحة هبوط تجريبية لمتجر أثاث وهمي اسمه دار. غرفة ثلاثية الأبعاد فيها كنبة مخمل وكرسي واقعيين، والزائر يغير لون القماش ولون الجدار ويدور حول القطعة قبل الشراء. أبيض مع زيتوني ودرجات خشب. تشبه متاجر الأثاث اللي تعرض المنتج في غرفة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#1d1f17;--mut:#6c6e63;--acc:#4f5d2a;--soft:#f1f0ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Kufi Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2;font-weight:700}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:16px;gap:16px}
+.logo{font-weight:700;font-size:26px}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;color:var(--mut)}
+.nb{border:1px solid var(--ink);border-radius:999px;padding:8px 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:760px){nav ul{display:none}}
+.hero{position:relative;height:min(84vh,780px);min-height:560px;border-radius:28px;overflow:hidden;background:#e9e2d8}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%!important;height:100%!important;cursor:grab;touch-action:pan-y}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
+.ttl{position:absolute;top:28px;inset-inline-start:32px;max-width:420px;pointer-events:none}
+.ttl h1{font-size:clamp(32px,4vw,52px)}
+.ttl p{margin:8px 0 0;color:#4b4c43}
+.cfg{position:absolute;bottom:20px;inset-inline-end:20px;width:min(360px,calc(100% - 40px));background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+[hidden]{display:none!important}.tabs{display:flex;background:var(--soft);border-radius:999px;padding:4px}
+.tabs button{flex:1;border:0;background:none;border-radius:999px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut)}
+.row b{color:var(--ink);font-weight:500}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px #0002}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.buy{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #e4e2da;padding-top:14px}
+.buy b{font-size:24px}
+.buy button{border:0;background:var(--acc);color:#fff;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;font-weight:500}
+@media(max-width:760px){.hero{height:auto;min-height:0;display:flex;flex-direction:column}#stage{position:relative;height:52vh}.ttl{position:static;padding:20px 20px 0;order:-1}.cfg{position:static;width:auto;margin:0 12px 12px;background:#fff}}
+</style>
+<header class="wrap"><nav><span class="logo">دار</span><ul><li>جلسات</li><li>كنب</li><li>كراسي</li><li>إضاءة</li></ul><a class="nb" href="#how">كيف نوصّل</a></nav></header>
+<main class="wrap">
+<section class="hero">
+<div id="stage"><div id="load">جاري تحميل الغرفة</div></div>
+<div class="ttl"><h1>جرّبها في غرفتك قبل لا تشتري</h1><p>غيّر القماش ولون الجدار، ولف حول القطعة من كل زاوية.</p></div>
+<div class="cfg">
+<div class="tabs" role="tablist" id="tabs" hidden></div><div><small style="color:var(--mut)">كنبة مخمل منحنية، ٣ مقاعد</small><h3 style="font-size:22px">كنبة لونا</h3></div>
+<div><div class="row">القماش <b id="fn"></b></div><div class="sw" id="fab" role="group" aria-label="القماش"></div></div>
+<div><div class="row">لون الجدار <b id="wn"></b></div><div class="sw" id="wall" role="group" aria-label="لون الجدار"></div></div>
+<div class="buy"><div><b id="pr"></b><div class="row">سعر تجريبي للعرض</div></div><button type="button" id="addb">أضف للسلة</button></div>
+</div>
+</section>
+</main>
+<style>
+.how{padding-block:clamp(56px,8vw,110px)}
+.how h2{font-size:clamp(30px,4vw,48px);max-width:18ch;margin-bottom:36px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps b{display:block;font-size:clamp(40px,5vw,60px);color:var(--acc);line-height:1}
+.steps h3{font-size:20px;margin:14px 0 6px}
+.steps p{margin:0;color:var(--mut)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+footer{border-top:1px solid #e9e7df;padding-block:24px;color:var(--mut);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;transition:transform .35s;z-index:9}
+#toast.on{transform:translate(-50%,0)}
+</style>
+<section class="how wrap" id="how">
+<h2>من المعرض لصالتك، بدون تعب</h2>
+<div class="steps">
+<div><b>٥ أيام</b><h3>توصيل وتركيب</h3><p>فريقنا يوصل ويركّب ويشيل الكراتين معه.</p></div>
+<div><b>٣٠ يوم</b><h3>جرّب براحتك</h3><p>إذا ما ارتحت لها، نرجعها ونرد لك المبلغ كامل.</p></div>
+<div><b>٤ دفعات</b><h3>قسّط بدون فوائد</h3><p>ادفع على أربع دفعات شهرية بدون أي رسوم.</p></div>
+</div>
+</section>
+<footer><div class="wrap"><span>موقع تجريبي من تصميم <a href="../" style="color:inherit;font-weight:600">ويب كرافت</a>. البراند والأسعار للعرض فقط.</span><span>مجسم الكنبة: Eric Chadwick، رخصة CC BY 4.0</span></div></footer>
+<div id="toast" role="status"></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function makeR(el,o={}){const R=new THREE.WebGLRenderer({antialias:true,alpha:o.alpha!==false,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:1.25));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=o.exposure||1;if(o.shadows){R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap}el.appendChild(R.domElement);return R}
+function envOf(R,S,b){const p=new THREE.PMREMGenerator(R);const t=p.fromScene(new RoomEnvironment(),b??.04).texture;S.environment=t;return t}
+function blob(size,op,col){op=op??.5;col=col||'0,0,0';const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,`rgba(${col},${op})`);g.addColorStop(.35,`rgba(${col},${op*.55})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(0,0,256,256);const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,toneMapped:false}));m.rotation.x=-Math.PI/2;m.renderOrder=-1;return m}
+async function loadGLB(url,onP){const r=await fetch(url);if(!r.ok)throw new Error('http '+r.status);const tot=+r.headers.get('content-length')||0;let txt;
+if(r.body&&r.body.getReader){const rd=r.body.getReader(),parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onP&&onP(tot?got/tot:null,got)}const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}txt=new TextDecoder().decode(all)}else txt=await r.text();
+const bin=atob(txt.trim()),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+return await new Promise((res,rej)=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(u.buffer,'',res,rej))}
+async function selV(g,name){const vs=g.parser.json.extensions?.KHR_materials_variants?.variants;if(!vs)return;const vi=vs.map(v=>v.name).indexOf(name),jobs=[];g.scene.traverse(o=>{if(!o.isMesh)return;if(!o.userData.orig)o.userData.orig=o.material;const ex=o.userData.gltfExtensions?.KHR_materials_variants;if(!ex)return;const m=ex.mappings.find(m=>m.variants.includes(vi));jobs.push((m?g.parser.getDependency('material',m.material):Promise.resolve(o.userData.orig)).then(mat=>{o.material=mat;g.parser.assignFinalMaterial(o)}))});await Promise.all(jobs)}
+function fit(R,cam,el,cb){const f=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cb&&cb(w,h)};const ro=new ResizeObserver(f);ro.observe(el);f()}
+function normalize(obj,size){const b=new THREE.Box3().setFromObject(obj),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());const k=size/Math.max(s.x,s.y,s.z);obj.scale.multiplyScalar(k);obj.position.sub(c.multiplyScalar(k));obj.updateMatrixWorld(true);const b2=new THREE.Box3().setFromObject(obj);obj.position.y-=b2.min.y;obj.updateMatrixWorld(true);return new THREE.Box3().setFromObject(obj)}
+function prog(el){return(p,b)=>{if(!el)return;el.textContent=p!=null?`جاري تحميل المجسم ${Math.round(p*100).toLocaleString('ar-SA')}٪`:`جاري التحميل ${(b/1e6).toFixed(1)} م.ب`}}
+function pins(cam,el,list){const v=new THREE.Vector3(),d=new THREE.Vector3();return()=>{const w=el.clientWidth,h=el.clientHeight;for(const p of list){v.copy(p.at).project(cam);d.copy(cam.position).sub(p.at).normalize();const vis=!p.n||d.dot(p.n)>.1;p.el.style.transform=`translate(${(v.x*.5+.5)*w}px,${(-v.y*.5+.5)*h}px)`;p.el.style.opacity=vis&&v.z<1?1:0}}}
+
+let VIS=true;{const io=new IntersectionObserver(es=>{VIS=es.some(e=>e.isIntersecting)});requestAnimationFrame(()=>document.querySelectorAll('canvas').forEach(c=>io.observe(c)))}
+const live=()=>VIS&&!document.hidden;
+{let tb=document.getElementById('toast');if(!tb){tb=document.createElement('div');tb.id='toast';tb.setAttribute('role','status');document.body.appendChild(tb)}
+const st=document.createElement('style');st.textContent='#wcb{position:fixed;bottom:16px;inset-inline-end:16px;z-index:98;display:inline-flex;align-items:center;gap:8px;background:#1a2cff;color:#fff!important;text-decoration:none;font:600 13px/1 Alexandria,Tahoma,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 6px 20px #1a2cff55}#wcb i{width:8px;height:8px;border-radius:50%;background:#fff}#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140px);background:#111;color:#fff;padding:14px 22px;border-radius:999px;transition:transform .35s;z-index:99;max-width:calc(100% - 32px);text-align:center;font-size:15px}#toast.on{transform:translate(-50%,0)}';document.head.appendChild(st);
+{const b=document.createElement('a');b.id='wcb';b.href='../';b.innerHTML='<i></i>صمم موقعك مع ويب كرافت';document.body.appendChild(b)}
+let tt;window.toast=m=>{tb.textContent=m;tb.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>tb.classList.remove('on'),2800)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"],a.demo');if(!a)return;e.preventDefault();if(a.classList.contains('demo')){toast(a.dataset.msg||'في موقعك الحقيقي، هالزر يفتح واتساب متجرك مباشرة');return}const id=a.getAttribute('href').slice(1),t=id&&document.getElementById(id);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})})}
+
+const P=[{f:'sofa.txt',n:'كنبة لونا',p:'٤,٨٩٠ ر.س',size:2.5,v:[['Champagne','شمبانيا','#b9a58c'],['Navy','كحلي','#1f2f63'],['Gray','رمادي فاتح','#c9c9c7'],['Black','فحمي','#26262a'],['Pale Pink','وردي باهت','#dcb2b0']]}];
+const WL=[['أبيض دافئ','#ece6dc'],['زيتوني','#8e9470'],['طيني','#c27c5c'],['أزرق رمادي','#7f93a3']];
+const fab=document.getElementById('fab'),wall=document.getElementById('wall'),tabs=document.getElementById('tabs');
+const fn=document.getElementById('fn'),wn=document.getElementById('wn'),pr=document.getElementById('pr');
+wall.innerHTML=WL.map((w,i)=>`<button type="button" id="w${i}" aria-label="${w[0]}" aria-pressed="${i==0}" style="background:${w[1]}"></button>`).join('');wn.textContent=WL[0][0];
+let pi=0,vi=0;const G=[null,null];
+const st=document.getElementById('stage'),load=document.getElementById('load');
+const R=makeR(st,{alpha:false,exposure:1,shadows:true});
+const S=new THREE.Scene();S.background=new THREE.Color('#e9e2d8');envOf(R,S,.04);S.environmentIntensity=.6;
+const cam=new THREE.PerspectiveCamera(34,1,.05,60);cam.position.set(-1,1.7,5.8);
+const ctl=new OrbitControls(cam,R.domElement);ctl.target.set(0,.5,0);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=2;ctl.maxDistance=6.5;ctl.maxPolarAngle=1.45;ctl.minAzimuthAngle=-1.2;ctl.maxAzimuthAngle=1.2;
+const sun=new THREE.DirectionalLight(0xfff0dc,2.6);sun.position.set(3.5,5,4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;sun.shadow.bias=-.0004;Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4});S.add(sun);
+S.add(new THREE.HemisphereLight(0xffffff,0xb8916a,.5));
+const fc=document.createElement('canvas');fc.width=fc.height=512;{const x=fc.getContext('2d');x.fillStyle='#b48a5e';x.fillRect(0,0,512,512);for(let i=0;i<8;i++){x.fillStyle=i%2?'#a97f54':'#bb9265';x.fillRect(0,i*64,512,62);for(let k=0;k<40;k++){x.strokeStyle=`rgba(80,50,25,${Math.random()*.12})`;x.beginPath();const y=i*64+Math.random()*62;x.moveTo(0,y);x.bezierCurveTo(170,y+Math.random()*6-3,340,y+Math.random()*6-3,512,y);x.stroke()}x.fillStyle='rgba(60,35,15,.35)';x.fillRect(0,i*64+62,512,2);x.fillRect(((i*197)%512),i*64,2,62)}}
+const ft=new THREE.CanvasTexture(fc);ft.colorSpace=THREE.SRGBColorSpace;ft.wrapS=ft.wrapT=THREE.RepeatWrapping;ft.repeat.set(10,10);ft.anisotropy=8;
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({map:ft,roughness:.55}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+const wallM=new THREE.MeshStandardMaterial({color:WL[0][1],roughness:.95});
+const back=new THREE.Mesh(new THREE.PlaneGeometry(40,10),wallM);back.position.set(0,5,-1.4);back.receiveShadow=true;S.add(back);
+const skirt=new THREE.Mesh(new THREE.BoxGeometry(40,.12,.03),new THREE.MeshStandardMaterial({color:'#f4f1ea',roughness:.6}));skirt.position.set(0,.06,-1.38);S.add(skirt);
+const rug=new THREE.Mesh(new THREE.CircleGeometry(1.6,96),new THREE.MeshStandardMaterial({color:'#efe7da',roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set(0,.005,.5);rug.receiveShadow=true;S.add(rug);
+const potM=new THREE.MeshStandardMaterial({color:'#d9d2c6',roughness:.7});const pot=new THREE.Mesh(new THREE.CylinderGeometry(.22,.17,.5,48),potM);pot.position.set(-2.4,.25,-.9);pot.castShadow=true;S.add(pot);
+const leafM=new THREE.MeshStandardMaterial({color:'#4c6b3a',roughness:.7,side:THREE.DoubleSide});
+for(let i=0;i<9;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),leafM);l.scale.set(.35,1,.08);const a=i/9*Math.PI*2;l.position.set(-2.4+Math.cos(a)*.18,.85+(i%3)*.18,-.9+Math.sin(a)*.18);l.rotation.set(Math.sin(a)*.6,a,Math.cos(a)*.6);l.castShadow=true;S.add(l)}
+const lamp=new THREE.Group();const lm=new THREE.MeshStandardMaterial({color:'#2a2a26',metalness:.6,roughness:.4});
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,1.6,12),lm);pole.position.y=.8;lamp.add(pole);
+const base=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.03,32),lm);base.position.y=.015;lamp.add(base);
+const shade=new THREE.Mesh(new THREE.ConeGeometry(.25,.3,48,1,true),new THREE.MeshStandardMaterial({color:'#f2ece0',roughness:.9,side:THREE.DoubleSide,emissive:'#ffdca8',emissiveIntensity:.15}));shade.position.y=1.7;lamp.add(shade);
+lamp.position.set(3.4,0,-1);lamp.traverse(o=>o.castShadow=true);S.add(lamp);
+fit(R,cam,st,w=>{cam.fov=w<760?46:34;cam.updateProjectionMatrix()});
+const showP=async i=>{pi=i;const p=P[i];
+fab.innerHTML=p.v.map((v,k)=>`<button type="button" id="f${k}" aria-label="${v[1]}" aria-pressed="${k==0}" style="background:${v[2]}"></button>`).join('');pr.textContent=p.p;
+if(!G[i]){load.style.display='grid';const g=await loadGLB(p.f,prog(load));g.scene.traverse(o=>{if(o.isLight)o.visible=false;if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});const bb=normalize(g.scene,p.size);const c=bb.getCenter(new THREE.Vector3());g.scene.position.z+=.1-c.z;G[i]=g;S.add(g.scene);load.style.display='none'}
+G.forEach((g,k)=>{if(g)g.scene.visible=k==i});ctl.target.set(0,i?.5:.62,0);rad=i?3.3:4.7;radT=1.6;await setV(0)};
+const setV=async k=>{vi=k;const v=P[pi].v[k];fn.textContent=v[1];fab.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j==k));if(G[pi])await selV(G[pi],v[0])};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showP(+b.id.slice(1)).catch(()=>{load.textContent='تعذر تحميل المجسم'})});
+fab.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setV(+b.id.slice(1))});
+let wc=new THREE.Color(WL[0][1]);
+wall.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.id.slice(1);wall.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));wn.textContent=WL[i][0];wc=new THREE.Color(WL[i][1])});
+const toast=document.getElementById('toast');let tt;
+document.getElementById('addb').addEventListener('click',()=>{toast.textContent=`انضافت ${P[pi].n} بلون ${P[pi].v[vi][1]} للسلة`;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)});
+showP(0).catch(()=>{load.textContent='تعذر تحميل المجسم'});
+const clk=new THREE.Clock();
+let auto=!RM,rad=5.6,radT=0,last=0;ctl.addEventListener('start',()=>{auto=false});const sph=new THREE.Spherical(),tv=new THREE.Vector3();
+R.setAnimationLoop(()=>{if(!live())return;const now=clk.getElapsedTime(),dt=now-last;last=now;wallM.color.lerp(wc,.08);if(radT>0){radT-=dt;sph.setFromVector3(tv.copy(cam.position).sub(ctl.target));sph.radius+=(rad-sph.radius)*.08;cam.position.setFromSpherical(sph).add(ctl.target)}if(auto){const t=clk.getElapsedTime();sph.setFromVector3(tv.copy(cam.position).sub(ctl.target));sph.theta=-.33+Math.sin(t*.3)*.55;cam.position.setFromSpherical(sph).add(ctl.target)}ctl.update();R.render(S,cam)});
+</script>
+</body>
+</html>

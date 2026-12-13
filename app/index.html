@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تطبيق نبض</title>
+<meta name="claude:search" content="صفحة هبوط تجريبية لتطبيق لياقة وهمي اسمه نبض. جوال ثلاثي الأبعاد يميل مع حركة الماوس، والزائر يضغط على الميزات فتتغير شاشة التطبيق داخل الجوال: النشاط اليومي والتمارين والنوم. تحتها شرح واضح للاشتراك المجاني والشهري والسنوي. أبيض مع أسود ومرجاني. تشبه صفحات تحميل التطبيقات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f5f2;--ink:#101113;--mut:#5f6066;--acc:#ff5a36;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:800}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px;gap:16px}
+.logo{font-weight:800;font-size:26px;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--acc);display:grid;place-items:center}
+.logo i::after{content:"";width:12px;height:12px;border:3px solid #fff;border-radius:50%}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;color:var(--mut)}
+nav ul a{text-decoration:none}
+.b1{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:12px 24px;min-height:48px;text-decoration:none}
+@media(max-width:760px){nav ul{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;min-height:calc(100vh - 90px);padding-bottom:40px}
+.hero h1{font-size:clamp(44px,6vw,84px);margin-bottom:18px}
+.hero p{color:var(--mut);margin:0 0 24px;max-width:42ch}
+.tabs{display:flex;flex-direction:column;gap:8px;margin-bottom:26px}
+.tabs button{display:flex;gap:14px;align-items:center;text-align:start;background:var(--card);border:2px solid transparent;border-radius:18px;padding:12px 16px;cursor:pointer;min-height:60px}
+.tabs button[aria-pressed=true]{border-color:var(--ink)}
+.tabs i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}
+.tabs b{display:block;font-weight:600}
+.tabs span span{font-size:14px;color:var(--mut)}
+.stores{display:flex;gap:10px;flex-wrap:wrap}
+#stage{position:relative;height:min(84vh,780px);min-height:480px;border-radius:32px;background:radial-gradient(circle at 50% 45%,#ffe3da 0%,#f6f5f2 62%)}
+#stage canvas{display:block;width:100%!important;height:100%!important;touch-action:pan-y}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}#stage{height:64vh;min-height:420px;order:-1}}
+</style>
+<header class="wrap"><nav><span class="logo"><i></i>نبض</span><ul><li><a href="#how">الاشتراك</a></li><li><a href="#faq">أسئلة</a></li></ul><a class="b1 demo" href="#" data-msg="في موقعك الحقيقي، هالزر يودّي العميل لمتجر التطبيقات">حمّل التطبيق</a></nav></header>
+<main class="wrap hero">
+<div>
+<h1>مدربك الشخصي في جوالك</h1>
+<p>نبض يتابع نشاطك ونومك، ويعطيك تمارين تناسب مستواك ووقتك، بالعربي.</p>
+<div class="tabs" id="tabs"></div>
+<div class="stores"><a class="b1 demo" href="#" data-msg="في موقعك الحقيقي، هالزر يفتح التطبيق في App Store">App Store</a><a class="b1 demo" href="#" data-msg="في موقعك الحقيقي، هالزر يفتح التطبيق في Google Play">Google Play</a></div>
+</div>
+<div id="stage"><div id="load">جاري تجهيز الجوال</div></div>
+</main>
+
+<style>
+.how{background:var(--ink);color:#fff;padding-block:clamp(60px,8vw,110px)}
+.how h2{font-size:clamp(34px,4.6vw,58px);margin-bottom:12px}
+.how>.wrap>p{color:#a9aab2;margin:0 0 36px;max-width:58ch}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plan{border:1px solid #2c2d33;border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.plan.hot{background:var(--acc);border-color:var(--acc)}
+.plan small{font-size:14px;color:#a9aab2}.plan.hot small{color:#ffe6df}
+.plan b{font-size:46px;font-weight:800;line-height:1}
+.plan b span{font-size:16px;font-weight:400}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:#fff;-webkit-mask:radial-gradient(circle,#000 35%,transparent 38%);mask:radial-gradient(circle,#000 35%,transparent 38%)}
+.plan li.no{color:#6d6e76}.plan li.no::before{background:#6d6e76}
+.plan .tag{align-self:flex-start;background:#fff;color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600}
+.note{margin-top:20px;color:#a9aab2;font-size:14px}
+@media(max-width:860px){.plans{grid-template-columns:1fr}}
+</style>
+<section class="how" id="how"><div class="wrap">
+<h2>وش الفرق بين الاشتراكات؟</h2>
+<p>التطبيق مجاني بالأساس. وإذا تبي التمارين والخطط الكاملة، تشترك من داخل التطبيق عن طريق حساب آبل أو قوقل، وتقدر تلغي بأي وقت.</p>
+<div class="plans">
+<div class="plan"><small>للبداية</small><h3>مجاني</h3><b>٠ <span>ر.س</span></b><ul><li>عدّاد الخطوات والسعرات</li><li>متابعة النوم الأساسية</li><li>٣ تمارين أسبوعياً</li><li class="no">خطة تمارين مخصصة</li><li class="no">تحليل النوم المفصّل</li></ul></div>
+<div class="plan hot"><span class="tag">الأكثر اختياراً</span><small>نبض بلس، شهري</small><h3>شهري</h3><b>٢٩ <span>ر.س / شهر</span></b><ul><li>كل اللي في المجاني</li><li>أكثر من ٢٠٠ تمرين بالفيديو</li><li>خطة أسبوعية تتعدل حسب تقدمك</li><li>تحليل النوم المفصّل</li><li>بدون إعلانات</li></ul></div>
+<div class="plan"><small>نبض بلس، سنوي</small><h3>سنوي</h3><b>٢٤٩ <span>ر.س / سنة</span></b><ul><li>نفس مميزات الشهري بالضبط</li><li>توفر ٩٩ ر.س مقارنة بالدفع الشهري</li><li>يطلع الشهر عليك بـ ٢٠ ر.س تقريباً</li></ul></div>
+</div>
+<p class="note">كل اشتراك يبدأ بتجربة مجانية ٧ أيام. أسعار تجريبية للعرض.</p>
+</div></section>
+<style>
+.faq{padding-block:clamp(56px,7vw,100px)}
+.faq h2{font-size:clamp(30px,4vw,46px);margin-bottom:24px}
+details{background:var(--card);border-radius:18px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{color:var(--mut);margin:10px 0 0}
+footer{padding-block:24px;color:var(--mut);font-size:13px;border-top:1px solid #e4e2dc}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+<section class="faq wrap" id="faq">
+<h2>أسئلة شائعة</h2>
+<details open><summary>كيف أدفع الاشتراك؟</summary><p>من داخل التطبيق، والمبلغ ينخصم من حساب آبل أو قوقل حقك مثل أي تطبيق ثاني.</p></details>
+<details><summary>أقدر ألغي متى ما بغيت؟</summary><p>إيه، من إعدادات الاشتراكات في جوالك. يبقى الاشتراك شغال لين آخر الفترة اللي دفعتها.</p></details>
+<details><summary>يحتاج ساعة ذكية؟</summary><p>لا، الجوال يكفي. وإذا عندك ساعة يربط معها ويقرأ النبض والنوم بدقة أعلى.</p></details>
+</section>
+<footer><div class="wrap"><span>موقع تجريبي من تصميم <a href="../" style="color:inherit;font-weight:600">ويب كرافت</a>. التطبيق والأسعار للعرض فقط.</span><span>© نبض</span></div></footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function makeR(el,o={}){const R=new THREE.WebGLRenderer({antialias:true,alpha:o.alpha!==false,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:1.25));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=o.exposure||1;if(o.shadows){R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap}el.appendChild(R.domElement);return R}
+function envOf(R,S,b){const p=new THREE.PMREMGenerator(R);const t=p.fromScene(new RoomEnvironment(),b??.04).texture;S.environment=t;return t}
+function blob(size,op,col){op=op??.5;col=col||'0,0,0';const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,`rgba(${col},${op})`);g.addColorStop(.35,`rgba(${col},${op*.55})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(0,0,256,256);const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,toneMapped:false}));m.rotation.x=-Math.PI/2;m.renderOrder=-1;return m}
+async function loadGLB(url,onP){const r=await fetch(url);if(!r.ok)throw new Error('http '+r.status);const tot=+r.headers.get('content-length')||0;let txt;
+if(r.body&&r.body.getReader){const rd=r.body.getReader(),parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onP&&onP(tot?got/tot:null,got)}const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}txt=new TextDecoder().decode(all)}else txt=await r.text();
+const bin=atob(txt.trim()),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+return await new Promise((res,rej)=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(u.buffer,'',res,rej))}
+async function selV(g,name){const vs=g.parser.json.extensions?.KHR_materials_variants?.variants;if(!vs)return;const vi=vs.map(v=>v.name).indexOf(name),jobs=[];g.scene.traverse(o=>{if(!o.isMesh)return;if(!o.userData.orig)o.userData.orig=o.material;const ex=o.userData.gltfExtensions?.KHR_materials_variants;if(!ex)return;const m=ex.mappings.find(m=>m.variants.includes(vi));jobs.push((m?g.parser.getDependency('material',m.material):Promise.resolve(o.userData.orig)).then(mat=>{o.material=mat;g.parser.assignFinalMaterial(o)}))});await Promise.all(jobs)}
+function fit(R,cam,el,cb){const f=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cb&&cb(w,h)};const ro=new ResizeObserver(f);ro.observe(el);f()}
+function normalize(obj,size){const b=new THREE.Box3().setFromObject(obj),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());const k=size/Math.max(s.x,s.y,s.z);obj.scale.multiplyScalar(k);obj.position.sub(c.multiplyScalar(k));obj.updateMatrixWorld(true);const b2=new THREE.Box3().setFromObject(obj);obj.position.y-=b2.min.y;obj.updateMatrixWorld(true);return new THREE.Box3().setFromObject(obj)}
+function prog(el){return(p,b)=>{if(!el)return;el.textContent=p!=null?`جاري تحميل المجسم ${Math.round(p*100).toLocaleString('ar-SA')}٪`:`جاري التحميل ${(b/1e6).toFixed(1)} م.ب`}}
+function pins(cam,el,list){const v=new THREE.Vector3(),d=new THREE.Vector3();return()=>{const w=el.clientWidth,h=el.clientHeight;for(const p of list){v.copy(p.at).project(cam);d.copy(cam.position).sub(p.at).normalize();const vis=!p.n||d.dot(p.n)>.1;p.el.style.transform=`translate(${(v.x*.5+.5)*w}px,${(-v.y*.5+.5)*h}px)`;p.el.style.opacity=vis&&v.z<1?1:0}}}
+
+let VIS=true;{const io=new IntersectionObserver(es=>{VIS=es.some(e=>e.isIntersecting)});requestAnimationFrame(()=>document.querySelectorAll('canvas').forEach(c=>io.observe(c)))}
+const live=()=>VIS&&!document.hidden;
+{let tb=document.getElementById('toast');if(!tb){tb=document.createElement('div');tb.id='toast';tb.setAttribute('role','status');document.body.appendChild(tb)}
+const st=document.createElement('style');st.textContent='#wcb{position:fixed;bottom:16px;inset-inline-end:16px;z-index:98;display:inline-flex;align-items:center;gap:8px;background:#1a2cff;color:#fff!important;text-decoration:none;font:600 13px/1 Alexandria,Tahoma,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 6px 20px #1a2cff55}#wcb i{width:8px;height:8px;border-radius:50%;background:#fff}#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140px);background:#111;color:#fff;padding:14px 22px;border-radius:999px;transition:transform .35s;z-index:99;max-width:calc(100% - 32px);text-align:center;font-size:15px}#toast.on{transform:translate(-50%,0)}';document.head.appendChild(st);
+{const b=document.createElement('a');b.id='wcb';b.href='../';b.innerHTML='<i></i>صمم موقعك مع ويب كرافت';document.body.appendChild(b)}
+let tt;window.toast=m=>{tb.textContent=m;tb.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>tb.classList.remove('on'),2800)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"],a.demo');if(!a)return;e.preventDefault();if(a.classList.contains('demo')){toast(a.dataset.msg||'في موقعك الحقيقي، هالزر يفتح واتساب متجرك مباشرة');return}const id=a.getAttribute('href').slice(1),t=id&&document.getElementById(id);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})})}
+
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const TB=[{n:'نشاطك اليوم',d:'خطوات وسعرات ودقائق حركة',c:'#ff5a36'},{n:'تمارين على مستواك',d:'من ١٠ دقايق، بالبيت أو النادي',c:'#2f6bff'},{n:'نوم أعمق',d:'تحليل مراحل نومك كل صباح',c:'#7a5cff'}];
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=TB.map((t,i)=>`<button type="button" id="t${i}" aria-pressed="${i==0}"><i style="background:${t.c}">${(i+1).toLocaleString('ar-SA')}</i><span><b>${t.n}</b><span>${t.d}</span></span></button>`).join('');
+const CW=720,CH=1500,cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const x=cv.getContext('2d');
+const F=(w,s)=>`${w} ${s}px Alexandria, Tahoma, sans-serif`;
+const rr=(X,Y,w,h,r,f)=>{x.beginPath();x.roundRect(X,Y,w,h,r);x.fillStyle=f;x.fill()};
+const T=(t,X,Y,s,w,c,al)=>{x.font=F(w,s);x.fillStyle=c;x.textAlign=al||'right';x.direction='rtl';x.fillText(t,X,Y)};
+const ring=(cx,cy,r,p,c)=>{x.lineCap='round';x.lineWidth=30;x.strokeStyle=c+'33';x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();x.strokeStyle=c;x.beginPath();x.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*p);x.stroke()};
+const head=(t,s)=>{x.fillStyle='#0c0d10';x.fillRect(0,0,CW,CH);T('٩:٤١',70,74,30,600,'#fff','left');T(t,650,200,54,800,'#fff');T(s,650,252,28,400,'#8d8f98')};
+const nav=i=>{rr(40,CH-150,640,104,52,'#1c1d22');['اليوم','تمارين','النوم'].forEach((l,k)=>{const cx=560-k*200;if(k==i)rr(cx-80,CH-138,160,80,40,TB[i].c);T(l,cx,CH-86,28,600,k==i?'#fff':'#8d8f98','center')})};
+const scr=[()=>{head('صباح الخير يا سارة','الأحد، ١٣ ديسمبر');ring(360,560,220,.78,'#ff5a36');ring(360,560,176,.62,'#c6f432');ring(360,560,132,.9,'#3ad6ff');T('٧,٨٤٠',360,548,72,800,'#fff','center');T('خطوة من ١٠,٠٠٠',360,600,28,400,'#8d8f98','center');
+[['٤٢٠','سعرة','#ff5a36'],['٣٨','دقيقة حركة','#c6f432'],['٩','ساعات وقوف','#3ad6ff']].forEach((s,k)=>{const X=40+k*220;rr(X,860,200,170,32,'#1c1d22');T(s[0],X+170,940,52,800,s[2]);T(s[1],X+170,990,24,400,'#8d8f98')});
+rr(40,1070,640,220,32,'#1c1d22');T('نبض القلب',640,1130,30,600,'#fff');x.strokeStyle='#ff5a36';x.lineWidth=6;x.beginPath();for(let i=0;i<=60;i++){const X=80+i*9.4,Y=1220+Math.sin(i*.7)*14+(i%15==7?-60:0)+(i%15==8?40:0);i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();T('٧٢ ن/د',120,1145,34,800,'#ff5a36','left');nav(0)},
+()=>{head('تمارين اليوم','مقترحة حسب مستواك');[['كارديو سريع','١٥ دقيقة · بدون أدوات','#ff5a36'],['قوة الجزء العلوي','٢٥ دقيقة · دمبل','#2f6bff'],['مرونة وإطالة','١٠ دقايق · مبتدئ','#c6f432'],['جري خفيف','٢٠ دقيقة · برا البيت','#3ad6ff']].forEach((w,k)=>{const Y=310+k*230;rr(40,Y,640,200,34,'#1c1d22');rr(520,Y+30,130,140,28,w[2]);x.fillStyle='#0c0d10';x.beginPath();x.moveTo(605,Y+100);x.lineTo(570,Y+78);x.lineTo(570,Y+122);x.fill();T(w[0],490,Y+90,36,800,'#fff');T(w[1],490,Y+140,26,400,'#8d8f98')});rr(40,1240,640,96,48,'#2f6bff');T('ابدأ التمرين',360,1300,34,800,'#fff','center');nav(1)},
+()=>{head('نومك البارحة','٧ ساعات و ٢٢ دقيقة');const st=[3,2,1,2,3,2,1,1,2,3,3,2,1,2,2,3,4,3,2,1,2,3,3,4];st.forEach((v,k)=>{const h=v*70;rr(60+k*25,700-h,18,h,9,['#3ad6ff','#7a5cff','#4b3bd1','#ff9d7a','#ff5a36'][v])});
+T('٢٢',60,760,24,400,'#8d8f98','left');T('٦',660,760,24,400,'#8d8f98');[['نوم عميق','١س ٤٨د','#4b3bd1'],['نوم خفيف','٤س ١٠د','#7a5cff'],['أحلام','١س ٢٤د','#3ad6ff']].forEach((s,k)=>{const Y=820+k*130;rr(40,Y,640,110,30,'#1c1d22');rr(600,Y+35,40,40,12,s[2]);T(s[0],570,Y+68,32,600,'#fff');T(s[1],80,Y+68,32,800,'#fff','left')});
+rr(40,1220,640,100,30,'#7a5cff33');T('نصيحة: نم قبل ١١ عشان تزيد نومك العميق',360,1282,26,600,'#c9bfff','center');nav(2)}];
+const st=document.getElementById('stage'),load=document.getElementById('load');
+const R=makeR(st,{exposure:1});const S=new THREE.Scene();envOf(R,S,.03);
+const cam=new THREE.PerspectiveCamera(28,1,.1,40);cam.position.set(0,0,9.6);
+const key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(-3,4,5);S.add(key);
+const P=new THREE.Group();S.add(P);
+const frameM=new THREE.MeshStandardMaterial({color:'#d9d5cf',metalness:.9,roughness:.28,envMapIntensity:1.3});
+const body=new THREE.Mesh(new RoundedBoxGeometry(1.62,3.32,.19,8,.24),frameM);P.add(body);
+const backM=new THREE.MeshPhysicalMaterial({color:'#ff5a36',roughness:.35,clearcoat:1,clearcoatRoughness:.1});
+const back=new THREE.Mesh(new RoundedBoxGeometry(1.56,3.26,.02,6,.22),backM);back.position.z=-.095;P.add(back);
+const bump=new THREE.Mesh(new RoundedBoxGeometry(.66,.66,.05,4,.16),backM);bump.position.set(.38,1.18,-.12);P.add(bump);
+const lensM=new THREE.MeshPhysicalMaterial({color:'#111',roughness:.05,clearcoat:1,metalness:.5});
+[[.24,1.32],[.52,1.32],[.24,1.04]].forEach(([a,b])=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.05,32),lensM);l.rotation.x=Math.PI/2;l.position.set(a,b,-.15);P.add(l)});
+const glassF=new THREE.Mesh(new RoundedBoxGeometry(1.58,3.28,.02,6,.23),new THREE.MeshPhysicalMaterial({color:'#050505',roughness:.05,clearcoat:1}));glassF.position.z=.088;P.add(glassF);
+const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+const sg=new THREE.ShapeGeometry((()=>{const w=1.44,h=3.0,r=.19,s=new THREE.Shape();s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);s.lineTo(w/2,h/2-r);s.quadraticCurveTo(w/2,h/2,w/2-r,h/2);s.lineTo(-w/2+r,h/2);s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);s.lineTo(-w/2,-h/2+r);s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);return s})(),12);
+{const p=sg.attributes.position,uv=sg.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/1.44+.5,p.getY(i)/3.0+.5)}
+const screen=new THREE.Mesh(sg,new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));screen.position.z=.1;P.add(screen);
+const isl=new THREE.Mesh(new RoundedBoxGeometry(.42,.12,.01,3,.05),new THREE.MeshBasicMaterial({color:'#000'}));isl.position.set(0,1.38,.104);P.add(isl);
+[[.83,.75,.45],[-.83,.9,.25],[-.83,.55,.25]].forEach(([a,b,h])=>{const k=new THREE.Mesh(new RoundedBoxGeometry(.04,h,.07,2,.02),frameM);k.position.set(a,b,0);P.add(k)});
+const glare=new THREE.Mesh(new THREE.PlaneGeometry(1.44,3),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.06,depthWrite:false}));glare.position.z=.102;P.add(glare);
+const sh=blob(3.4,.28,'120,40,30');sh.position.y=-2.05;S.add(sh);
+let cur=0,mx=0,my=0,spin=0;
+const draw=i=>{scr[i]();tex.needsUpdate=true};draw(0);document.fonts.ready.then(()=>draw(cur));
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.id.slice(1);if(i===cur)return;cur=i;tabs.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));spin=1;setTimeout(()=>draw(i),RM?0:260)});
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+let mob=false;fit(R,cam,st,w=>{mob=w<600;cam.position.z=mob?8.4:7.4});
+load.remove();
+const clk=new THREE.Clock();let ry=0,last=0;
+R.setAnimationLoop(()=>{if(!live())return;const t=clk.getElapsedTime(),dt=Math.min(.05,t-last);last=t;
+if(spin>0){spin=Math.max(0,spin-dt*1.8)}
+const flip=RM?0:Math.sin((1-spin)*Math.PI)*(spin>0?1:0);
+ry+=((-.28+mx*.5+flip*1.2)-ry)*.08;P.rotation.set(.05+my*.25,ry,-.04);P.position.y=RM?0:Math.sin(t*.9)*.06;
+R.render(S,cam)});
+</script>
+</body>
+</html>
