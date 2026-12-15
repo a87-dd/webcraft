@@ -5,178 +5,142 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Auto Best Houston — Website concept</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--dark:#0f2742;--dark2:#183659;--acc:#3ddc97;--accink:#062417;--bg:light-dark(#f2f6f9,#0b1622);--ink:light-dark(#0f1c2b,#eef3f8);--soft:light-dark(#55657a,#a8b7c8);--card:light-dark(#ffffff,#132233);--line:light-dark(#dbe4ec,#24364a);--hi:#ffffff;--hs:#b9cadd}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--g:#0f3d2e;--g2:#165440;--y:#ffd23f;--bg:#ffffff;--ink:#101814;--soft:#5b6760;--line:#e2e8e4;--tint:#eef5f1}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Inter",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Sora",sans-serif;line-height:1.08;margin:0;font-weight:700;letter-spacing:-.01em}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-button{font:inherit;cursor:pointer;color:inherit}
-button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.btn{background:var(--acc);color:var(--accink);border:0;border-radius:12px;padding:13px 22px;min-height:48px;font-weight:700}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.demo{background:#000;color:#ccc;text-align:center;font-size:13px;padding:7px 16px}
+.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:13px 20px;min-height:48px;font-weight:600}
+.btn.y{background:var(--y);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-
-<style>
-.demo{background:#000;color:#ddd;text-align:center;font-size:13px;padding:7px 16px}
-.top{background:var(--dark);color:var(--hi);position:relative;overflow:hidden}
-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;position:relative;z-index:2}
-.logo{font-family:"Sora",sans-serif;font-size:24px;font-weight:700;line-height:1.1}
-.logo small{display:block;font:500 12px "Inter";color:var(--hs);letter-spacing:.04em}
-nav .links{display:flex;gap:24px;font-size:15px}
-nav a{color:var(--hs);text-decoration:none}
-@media(max-width:820px){nav .links{display:none}}
-nav .btn{white-space:nowrap;flex:none}
-@media(max-width:600px){nav .btn{padding:10px 14px;font-size:15px;min-height:44px}.logo{font-size:20px}.orn{opacity:.45}}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding:34px 0 84px;position:relative;z-index:2}
-.tag{display:inline-block;background:var(--dark2);color:var(--acc);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin-bottom:18px}
-.hero h1{font-size:clamp(40px,5.6vw,68px);color:var(--hi)}
-.hero h1 em{font-style:normal;color:var(--acc)}
-.hero p{color:var(--hs);font-size:18px;max-width:30em;margin:20px 0}
-.rate{display:flex;gap:16px;align-items:center;margin-top:28px;font-size:15px;color:var(--hs)}
-.rate b{font-family:"Sora",sans-serif;font-size:44px;color:var(--acc);line-height:1}
-.rate .st{color:var(--acc);letter-spacing:2px}
-.orn{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-@media(max-width:900px){.hero{grid-template-columns:1fr;gap:30px;padding:16px 0 56px}}
-</style>
 <div class="demo">Website concept by <b>WebCraft</b> for Auto Best Houston • Demo, not the official site</div>
-<header class="top">
-<svg class="orn" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#3ddc97" stroke-opacity=".22" fill="none"><line x1="-120" y1="760" x2="260" y2="0" stroke-width="60"/><line x1="40" y1="760" x2="420" y2="0" stroke-width="14"/><line x1="900" y1="760" x2="1280" y2="0" stroke-width="40"/><line x1="1010" y1="760" x2="1390" y2="0" stroke-width="8"/></g></svg>
+
+<style>
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0}
+.logo{font-family:Archivo;font-weight:900;font-size:24px;color:var(--g)}
+.s{display:none}@media(max-width:600px){.n{display:none}.s{display:inline}}
+.logo span{background:var(--y);padding:0 6px;border-radius:4px;color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:56px;align-items:center;padding:40px 0 80px}
+.hero h1{font-size:clamp(44px,6.4vw,82px);font-weight:900}
+.hero h1 mark{background:linear-gradient(transparent 58%,var(--y) 58%);color:inherit;padding:0 4px}
+.hero p{font-size:19px;color:var(--soft);max-width:30em;margin:22px 0 28px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--soft)}
+.chips b{color:var(--ink)}
+.receipt{background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 24px 50px -24px #0f3d2e55;padding:28px 28px 22px;position:relative;transform:rotate(1.2deg);font-size:15px}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 6px 0,transparent 6px,#fff 6.5px) 0 0/12px 10px}
+.receipt h3{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-family:Inter;font-weight:600}
+.receipt .who{display:flex;justify-content:space-between;border-bottom:2px dashed var(--line);padding-bottom:12px;margin:10px 0 6px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--soft)}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.li small{display:block;color:var(--soft);font-size:13px}
+.li i{font-style:normal;font-family:"IBM Plex Mono",monospace;color:var(--g)}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:Archivo;font-weight:800;font-size:20px}
+.stamp{border:3px solid var(--g);color:var(--g);border-radius:6px;padding:4px 10px;transform:rotate(-6deg);font-size:15px;letter-spacing:.06em}
+@media(max-width:880px){.hero{grid-template-columns:1fr;gap:36px}.receipt{transform:none}}
+</style>
 <div class="wrap">
-<nav><div class="logo">Auto Best Houston<small>MIDTOWN HOUSTON • AUTO REPAIR</small></div>
-<div class="links"><a href="#services">Services</a><a href="#why">Why us</a><a href="#visit">Hours &amp; location</a></div>
-<button class="btn" data-go="call">Call the shop</button></nav>
-<div class="hero">
+<nav><div class="logo">Auto <span>Best</span> Houston</div><button class="btn" data-call style="white-space:nowrap"><span class="n">(713) 659-7600</span><span class="s">Call</span></button></nav>
+<section class="hero">
 <div>
-<span class="tag">Honest work • Fair prices • Quick turnaround</span>
-<h1>Fixed right.<br><em>Priced fair.</em></h1>
-<p>A no-nonsense auto repair shop on Austin Street. Clear answers, reasonable prices and your car back fast, from oil changes to major repairs.</p>
-<div class="rate"><b>4.8</b><div><div class="st">★★★★★</div>134 Google reviews</div></div>
+<h1>No surprises <mark>on the bill.</mark></h1>
+<p>A straightforward auto repair shop on Austin Street. We explain the problem, quote it before we start, and get you back on the road fast.</p>
+<div class="chips"><span><b>4.8★</b> 134 Google reviews</span><span><b>Mon–Fri</b> 8–6</span><span><b>Sat</b> 8–1</span></div>
+</div>
+<div class="receipt" aria-label="Example of how we quote">
+<h3>How every job is quoted</h3>
+<div class="who"><span>AUTO BEST HOUSTON</span><span>EXAMPLE</span></div>
+<div class="li"><div>Diagnostic check<small>We find the cause and tell you first</small></div><i>✓ explained</i></div>
+<div class="li"><div>Parts<small>Shown to you before they go in</small></div><i>✓ itemized</i></div>
+<div class="li"><div>Labor<small>Quoted up front, not after</small></div><i>✓ agreed</i></div>
+<div class="li"><div>Your approval<small>Nothing starts without your OK</small></div><i>✓ required</i></div>
+<div class="tot"><span>Surprise charges</span><span class="stamp">$0.00</span></div>
+</div>
+</section>
 </div>
 
 <style>
-.book{background:var(--card);color:var(--ink);border-radius:22px;padding:26px;box-shadow:0 30px 60px -20px #0009}
-.book h3{font-size:26px;margin-bottom:4px}
-.book .sub{color:var(--soft);font-size:15px;margin:0 0 14px}
-.lbl{font-size:13px;color:var(--soft);margin:16px 0 8px;font-weight:700;text-transform:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{border:1px solid var(--line);background:none;border-radius:10px;padding:9px 14px;min-height:44px;font-size:15px}
-.chips button[aria-pressed=true]{background:var(--dark);color:var(--hi);border-color:var(--dark)}
-.go{margin-top:22px;width:100%;background:var(--acc);color:var(--accink);border:0;border-radius:14px;min-height:54px;font-weight:700;font-size:17px}
-.go:disabled{opacity:.45;cursor:default}
-.book.pulse{animation:pulse 1.2s ease .5s}
-@keyframes pulse{0%,100%{box-shadow:0 30px 60px -20px #0009}40%{box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 55%,transparent),0 30px 60px -20px #0009}}
-.sum{font-size:14px;color:var(--soft);margin-top:10px;text-align:center;min-height:1.6em}
+.check{background:var(--g);color:#fff;padding:80px 0}
+.check h2{font-size:clamp(34px,4.6vw,56px)}
+.check>div>p{color:#b9d3c7;max-width:36em}
+.cg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;margin-top:34px;align-items:start}
+.sym{display:grid;gap:10px}
+.sym button{text-align:left;background:var(--g2);color:#fff;border:1px solid #ffffff1f;border-radius:12px;padding:16px 18px;min-height:56px;font-weight:600;display:flex;justify-content:space-between;align-items:center;transition:background .2s}
+.sym button::after{content:"→";opacity:.5}
+.sym button[aria-pressed=true]{background:var(--y);color:var(--ink)}
+.sym button[aria-pressed=true]::after{opacity:1}
+.ans{background:#fff;color:var(--ink);border-radius:16px;padding:30px;min-height:100%}
+.ans h3{font-size:28px;margin-bottom:16px}
+.ans dl{margin:0;display:grid;gap:14px}
+.ans dt{font-size:13px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.ans dd{margin:2px 0 0}
+.ans .note{font-size:13px;color:var(--soft);margin:18px 0 16px}
+@media(max-width:820px){.cg{grid-template-columns:1fr}}
 </style>
-<div class="book" id="book">
-<h3>Request a repair</h3>
-<p class="sub">Tell us what’s going on and we’ll call you with a quote.</p>
-<div class="lbl">Service</div><div class="chips" data-k="a" id="c1"></div>
-<div class="lbl">Vehicle</div><div class="chips" data-k="b" id="c2"></div>
-<div class="lbl">When</div><div class="chips" data-k="c" id="c3"></div>
-<button class="go" id="go" disabled>Get a quote</button>
-<div class="sum" id="sum"></div>
+<section class="check"><div class="wrap">
+<h2>What's your car doing?</h2>
+<p>Pick the symptom. We'll tell you what it usually means and what we'd check first.</p>
+<div class="cg">
+<div class="sym" id="sym"></div>
+<div class="ans" id="ans" aria-live="polite"></div>
 </div>
-</div></div>
-</header>
-
-<main>
-<style>
-.band{padding:92px 0}
-.head{max-width:620px;margin-bottom:38px}
-.head h2{font-size:clamp(32px,4.2vw,50px)}
-.head p{color:var(--soft);margin:12px 0 0}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
-.svc article{background:var(--card);border-radius:18px;padding:26px 24px;border:1px solid var(--line)}
-.svc svg{width:44px;height:44px;stroke:var(--acc);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
-.svc h3{font-size:22px;margin-bottom:6px}
-.svc p{color:var(--soft);margin:0;font-size:16px}
-</style>
-<section class="band" id="services"><div class="wrap">
-<div class="head"><h2>What we do</h2><p>Everyday maintenance and real repairs, without the runaround.</p></div>
-<div class="svc" id="svc"></div>
 </div></section>
 
 <style>
-.love{background:var(--dark);color:var(--hi);border-radius:28px;padding:56px clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center}
-.love h2{font-size:clamp(30px,3.8vw,46px)}
-.love h2 span{color:var(--acc)}
-.love>div>p{color:var(--hs)}
-.pts{display:grid;gap:12px}
-.pts>div{display:flex;gap:16px;align-items:flex-start;background:var(--dark2);border-radius:16px;padding:18px 20px}
-.pts i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--accink);display:grid;place-items:center;font-style:normal;font-weight:700}
-.pts b{display:block;font-size:17px}
-.pts span{color:var(--hs);font-size:15px}
-@media(max-width:860px){.love{grid-template-columns:1fr}}
-</style>
-<section id="why"><div class="wrap"><div class="love">
-<div><h2>4.8 stars from<br><span>Houston drivers</span></h2><p>What customers say most in their Google reviews:</p></div>
-<div class="pts"><div><i>✓</i><div><b>Honest service</b><span>Straightforward advice, no upselling.</span></div></div><div><i>✓</i><div><b>Low, reasonable prices</b><span>Quality work that doesn’t break the bank.</span></div></div><div><i>✓</i><div><b>Quick turnaround</b><span>Friendly staff who get you back on the road.</span></div></div></div>
-</div></div></section>
-
-<style>
-.vis{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
-.vis>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
-.vis h3{font-size:22px;margin-bottom:16px}
-.wk{display:grid;gap:8px}
-.wk>div{display:grid;grid-template-columns:3em minmax(0,1fr) 9.5em;gap:12px;align-items:center;font-size:15px}
-.wk>div>span:last-child{color:var(--soft);font-size:14px;text-align:end}
-.bar{height:10px;border-radius:9px;background:var(--line);position:relative}
-.bar i{position:absolute;top:0;bottom:0;background:var(--acc);border-radius:9px}
-.wk .now{font-weight:700}
-.addr p{margin:0 0 14px;color:var(--soft)}
-.addr b{color:var(--ink)}
-@media(max-width:860px){.vis{grid-template-columns:1fr}}
-</style>
-<section class="band" id="visit"><div class="wrap">
-<div class="head"><h2>Visit the shop</h2><p>Walk-ins welcome. Accessible entrance, parking and restroom.</p></div>
-<div class="vis">
-<div><h3>Opening hours</h3><div class="wk" id="wk"></div></div>
-<div class="addr"><h3>Find us</h3>
-<p><b>Address</b><br>2501 Austin St, Houston, TX 77004</p>
-<p><b>Phone</b><br>(713) 659-7600</p>
-<p><b>Good to know</b><br>Cards and debit accepted</p>
-<button class="btn" data-go="map">Get directions</button></div>
-</div></div></section>
-</main>
-
-<style>
-footer{background:var(--dark);color:var(--hs);padding:60px 0 40px;text-align:center}
-footer h2{color:var(--hi);font-size:clamp(28px,3.8vw,44px);margin-bottom:22px}
-footer small{display:block;margin-top:40px;font-size:13px;opacity:.75}
-#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);opacity:0;background:#000;color:#fff;padding:14px 22px;border-radius:12px;z-index:9;transition:.3s;max-width:90vw;text-align:center;pointer-events:none}
+.visit{padding:80px 0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px 0 60px}
+.how div{background:var(--tint);border-radius:16px;padding:26px}
+.how b{font-family:Archivo;font-size:22px;display:block;margin-bottom:6px}
+.how p{margin:0;color:var(--soft)}
+.visit h2{font-size:clamp(32px,4.4vw,52px)}
+.vg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;border-top:2px solid var(--ink);padding-top:30px}
+.vg p{margin:0 0 6px;color:var(--soft)}
+.vg strong{color:var(--ink);font-size:20px;display:block;margin-bottom:6px}
+.rev{font-size:13px;color:var(--soft);margin-top:10px}
+@media(max-width:820px){.how,.vg{grid-template-columns:1fr}}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:14px 20px;border-radius:10px;z-index:9;transition:.3s;max-width:90vw;text-align:center;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding:26px 0 40px;text-align:center;font-size:13px;color:var(--soft)}
 </style>
-<footer><div class="wrap">
-<h2>Car acting up? Let’s take a look.</h2>
-<button class="btn" data-go="book">Request a repair</button>
-<small>A website concept by WebCraft for Auto Best Houston, built from your public Google listing. The real site would use your own photos, prices and booking.</small>
-</div></footer>
+<section class="visit"><div class="wrap">
+<h2>Why people trust the shop</h2>
+<div class="how">
+<div><b>Honest service</b><p>Reviewers keep mentioning straight answers and no runaround.</p></div>
+<div><b>Low, fair prices</b><p>Reasonable pricing for quality work.</p></div>
+<div><b>Quick turnaround</b><p>Friendly staff who get you back on the road fast.</p></div>
+</div>
+<div class="vg">
+<div><strong>2501 Austin St, Houston, TX 77004</strong><p>Mon–Fri 8 AM – 6 PM • Sat 8 AM – 1 PM • Sun closed</p><p>Accessible entrance, parking and restroom • Cards and debit</p><p class="rev">Highlights summarized from public Google reviews.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-call>Call (713) 659-7600</button><button class="btn y" data-go>Get directions</button></div>
+</div>
+</div></section>
+<footer>A website concept by WebCraft, built from Auto Best Houston's public Google listing. The real site would use your own photos and prices.</footer>
 <div id="toast" role="status"></div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const svc=[["<rect x=\"8\" y=\"10\" width=\"32\" height=\"22\" rx=\"3\"/><path d=\"M14 38 h20 M24 32 v6 M14 24 l5 -6 4 4 5 -7 6 9\"/>", "Diagnostics", "We tell you what\u2019s wrong before any work starts."], ["<path d=\"M24 8 C 24 8, 14 20, 14 28 a10 10 0 0 0 20 0 C 34 20, 24 8, 24 8z\"/>", "Oil changes", "In and out, with a quick check of the essentials."], ["<circle cx=\"24\" cy=\"24\" r=\"16\"/><circle cx=\"24\" cy=\"24\" r=\"6\"/><path d=\"M10 16 a16 16 0 0 1 8 -7\"/>", "Brakes", "Pads, rotors and a full inspection."], ["<path d=\"M24 6 v36 M8 15 l32 18 M8 33 l32 -18\"/><path d=\"M20 9 l4 4 4 -4 M20 39 l4 -4 4 4\"/>", "A/C repair", "Cold air again, built for Houston summers."], ["<path d=\"M27 4 L12 27 h11 l-3 17 16 -24 h-11z\"/>", "Electrical", "Batteries, starters and alternators."], ["<path d=\"M30 8 a10 10 0 0 0 -9 14 L8 35 a4 4 0 0 0 5 5 L26 27 a10 10 0 0 0 14 -9 l-6 6 -6 -2 -2 -6z\"/>", "General repair", "From small fixes to major jobs."]],HR=[null, [8, 18], [8, 18], [8, 18], [8, 18], [8, 18], [8, 13]],C=[["Diagnostics", "Oil change", "Brakes", "A/C", "Check engine light", "Other"],["Car", "SUV", "Truck"],["Today", "Tomorrow", "This week"]];
-$('svc').innerHTML=svc.map(s=>`<article><svg viewBox="0 0 48 48" aria-hidden="true">${s[0]}</svg><h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('');
-const st={};
-function upd(){const v=['a','b','c'].map(k=>st[k]);const ok=v.every(Boolean);$('go').disabled=!ok;$('sum').textContent=ok?v.join(' • '):'Choose a service, vehicle and time'}
-['c1','c2','c3'].forEach((id,i)=>{const el=$(id);el.innerHTML=C[i].map(x=>`<button type="button" aria-pressed="false">${x}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));st[el.dataset.k]=b.textContent;upd()}});
-upd();
-const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],A=7,Z=19,today=new Date().getDay();
-const f=h=>{if(h===24||h===0)return'12 AM';const H=Math.floor(h),m=Math.round((h-H)*60),hh=H%12||12;return hh+(m?':'+String(m).padStart(2,'0'):'')+(H<12?' AM':' PM')};
-$('wk').innerHTML=[1,2,3,4,5,6,0].map(i=>{const h=HR[i];return `<div class="${i===today?'now':''}"><span>${dn[i]}</span>${h?`<div class="bar"><i style="left:${(h[0]-A)/(Z-A)*100}%;width:${(h[1]-h[0])/(Z-A)*100}%"></i></div><span>${h[1]-h[0]>=24?'Open 24 hours':f(h[0])+' – '+f(h[1])}</span>`:'<div class="bar"></div><span>Closed</span>'}</div>`}).join('');
-const t=$('toast');let tm;const toast=m=>{t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),2800)};
-$('go').onclick=()=>toast('On the real site this sends your request straight to the shop: '+$('sum').textContent);
-const red=matchMedia('(prefers-reduced-motion:reduce)').matches;let anim;
-const glide=(el,center)=>{const r=el.getBoundingClientRect();const y0=scrollY;let y1=y0+r.top-(center?Math.max(0,(innerHeight-r.height)/2):24);y1=Math.max(0,Math.min(y1,document.documentElement.scrollHeight-innerHeight));if(red){scrollTo(0,y1);return}cancelAnimationFrame(anim);const d=Math.min(1100,Math.max(550,Math.abs(y1-y0)*.45)),t0=performance.now();const e=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;const step=n=>{const k=Math.min(1,(n-t0)/d);scrollTo(0,y0+(y1-y0)*e(k));if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
-['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>cancelAnimationFrame(anim),{passive:true}));
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();glide(el)});
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='book'){glide($('book'),true);const bk=$('book');bk.classList.remove('pulse');void bk.offsetWidth;bk.classList.add('pulse')}else if(g==='call')toast('On the real site this calls (713) 659-7600 in one tap');else toast('On the real site this opens Google Maps directions')});
+const S=[
+ ['Brakes squeal or grind','Worn brake pads are the most common cause. Grinding can mean the pads are gone and the rotors are getting damaged.','Inspect pads and rotors, then quote replacement only if needed.','Don’t wait on grinding: it gets more expensive fast.'],
+ ['A/C blows warm air','Often low refrigerant from a small leak, or a failing compressor or fan.','Check pressures, look for leaks, test the compressor and fan.','In Houston heat, small A/C problems rarely fix themselves.'],
+ ['Check engine light is on','It can be anything from a loose gas cap to a sensor or misfire.','Read the code with a scanner and explain what it actually means.','A flashing light means stop driving and call us.'],
+ ['Car won’t start','Usually the battery, starter or alternator.','Test the battery and charging system first, the quickest and cheapest check.','Clicking sound? Often the battery or starter.'],
+ ['Oil change is due','Regular oil changes protect the engine.','Quick oil and filter change with a look at fluids, tires and lights.','No appointment needed for most oil changes.']
+];
+function show(i){$('sym').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const s=S[i];
+ $('ans').innerHTML=`<h3>${s[0]}</h3><dl><div><dt>What it usually means</dt><dd>${s[1]}</dd></div><div><dt>What we check first</dt><dd>${s[2]}</dd></div><div><dt>Good to know</dt><dd>${s[3]}</dd></div></dl><p class="note">General guidance only. We confirm everything with a real inspection.</p><button class="btn" data-call>Call to book a check</button>`}
+$('sym').innerHTML=S.map(s=>`<button type="button" aria-pressed="false">${s[0]}</button>`).join('');
+$('sym').onclick=e=>{const b=e.target.closest('button');if(b)show([...$('sym').children].indexOf(b))};
+show(0);
+const to=$('toast');let tm;const toast=m=>{to.textContent=m;to.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>to.classList.remove('on'),2600)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-call],[data-go]');if(!b)return;toast(b.dataset.call!==undefined?'On the real site this calls (713) 659-7600 in one tap':'On the real site this opens Google Maps directions')});
 }
 </script>
 </body>
