@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Texas Auto Repair & Body Shop — Website concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--dark:#1b1b1d;--dark2:#2a2a2d;--acc:#ff6a13;--accink:#1f0b00;--bg:light-dark(#f4f2ef,#111112);--ink:light-dark(#18181a,#f1eeea);--soft:light-dark(#5e5a55,#aaa59f);--card:light-dark(#ffffff,#1d1d20);--line:light-dark(#e3ded7,#303034);--hi:#ffffff;--hs:#bdbab6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Oswald",sans-serif;line-height:1.08;margin:0;font-weight:700;letter-spacing:-.01em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--acc);color:var(--accink);border:0;border-radius:12px;padding:13px 22px;min-height:48px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:#000;color:#ddd;text-align:center;font-size:13px;padding:7px 16px}
+.top{background:var(--dark);color:var(--hi);position:relative;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;position:relative;z-index:2}
+.logo{font-family:"Oswald",sans-serif;font-size:24px;font-weight:700;line-height:1.1}
+.logo small{display:block;font:500 12px "Source Sans 3";color:var(--hs);letter-spacing:.04em}
+nav .links{display:flex;gap:24px;font-size:15px}
+nav a{color:var(--hs);text-decoration:none}
+@media(max-width:820px){nav .links{display:none}}
+nav .btn{white-space:nowrap;flex:none}
+@media(max-width:600px){nav .btn{padding:10px 14px;font-size:15px;min-height:44px}.logo{font-size:20px}.orn{opacity:.45}}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding:34px 0 84px;position:relative;z-index:2}
+.tag{display:inline-block;background:var(--dark2);color:var(--acc);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(40px,5.6vw,68px);color:var(--hi)}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:var(--hs);font-size:18px;max-width:30em;margin:20px 0}
+.rate{display:flex;gap:16px;align-items:center;margin-top:28px;font-size:15px;color:var(--hs)}
+.rate b{font-family:"Oswald",sans-serif;font-size:44px;color:var(--acc);line-height:1}
+.rate .st{color:var(--acc);letter-spacing:2px}
+.orn{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:30px;padding:16px 0 56px}}
+</style>
+<div class="demo">Website concept by <b>WebCraft</b> for Texas Auto Repair & Body Shop • Demo, not the official site</div>
+<header class="top">
+<svg class="orn" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#ff6a13" stroke-opacity=".22" fill="none"><line x1="-120" y1="760" x2="260" y2="0" stroke-width="60"/><line x1="40" y1="760" x2="420" y2="0" stroke-width="14"/><line x1="900" y1="760" x2="1280" y2="0" stroke-width="40"/><line x1="1010" y1="760" x2="1390" y2="0" stroke-width="8"/></g></svg>
+<div class="wrap">
+<nav><div class="logo">Texas Auto Repair & Body Shop<small>DOWNTOWN HOUSTON • MECHANICAL & BODY</small></div>
+<div class="links"><a href="#services">Services</a><a href="#why">Why us</a><a href="#visit">Hours &amp; location</a></div>
+<button class="btn" data-go="call">Call the shop</button></nav>
+<div class="hero">
+<div>
+<span class="tag">Mechanical repairs + body & paint</span>
+<h1>Runs right.<br><em>Looks right.</em></h1>
+<p>One shop on Main Street for both: brakes, diagnostics and oil changes, plus dent and paint repair. Honest quotes and fair billing.</p>
+<div class="rate"><b>4.2</b><div><div class="st">★★★★★</div>105 Google reviews</div></div>
+</div>
+
+<style>
+.book{background:var(--card);color:var(--ink);border-radius:22px;padding:26px;box-shadow:0 30px 60px -20px #0009}
+.book h3{font-size:26px;margin-bottom:4px}
+.book .sub{color:var(--soft);font-size:15px;margin:0 0 14px}
+.lbl{font-size:13px;color:var(--soft);margin:16px 0 8px;font-weight:700;text-transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:none;border-radius:10px;padding:9px 14px;min-height:44px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--dark);color:var(--hi);border-color:var(--dark)}
+.go{margin-top:22px;width:100%;background:var(--acc);color:var(--accink);border:0;border-radius:14px;min-height:54px;font-weight:700;font-size:17px}
+.go:disabled{opacity:.45;cursor:default}
+.book.pulse{animation:pulse 1.2s ease .5s}
+@keyframes pulse{0%,100%{box-shadow:0 30px 60px -20px #0009}40%{box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 55%,transparent),0 30px 60px -20px #0009}}
+.sum{font-size:14px;color:var(--soft);margin-top:10px;text-align:center;min-height:1.6em}
+</style>
+<div class="book" id="book">
+<h3>Get a free estimate</h3>
+<p class="sub">Mechanical or body work, tell us and we’ll quote it.</p>
+<div class="lbl">Service</div><div class="chips" data-k="a" id="c1"></div>
+<div class="lbl">Vehicle</div><div class="chips" data-k="b" id="c2"></div>
+<div class="lbl">When</div><div class="chips" data-k="c" id="c3"></div>
+<button class="go" id="go" disabled>Request estimate</button>
+<div class="sum" id="sum"></div>
+</div>
+</div></div>
+</header>
+
+<main>
+<style>
+.band{padding:92px 0}
+.head{max-width:620px;margin-bottom:38px}
+.head h2{font-size:clamp(32px,4.2vw,50px)}
+.head p{color:var(--soft);margin:12px 0 0}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.svc article{background:var(--card);border-radius:18px;padding:26px 24px;border:1px solid var(--line)}
+.svc svg{width:44px;height:44px;stroke:var(--acc);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
+.svc h3{font-size:22px;margin-bottom:6px}
+.svc p{color:var(--soft);margin:0;font-size:16px}
+</style>
+<section class="band" id="services"><div class="wrap">
+<div class="head"><h2>Two shops in one</h2><p>Mechanical repairs and body work under one roof.</p></div>
+<div class="svc" id="svc"></div>
+</div></section>
+
+<style>
+.love{background:var(--dark);color:var(--hi);border-radius:28px;padding:56px clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center}
+.love h2{font-size:clamp(30px,3.8vw,46px)}
+.love h2 span{color:var(--acc)}
+.love>div>p{color:var(--hs)}
+.pts{display:grid;gap:12px}
+.pts>div{display:flex;gap:16px;align-items:flex-start;background:var(--dark2);border-radius:16px;padding:18px 20px}
+.pts i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--accink);display:grid;place-items:center;font-style:normal;font-weight:700}
+.pts b{display:block;font-size:17px}
+.pts span{color:var(--hs);font-size:15px}
+@media(max-width:860px){.love{grid-template-columns:1fr}}
+</style>
+<section id="why"><div class="wrap"><div class="love">
+<div><h2>Honest quotes.<br><span>Fair bills.</span></h2><p>What customers say in their Google reviews:</p></div>
+<div class="pts"><div><i>✓</i><div><b>Honest mechanics</b><span>Transparent quotes, no surprises on the bill.</span></div></div><div><i>✓</i><div><b>Fast service</b><span>Well-equipped to handle all kinds of issues.</span></div></div><div><i>✓</i><div><b>Reasonable prices</b><span>Fair pricing on mechanical and body work.</span></div></div></div>
+</div></div></section>
+
+<style>
+.vis{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.vis>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+.vis h3{font-size:22px;margin-bottom:16px}
+.wk{display:grid;gap:8px}
+.wk>div{display:grid;grid-template-columns:3em minmax(0,1fr) 9.5em;gap:12px;align-items:center;font-size:15px}
+.wk>div>span:last-child{color:var(--soft);font-size:14px;text-align:end}
+.bar{height:10px;border-radius:9px;background:var(--line);position:relative}
+.bar i{position:absolute;top:0;bottom:0;background:var(--acc);border-radius:9px}
+.wk .now{font-weight:700}
+.addr p{margin:0 0 14px;color:var(--soft)}
+.addr b{color:var(--ink)}
+@media(max-width:860px){.vis{grid-template-columns:1fr}}
+</style>
+<section class="band" id="visit"><div class="wrap">
+<div class="head"><h2>Visit the shop</h2><p>Downtown on Main Street, with accessible entrance and parking.</p></div>
+<div class="vis">
+<div><h3>Opening hours</h3><div class="wk" id="wk"></div></div>
+<div class="addr"><h3>Find us</h3>
+<p><b>Address</b><br>2215 Main St, Houston, TX 77002</p>
+<p><b>Phone</b><br>(713) 223-5231</p>
+<p><b>Good to know</b><br>Cards, debit and tap-to-pay accepted</p>
+<button class="btn" data-go="map">Get directions</button></div>
+</div></div></section>
+</main>
+
+<style>
+footer{background:var(--dark);color:var(--hs);padding:60px 0 40px;text-align:center}
+footer h2{color:var(--hi);font-size:clamp(28px,3.8vw,44px);margin-bottom:22px}
+footer small{display:block;margin-top:40px;font-size:13px;opacity:.75}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);opacity:0;background:#000;color:#fff;padding:14px 22px;border-radius:12px;z-index:9;transition:.3s;max-width:90vw;text-align:center;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<footer><div class="wrap">
+<h2>Fix it and make it shine.</h2>
+<button class="btn" data-go="book">Get a free estimate</button>
+<small>A website concept by WebCraft for Texas Auto Repair & Body Shop, built from your public Google listing. The real site would use your own photos, prices and booking.</small>
+</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const svc=[["<circle cx=\"24\" cy=\"24\" r=\"16\"/><circle cx=\"24\" cy=\"24\" r=\"6\"/><path d=\"M10 16 a16 16 0 0 1 8 -7\"/>", "Brakes", "A specialty: pads, rotors and full brake jobs."], ["<rect x=\"8\" y=\"10\" width=\"32\" height=\"22\" rx=\"3\"/><path d=\"M14 38 h20 M24 32 v6 M14 24 l5 -6 4 4 5 -7 6 9\"/>", "Accurate diagnostics", "We find the real problem first."], ["<path d=\"M24 8 C 24 8, 14 20, 14 28 a10 10 0 0 0 20 0 C 34 20, 24 8, 24 8z\"/>", "Oil changes", "Quick service, done right."], ["<path d=\"M10 8 h22 v10 H10z\"/><path d=\"M32 13 h6 v10 H22 v6\"/><rect x=\"19\" y=\"29\" width=\"6\" height=\"12\" rx=\"2\"/>", "Paint repair", "Scratches and faded paint, matched and refinished."], ["<path d=\"M6 30 l6 -10 h18 l8 10 v6 H6z\"/><circle cx=\"14\" cy=\"37\" r=\"4\"/><circle cx=\"32\" cy=\"37\" r=\"4\"/><path d=\"M20 24 q4 4 8 0\"/>", "Body & dent repair", "Dents and collision damage repaired."], ["<path d=\"M30 8 a10 10 0 0 0 -9 14 L8 35 a4 4 0 0 0 5 5 L26 27 a10 10 0 0 0 14 -9 l-6 6 -6 -2 -2 -6z\"/>", "General maintenance", "Keep your car running smoothly."]],HR=[null, [8, 18], [8, 18], [8, 18], [8, 18], [8, 18], [9, 16]],C=[["Brakes", "Diagnostics", "Oil change", "Paint repair", "Dent repair", "Other"],["Car", "SUV", "Truck"],["Today", "Tomorrow", "This week"]];
+$('svc').innerHTML=svc.map(s=>`<article><svg viewBox="0 0 48 48" aria-hidden="true">${s[0]}</svg><h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('');
+const st={};
+function upd(){const v=['a','b','c'].map(k=>st[k]);const ok=v.every(Boolean);$('go').disabled=!ok;$('sum').textContent=ok?v.join(' • '):'Choose a service, vehicle and time'}
+['c1','c2','c3'].forEach((id,i)=>{const el=$(id);el.innerHTML=C[i].map(x=>`<button type="button" aria-pressed="false">${x}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));st[el.dataset.k]=b.textContent;upd()}});
+upd();
+const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],A=7,Z=19,today=new Date().getDay();
+const f=h=>{if(h===24||h===0)return'12 AM';const H=Math.floor(h),m=Math.round((h-H)*60),hh=H%12||12;return hh+(m?':'+String(m).padStart(2,'0'):'')+(H<12?' AM':' PM')};
+$('wk').innerHTML=[1,2,3,4,5,6,0].map(i=>{const h=HR[i];return `<div class="${i===today?'now':''}"><span>${dn[i]}</span>${h?`<div class="bar"><i style="left:${(h[0]-A)/(Z-A)*100}%;width:${(h[1]-h[0])/(Z-A)*100}%"></i></div><span>${h[1]-h[0]>=24?'Open 24 hours':f(h[0])+' – '+f(h[1])}</span>`:'<div class="bar"></div><span>Closed</span>'}</div>`}).join('');
+const t=$('toast');let tm;const toast=m=>{t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),2800)};
+$('go').onclick=()=>toast('On the real site this sends your request straight to the shop: '+$('sum').textContent);
+const red=matchMedia('(prefers-reduced-motion:reduce)').matches;let anim;
+const glide=(el,center)=>{const r=el.getBoundingClientRect();const y0=scrollY;let y1=y0+r.top-(center?Math.max(0,(innerHeight-r.height)/2):24);y1=Math.max(0,Math.min(y1,document.documentElement.scrollHeight-innerHeight));if(red){scrollTo(0,y1);return}cancelAnimationFrame(anim);const d=Math.min(1100,Math.max(550,Math.abs(y1-y0)*.45)),t0=performance.now();const e=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;const step=n=>{const k=Math.min(1,(n-t0)/d);scrollTo(0,y0+(y1-y0)*e(k));if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>cancelAnimationFrame(anim),{passive:true}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();glide(el)});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='book'){glide($('book'),true);const bk=$('book');bk.classList.remove('pulse');void bk.offsetWidth;bk.classList.add('pulse')}else if(g==='call')toast('On the real site this calls (713) 223-5231 in one tap');else toast('On the real site this opens Google Maps directions')});
+}
+</script>
+</body>
+</html>
