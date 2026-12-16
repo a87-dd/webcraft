@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ويب كرافت — مواقع تشتغل وأنت نايم</title>
+<meta name="description" content="ويب كرافت: تصميم مواقع للأنشطة التجارية في السعودية. تشوف التصور قبل لا تدفع.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700;800&family=Noto+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080d;--ink:#f3f1ea;--mute:#8f93a3;--line:#1d2030;--amber:#ffb547;--red:#ff4d5e;--cyan:#6ae3ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font-family:"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:auto;padding:0 26px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .4s,backdrop-filter .4s}
+nav.s{background:rgba(7,8,13,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-family:Changa;font-weight:800;font-size:22px;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 18px var(--amber)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:15px;color:#c9cbd6}
+nav ul a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font:inherit;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.a{background:var(--amber);color:#1a1205;box-shadow:0 10px 40px -10px rgba(255,181,71,.6)}
+.btn.a:hover{background:#ffc66e}
+.btn.g{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.16)}
+.btn.g:hover{background:rgba(255,255,255,.12)}
+header{position:relative;height:100svh;min-height:620px;overflow:hidden}
+#city{position:absolute;inset:0;width:100%;height:100%;display:block}
+header .shade{position:absolute;inset:0;background:radial-gradient(70% 60% at 82% 52%,rgba(7,8,13,.78) 0%,rgba(7,8,13,.35) 55%,transparent 80%),linear-gradient(180deg,rgba(7,8,13,.15) 0%,rgba(7,8,13,0) 40%,rgba(7,8,13,.55) 78%,var(--bg) 100%);pointer-events:none}
+@media(max-width:700px){header .shade{background:linear-gradient(180deg,rgba(7,8,13,.2) 0%,rgba(7,8,13,.5) 30%,rgba(7,8,13,.55) 72%,var(--bg) 100%)}}
+.hero{position:absolute;inset:0;display:flex;align-items:center}
+.hero .wrap{width:100%}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#dfe1ea;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:6px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.tag b{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+h1{font-family:Changa;font-weight:800;font-size:clamp(44px,7.4vw,104px);line-height:1.05;margin:22px 0 18px;letter-spacing:-.5px;max-width:11em;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+h1 span{color:var(--amber)}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:#d4d6df;max-width:32em;font-weight:300;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll i{width:1px;height:38px;background:linear-gradient(var(--amber),transparent);animation:dr 2s ease-in-out infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+section{padding:120px 0;position:relative}
+.eye{font-family:Changa;font-size:14px;color:var(--amber);letter-spacing:1px}
+h2{font-family:Changa;font-weight:700;font-size:clamp(32px,4.4vw,58px);line-height:1.15;margin-top:10px}
+.lead{color:var(--mute);font-size:18px;max-width:36em;margin-top:14px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.sv{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.card{background:linear-gradient(180deg,#10121b,#0b0c13);border:1px solid var(--line);border-radius:22px;padding:28px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.card:hover{border-color:#383c55;transform:translateY(-4px)}
+.card:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,var(--c,var(--amber)) 0%,transparent 70%);opacity:.14;top:-60px;left:-60px;transition:opacity .3s}
+.card:hover:after{opacity:.28}
+.card svg{width:34px;height:34px;stroke:var(--c,var(--amber));fill:none;stroke-width:1.6;margin-bottom:22px}
+.card h3{font-family:Changa;font-size:22px;font-weight:700;margin-bottom:6px}
+.card p{color:var(--mute);font-size:15px}
+.road{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:start}
+.steps{position:relative;padding-right:40px}
+.steps:before{content:"";position:absolute;right:11px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(to bottom,#2a2e42 0 10px,transparent 10px 20px)}
+.car{position:absolute;right:4px;top:0;width:16px;height:16px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 6px rgba(255,181,71,.15),0 0 30px var(--amber);transition:top .15s linear}
+.st{position:relative;padding:4px 0 48px}
+.st:last-child{padding-bottom:0}
+.st b{font-family:Changa;font-size:14px;color:var(--amber)}
+.st h3{font-family:Changa;font-size:26px;margin:2px 0 6px}
+.st p{color:var(--mute);max-width:30em}
+.free{background:radial-gradient(900px 400px at 80% 0%,rgba(255,181,71,.12),transparent 60%),#0b0c13;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.free .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.phone{justify-self:center;width:260px;aspect-ratio:9/18.5;border-radius:40px;border:8px solid #1c1f2c;background:#0f111a;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px #2a2e42;overflow:hidden;position:relative}
+.phone .sc{position:absolute;inset:0;padding:22px 16px;display:flex;flex-direction:column;gap:10px;transition:opacity .6s}
+.phone .bar{height:10px;border-radius:6px;background:#22263a}
+.phone .hero2{height:120px;border-radius:16px;background:linear-gradient(135deg,var(--p1),var(--p2))}
+.phone .row{display:flex;gap:8px}.phone .row i{flex:1;height:54px;border-radius:12px;background:#1a1d2b}
+.phone .btn2{height:36px;border-radius:999px;background:var(--p1);margin-top:auto;margin-bottom:22px}
+.phone small{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:11px;color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.chips button{font:inherit;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid #2a2e42;background:transparent;color:#d4d6df;cursor:pointer;transition:.2s}
+.chips button.on{background:#fff;color:#0b0c13;border-color:#fff}
+.faq{max-width:820px;margin:50px auto 0}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 0;font-size:19px;font-weight:600;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-family:Changa;color:var(--amber);font-size:26px;line-height:1;transition:transform .25s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:24px;max-width:44em}
+.end{text-align:center;padding:140px 0}
+.end h2{font-size:clamp(38px,6vw,84px);max-width:12em;margin:10px auto 0}
+.end h2 span{color:var(--amber)}
+.end .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:26px 0;color:#5f6374;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){nav ul{display:none}.sv{grid-template-columns:1fr 1fr}.road,.free .wrap{grid-template-columns:1fr;gap:44px}section{padding:84px 0}nav .btn{padding:10px 16px;font-size:13px}}
+@media(max-width:560px){.sv{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.scroll i{animation:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+<a class="logo" href="#top"><i></i>ويب كرافت</a>
+<ul><li><a href="#what">وش نسوي</a></li><li><a href="#how">كيف نشتغل</a></li><li><a href="#free">التصور المجاني</a></li><li><a href="#faq">أسئلة</a></li></ul>
+<a class="btn a" href="https://wa.me/message/IYRYMKOZBCHUK1" target="_blank" rel="noopener">كلمنا</a>
+</div></nav>
+
+<header id="top">
+<canvas id="city" aria-hidden="true"></canvas>
+<div class="shade"></div>
+<div class="hero"><div class="wrap">
+<span class="tag"><b></b>مواقع للأنشطة التجارية في السعودية</span>
+<h1>المدينة ما تنام،<br><span>وموقعك بعد.</span></h1>
+<p>محلك يقفل الساعة 11، بس الزباين يدورون عليك طول الليل. نسوي لك موقع يستقبلهم ويرد عليهم ويحجز لهم، وأنت نايم.</p>
+<div class="cta"><a class="btn a" href="https://wa.me/message/IYRYMKOZBCHUK1" target="_blank" rel="noopener">اطلب تصورك المجاني</a><a class="btn g" href="#how">كيف نشتغل؟</a></div>
+</div></div>
+<div class="scroll"><i></i>انزل</div>
+</header>
+
+<section id="what"><div class="wrap">
+<div class="rv"><div class="eye">وش نسوي</div><h2>موقع يشتغل لك،<br>مو بس يتفرجون عليه.</h2></div>
+<div class="sv">
+<div class="card rv" style="--c:var(--amber)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg><h3>حجز مواعيد</h3><p>للعيادات والصالونات: الزبون يختار الخدمة والوقت بنفسه.</p></div>
+<div class="card rv" style="--c:var(--cyan)"><svg viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 9 19z"/><path d="M9 10h6M9 13h4"/></svg><h3>طلب بالواتساب</h3><p>المنيو أو المنتجات بالصور، والطلب يوصلك جاهز على الواتساب.</p></div>
+<div class="card rv" style="--c:var(--red)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><h3>معرض أعمال</h3><p>للمقاولين والمصممين والمطابخ: شغلك يقنع العميل قبل لا يتصل.</p></div>
+<div class="card rv" style="--c:#b48cff"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>تظهر في قوقل</h3><p>موقعك مربوط بخرائط قوقل، والزبون يوصلك بضغطة.</p></div>
+</div>
+</div></section>
+
+<section id="how" style="padding-top:40px"><div class="wrap road">
+<div class="rv" style="position:sticky;top:120px"><div class="eye">كيف نشتغل</div><h2>من أول رسالة<br>لين الموقع يشتغل.</h2><p class="lead">طريق واضح، وتعرف وين وصلنا في كل خطوة.</p></div>
+<div class="steps" id="steps"><span class="car" id="car"></span>
+<div class="st rv"><b>01</b><h3>تكلمنا</h3><p>رسالة واتساب وحدة: وش نشاطك، ووين زباينك، ووش تبي الموقع يسوي.</p></div>
+<div class="st rv"><b>02</b><h3>نسوي لك تصور مجاني</h3><p>نصمم لك شكل موقعك الحقيقي باسمك وألوانك. تشوفه على جوالك قبل لا تلتزم بأي شي.</p></div>
+<div class="st rv"><b>03</b><h3>نعدّل معك</h3><p>تقول لنا وش يعجبك ووش لا، ونعدّل لين يصير مثل ما تبي.</p></div>
+<div class="st rv"><b>04</b><h3>ينزل الموقع</h3><p>نرفعه على دومينك، ونربطه بقوقل وبالواتساب، ونعلمك كيف تتابعه.</p></div>
+<div class="st rv"><b>05</b><h3>نكمل معك</h3><p>تبي تغير سعر أو تضيف عرض؟ ترسل لنا ونحدثه لك.</p></div>
+</div>
+</div></section>
+
+<section class="free" id="free"><div class="wrap">
+<div class="rv">
+<div class="eye">التصور المجاني</div>
+<h2>تشوف موقعك<br>قبل لا تدفع ريال.</h2>
+<p class="lead">ما نطلب منك تثق فينا من الكلام. نصمم لك تصور حقيقي لنشاطك، وإذا ما عجبك ما عليك شي.</p>
+<div class="chips" id="chips"><button class="on" data-k="0">عيادة</button><button data-k="1">صالون</button><button data-k="2">مطعم</button><button data-k="3">مقاول</button></div>
+</div>
+<div class="phone rv" id="phone"><div class="sc" id="sc"><div class="bar" style="width:40%"></div><div class="hero2"></div><div class="bar"></div><div class="bar" style="width:70%"></div><div class="row"><i></i><i></i></div><div class="row"><i></i><i></i></div><div class="btn2"></div></div><small id="ph">مثال توضيحي</small></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<div class="rv" style="text-align:center"><div class="eye">أسئلة</div><h2>اللي يسألونه دايم</h2></div>
+<div class="faq">
+<details class="rv"><summary>التصور المجاني صدق مجاني؟</summary><p>إيه. نصمم لك تصور مبدئي تشوفه، وإذا ما عجبك تقول لنا لا شكراً، وخلاص.</p></details>
+<details class="rv"><summary>كم ياخذ الموقع وقت؟</summary><p>يعتمد على حجم الموقع. الصفحة الواحدة أسرع بكثير من موقع فيه حجز ومنتجات. نعطيك مدة واضحة قبل ما نبدأ.</p></details>
+<details class="rv"><summary>أنا عندي انستقرام، ليش أحتاج موقع؟</summary><p>الانستقرام ما يطلع في بحث قوقل مثل الموقع، وما يستقبل حجوزات بشكل مرتب. الموقع يكمل حساباتك، ما يلغيها.</p></details>
+<details class="rv"><summary>أقدر أعدل الموقع بعدين؟</summary><p>أكيد. ترسل لنا التعديل ونسويه، أو نعلمك تسويه بنفسك.</p></details>
+</div>
+</div></section>
+
+<section class="end"><div class="wrap rv">
+<div class="eye">جاهز؟</div>
+<h2>خل موقعك يشتغل <span>الليلة.</span></h2>
+<div class="cta" style="margin-top:36px"><a class="btn a" href="https://wa.me/message/IYRYMKOZBCHUK1" target="_blank" rel="noopener">كلمنا على الواتساب</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>© ويب كرافت</span><span>صُنع في السعودية</span></div></footer>
+
+<script>
+// ---------- night city timelapse (original, procedural) ----------
+const cv=document.getElementById('city'),cx=cv.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,DPR,layers=[],cars=[],stars=[],t0=performance.now(),vis=true;
+function rnd(a,b){return a+Math.random()*(b-a)}
+function build(){
+  DPR=Math.min(devicePixelRatio||1,innerWidth<700?1.5:1.25);
+  W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+  const road=H*.78;layers=[];
+  [[.42,.55,'#121526',.35],[.3,.72,'#0d1020',.6],[.18,.9,'#090b16',1]].forEach(([hMin,hMax,col,lit],li)=>{
+    const b=[];let x=-20;
+    while(x<W+20){const w=rnd(26,70)*(1+li*.25),h=rnd(hMin,hMax)*road*(.55+li*.12);const win=[];
+      const cols=Math.floor(w/9),rows=Math.floor(h/12);
+      for(let r=1;r<rows-1;r++)for(let c=1;c<cols;c++)if(Math.random()<.45*lit)win.push([c*9-3,r*12,Math.random()*6.28,Math.random()<.12]);
+      b.push({x,w,h,win,ant:Math.random()<.15&&li==2});x+=w+rnd(0,6)}
+    layers.push({b,col,li})});
+  stars=Array.from({length:Math.floor(W/8)},()=>[Math.random()*W,Math.random()*H*.5,Math.random()]);
+  cars=Array.from({length:Math.floor(W/22)},()=>newCar(true));
+}
+function newCar(init){const dir=Math.random()<.5?1:-1;const lane=dir>0?rnd(.80,.835):rnd(.85,.89);
+  return{dir,y:lane,x:init?Math.random()*W:(dir>0?-80:W+80),v:rnd(260,520),len:rnd(60,160)}}
+function sky(p){
+  // p: 0..1 cycle dusk->night->deep night->back
+  const k=(Math.sin(p*6.283)+1)/2;
+  const g=cx.createLinearGradient(0,0,0,H*.8);
+  const top=[Math.round(8+22*k),Math.round(10+14*k),Math.round(26+28*k)];
+  const mid=[Math.round(30+90*k),Math.round(22+40*k),Math.round(48+30*k)];
+  g.addColorStop(0,`rgb(${top})`);g.addColorStop(.75,`rgb(${mid})`);g.addColorStop(1,`rgb(${Math.round(60+120*k)},${Math.round(40+60*k)},${Math.round(50+20*k)})`);
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);return k}
+function frame(now){
+  if(!vis){requestAnimationFrame(frame);return}
+  const t=(now-t0)/1000,road=H*.78;
+  const k=sky((t/26)%1);
+  for(const s of stars){cx.globalAlpha=(1-k)*.8*(.5+.5*Math.sin(t*2+s[2]*9));cx.fillStyle='#fff';cx.fillRect(s[0],s[1],1.2,1.2)}
+  cx.globalAlpha=1;
+  // moving clouds (timelapse)
+  for(let i=0;i<4;i++){const cxp=((t*28*(i+1)*.5+i*400)%(W+600))-300,cy=H*(.12+i*.07);
+    const g=cx.createRadialGradient(cxp,cy,0,cxp,cy,260);g.addColorStop(0,`rgba(255,200,180,${.05+.06*k})`);g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(cxp-300,cy-120,600,240)}
+  for(const L of layers){
+    for(const b of L.b){const top=road-b.h;cx.fillStyle=L.col;cx.fillRect(b.x,top,b.w,b.h);
+      if(b.ant){cx.fillRect(b.x+b.w/2-1,top-22,2,22);cx.fillStyle=Math.sin(t*4)>0?'#ff4d5e':'#5a1b22';cx.beginPath();cx.arc(b.x+b.w/2,top-23,2.2,0,7);cx.fill()}
+      for(const w of b.win){const on=w[3]?Math.sin(t*.7+w[2]*4)>.2:Math.sin(t*.15+w[2]*3)>-.6;if(!on)continue;
+        cx.fillStyle=L.li==2?(w[2]>5?'rgba(150,220,255,.85)':'rgba(255,196,110,.9)'):`rgba(255,196,110,${.25+L.li*.2})`;cx.fillRect(b.x+w[0],top+w[1],3,5)}}
+  }
+  // road
+  const rg=cx.createLinearGradient(0,road,0,H);rg.addColorStop(0,'#05060b');rg.addColorStop(1,'#020205');cx.fillStyle=rg;cx.fillRect(0,road,W,H-road);
+  cx.strokeStyle='rgba(255,255,255,.08)';cx.setLineDash([24,22]);cx.lineDashOffset=-t*120;cx.beginPath();cx.moveTo(0,H*.845);cx.lineTo(W,H*.845);cx.stroke();cx.setLineDash([]);
+  // light trails
+  cx.globalCompositeOperation='lighter';
+  const dt=Math.min(.05,(now-(frame.l||now))/1000);frame.l=now;
+  for(let i=0;i<cars.length;i++){const c=cars[i];c.x+=c.dir*c.v*dt;
+    if(c.x>W+200||c.x<-200){cars[i]=newCar(false);continue}
+    const y=H*c.y,x2=c.x-c.dir*c.len;const head=c.dir>0;
+    const g=cx.createLinearGradient(c.x,0,x2,0);
+    if(head){g.addColorStop(0,'rgba(255,240,210,.95)');g.addColorStop(.3,'rgba(255,190,90,.45)');g.addColorStop(1,'rgba(255,170,60,0)')}
+    else{g.addColorStop(0,'rgba(255,80,90,.95)');g.addColorStop(.4,'rgba(255,60,80,.4)');g.addColorStop(1,'rgba(255,40,60,0)')}
+    cx.strokeStyle=g;cx.lineWidth=head?2.4:2;cx.beginPath();cx.moveTo(c.x,y);cx.lineTo(x2,y);cx.stroke();
+    cx.lineWidth=7;cx.globalAlpha=.12;cx.beginPath();cx.moveTo(c.x,y);cx.lineTo(x2,y);cx.stroke();cx.globalAlpha=1}
+  // reflection glow on road
+  const rf=cx.createLinearGradient(0,road,0,road+40);rf.addColorStop(0,`rgba(255,170,80,${.06+.05*k})`);rf.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=rf;cx.fillRect(0,road,W,40);
+  cx.globalCompositeOperation='source-over';
+  if(!RM)requestAnimationFrame(frame)
+}
+build();requestAnimationFrame(frame);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();if(RM)requestAnimationFrame(frame)},150)});
+new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:0}).observe(cv);
+document.addEventListener('visibilitychange',()=>{vis=!document.hidden});
+
+// ---------- nav / reveal / road car ----------
+const nav=document.getElementById('nav');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.parentElement.classList.contains('sv')?(i%4)*80:0)+'ms';io.observe(el)});
+const steps=document.getElementById('steps'),car=document.getElementById('car');
+function onScroll(){nav.classList.toggle('s',scrollY>40);
+  const r=steps.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.55-r.top)/r.height));car.style.top=(p*(r.height-16))+'px'}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// ---------- free concept phone ----------
+const P=[['#2bb39a','#0f3b3a','عيادة: حجز ومواعيد'],['#c9739b','#4a2341','صالون: خدمات وحجز'],['#ef6f51','#7a2a12','مطعم: منيو وطلب واتساب'],['#ffb547','#3b2a1e','مقاول: معرض أعمال']];
+const ph=document.getElementById('phone'),sc=document.getElementById('sc'),lbl=document.getElementById('ph');
+function setP(i){sc.style.opacity=0;setTimeout(()=>{ph.style.setProperty('--p1',P[i][0]);ph.style.setProperty('--p2',P[i][1]);lbl.textContent='مثال توضيحي · '+P[i][2];sc.style.opacity=1},250)}
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#chips button').forEach(x=>x.classList.remove('on'));b.classList.add('on');setP(+b.dataset.k)});setP(0);
+
+// ---------- smooth anchors (no hash change) ----------
+function glide(y){const s=scrollY,d=y-s,t0=performance.now(),D=Math.min(1000,320+Math.abs(d)*.3);let stop=false;const st=()=>stop=true;addEventListener('wheel',st,{once:true,passive:true});addEventListener('touchstart',st,{once:true,passive:true});(function f(n){if(stop)return;const p=Math.min(1,(n-t0)/D),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;scrollTo(0,s+d*e);if(p<1)requestAnimationFrame(f)})(t0)}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();glide(t.getBoundingClientRect().top+scrollY-(a.getAttribute('href')=='#top'?0:72))}));
+</script>
+</body>
+</html>
