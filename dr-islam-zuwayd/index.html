@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عيادة الدكتور إسلام زويد للأسنان — تصميم مقترح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#2bb39a;--mint2:#e6f6f2;--deep:#0f3b3a;--ink:#1d2b2b;--mute:#6b7b7a;--line:#e3eeeb;--sun:#ffcf6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Almarai,sans-serif;background:#fff;color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.demo{background:var(--deep);color:#a5cfc8;font-size:12px;text-align:center;padding:6px 12px}
+.wrap{max-width:1120px;margin:auto;padding:0 24px}
+nav{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);z-index:10;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo svg{width:34px;height:34px}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:12px 22px;border-radius:14px;font:inherit;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:.2s}
+.btn.m{background:var(--mint);color:#fff}.btn.m:hover{background:#24a089}
+.btn.s{background:var(--mint2);color:var(--deep)}
+header .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:70px}
+.rate{display:inline-flex;align-items:center;gap:8px;background:var(--mint2);color:var(--deep);padding:6px 14px;border-radius:999px;font-size:14px}
+.rate b{color:#f2a900;letter-spacing:2px}
+h1{font-size:clamp(36px,5vw,60px);line-height:1.25;font-weight:800;margin:18px 0 16px;color:var(--deep)}
+h1 span{color:var(--mint)}
+header p{color:var(--mute);font-size:18px;max-width:30em}
+.cta{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.blob{aspect-ratio:1;background:var(--mint2);border-radius:42% 58% 55% 45%/50% 45% 55% 50%;display:grid;place-items:center;position:relative}
+.blob svg{width:62%;filter:drop-shadow(0 20px 30px rgba(15,59,58,.15));animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.blob .chip{position:absolute;background:#fff;border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:0 10px 30px -12px rgba(0,0,0,.2)}
+.blob .chip b{display:block;color:var(--deep)}
+section{padding:84px 0}
+h2{font-size:clamp(28px,3.4vw,42px);line-height:1.3;font-weight:800;color:var(--deep)}
+.sub{color:var(--mute);margin-top:8px}
+.helper{background:var(--mint2);border-radius:32px;padding:40px;margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.helper>*{min-width:0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{font:inherit;text-align:right;background:#fff;border:2px solid transparent;border-radius:16px;padding:16px;cursor:pointer;transition:.15s}
+.opts button b{display:block;font-size:16px}
+.opts button small{color:var(--mute);font-size:13px}
+.opts button.on{border-color:var(--mint)}
+.res{background:#fff;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.res small{color:var(--mute);font-size:13px}
+.res h3{font-size:22px;color:var(--deep)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.days button,.times button{font:inherit;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.days button{display:flex;flex-direction:column;align-items:center;min-width:62px}
+.days button small{font-size:11px}
+.days button.on,.times button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.days button.on small{color:#a5cfc8}
+.times{display:flex;flex-wrap:wrap;gap:8px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.why div{border:1px solid var(--line);border-radius:22px;padding:24px}
+.why svg{width:38px;height:38px;stroke:var(--mint);fill:none;stroke-width:1.6;margin-bottom:12px}
+.why b{display:block;color:var(--deep);margin-bottom:4px}
+.why p{color:var(--mute);font-size:14px}
+.info{background:var(--deep);color:#fff;border-radius:36px 36px 0 0}
+.info h2{color:#fff}
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.ig div{background:rgba(255,255,255,.06);border-radius:20px;padding:22px}
+.ig small{color:#8fc9bf;display:block;font-size:13px}
+footer{background:var(--deep);color:#7fa9a2;font-size:13px;padding:0 0 26px}
+footer .wrap{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--deep);color:#fff;padding:12px 20px;border-radius:14px;font-size:14px;transition:.3s;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:880px){header .wrap,.helper{grid-template-columns:1fr}.why{grid-template-columns:1fr 1fr}.ig{grid-template-columns:1fr}.helper{padding:22px;border-radius:24px}section{padding:64px 0}.blob{max-width:340px;margin:auto}}
+</style>
+</head>
+<body>
+<div class="demo">تصميم مقترح من ويب كرافت لعيادة الدكتور إسلام زويد · مو الموقع الرسمي</div>
+<nav><div class="wrap">
+<a class="logo" href="#top"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#2bb39a"/><path d="M13 12c3-2 5 0 7 0s4-2 7 0c3 3 1 9 0 12-1 4-1 6-3 6s-2-5-4-5-2 5-4 5-2-2-3-6c-1-3-3-9 0-12z" fill="#fff"/></svg>د. إسلام زويد</a>
+<a class="btn m" href="#book">احجز موعد</a>
+</div></nav>
+
+<header id="top"><div class="wrap">
+<div>
+<span class="rate"><b>★★★★★</b> 5.0 · 227 تقييم في قوقل</span>
+<h1>كل تخصصات الأسنان،<br><span>في عيادة وحدة.</span></h1>
+<p>عيادة أسنان متكاملة في الرياض، بأجهزة حديثة وفريق يعطيك وقته. من الكشف والتنظيف لين التقويم والزراعة.</p>
+<div class="cta"><a class="btn m" href="#book">وش اللي يزعجك؟</a><a class="btn s" href="#info">الدوام والعنوان</a></div>
+</div>
+<div class="blob">
+<svg viewBox="0 0 200 220"><path d="M40 30c25-20 45 0 60 0s35-20 60 0c25 25 10 80 2 105-8 35-12 65-30 65s-15-50-32-50-14 50-32 50-22-30-30-65C30 110 15 55 40 30z" fill="#fff" stroke="#cfe9e3" stroke-width="3"/><path d="M70 60c10-6 20-4 28 2" stroke="#2bb39a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="chip" style="top:14%;right:-4%"><b>أجهزة حديثة</b>تشخيص أدق</div>
+<div class="chip" style="bottom:12%;left:-2%"><b>السبت – الخميس</b>1 الظهر – 8 المساء</div>
+</div>
+</div></header>
+
+<section id="book"><div class="wrap">
+<h2>قل لنا وش يزعجك</h2>
+<p class="sub">نوجهك للخدمة المناسبة ونرتب لك موعد.</p>
+<div class="helper">
+<div class="opts" id="opts">
+<button class="on" data-i="0"><b>ألم في السن</b><small>ألم، حساسية، تسوس</small></button>
+<button data-i="1"><b>أسناني مو مرتبة</b><small>تقويم، فراغات</small></button>
+<button data-i="2"><b>أبي ابتسامة أحلى</b><small>تبييض، تجميل</small></button>
+<button data-i="3"><b>سن مفقود</b><small>زراعة، تركيبات</small></button>
+<button data-i="4"><b>لطفلي</b><small>أسنان الأطفال</small></button>
+<button data-i="5"><b>كشف وتنظيف</b><small>فحص دوري</small></button>
+</div>
+<div class="res">
+<small>الخدمة المناسبة</small><h3 id="svc"></h3><p id="svcd" style="color:var(--mute);font-size:15px"></p>
+<small>اختر اليوم</small><div class="days" id="days"></div>
+<small>اختر الوقت</small><div class="times" id="times"></div>
+<button class="btn m" style="justify-content:center;margin-top:6px" id="go">أكد الموعد</button>
+</div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>ليش عيادتنا</h2>
+<div class="why">
+<div><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><b>5 نجوم</b><p>227 مراجع قيمونا في قوقل.</p></div>
+<div><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>أجهزة حديثة</b><p>تشخيص وعلاج بأحدث الأجهزة.</p></div>
+<div><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 1.5 6 5"/></svg><b>كل التخصصات</b><p>ما تحتاج تتنقل بين عيادات.</p></div>
+<div><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><b>دفع سهل</b><p>بطاقات الائتمان والخصم.</p></div>
+</div>
+</div></section>
+
+<section class="info" id="info"><div class="wrap">
+<h2>زورونا</h2>
+<div class="ig">
+<div><small>العنوان</small>شارع ابن سينا، الرياض</div>
+<div><small>الدوام</small>السبت – الخميس، 1 الظهر – 8 المساء</div>
+<div><small>الجوال</small><span dir="ltr">054 423 9856</span></div>
+</div>
+</div></section>
+<footer><div class="wrap"><span>© عيادة الدكتور إسلام زويد</span><span>تصميم مقترح من ويب كرافت</span></div></footer>
+
+<script>
+const S=[['علاج الألم والتسوس','نكشف على السن ونحدد السبب، ونعالجه بأقل ألم ممكن.'],['تقويم الأسنان','نقيم وضع أسنانك ونشرح لك خيارات التقويم المناسبة.'],['تجميل وتبييض','نصمم معك الابتسامة اللي تبيها بخطة واضحة.'],['الزراعة والتركيبات','نعوض السن المفقود بحل ثابت يرجع لك راحتك.'],['أسنان الأطفال','جو مريح لطفلك، وعلاج يناسب عمره.'],['كشف وتنظيف','فحص دوري وتنظيف يحافظ على أسنانك.']];
+const svc=document.getElementById('svc'),svcd=document.getElementById('svcd');
+function pick(i){svc.textContent=S[i][0];svcd.textContent=S[i][1]}
+document.querySelectorAll('#opts button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#opts button').forEach(x=>x.classList.remove('on'));b.classList.add('on');pick(+b.dataset.i)});pick(0);
+const dn=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];const days=document.getElementById('days');
+let d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Riyadh'})),out=[];
+while(out.length<6){d.setDate(d.getDate()+1);if(d.getDay()!==5)out.push(new Date(d))}
+days.innerHTML=out.map((x,i)=>`<button class="${i?'':'on'}"><small>${dn[x.getDay()]}</small>${x.getDate()}/${x.getMonth()+1}</button>`).join('');
+document.getElementById('times').innerHTML=['1:00','2:30','4:00','5:30','7:00'].map((t,i)=>`<button class="${i==1?'on':''}">${t} م</button>`).join('');
+['days','times'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+const T=document.createElement('div');T.className='toast';document.body.appendChild(T);
+function toast(m){T.textContent=m;T.classList.add('on');clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove('on'),2800)}
+document.getElementById('go').onclick=()=>toast('تصميم مقترح — في الموقع الفعلي يوصل الحجز للعيادة مباشرة');
+function glide(y){const s=scrollY,dd=y-s,t0=performance.now(),D=Math.min(900,300+Math.abs(dd)*.35);let stop=false;const st=()=>stop=true;addEventListener('wheel',st,{once:true,passive:true});addEventListener('touchstart',st,{once:true,passive:true});(function f(n){if(stop)return;const p=Math.min(1,(n-t0)/D),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;scrollTo(0,s+dd*e);if(p<1)requestAnimationFrame(f)})(t0)}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();glide(t.getBoundingClientRect().top+scrollY-68)}));
+</script>
+</body>
+</html>

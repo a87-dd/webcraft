@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شركة المحامية مها العبدالكريم — تصميم مقترح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--iv:#faf6f1;--iv2:#f1e9df;--plum:#4a2341;--plum2:#7a3e6c;--rose:#c9a1b6;--ink:#2b1f29;--mute:#80707b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Kufi Arabic",sans-serif;background:var(--iv);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.demo{background:var(--plum);color:#e5cddb;font-size:12px;text-align:center;padding:6px 12px}
+.wrap{max-width:1080px;margin:auto;padding:0 24px}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:84px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo i{width:44px;height:44px;border-radius:50%;background:var(--plum);color:var(--iv);display:grid;place-items:center;font-style:normal;font-family:"Noto Naskh Arabic";font-size:22px}
+.logo b{font-weight:600;font-size:15px;line-height:1.4}
+.logo small{display:block;color:var(--mute);font-weight:300;font-size:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;border:0;cursor:pointer;transition:.2s}
+.btn.p{background:var(--plum);color:#fff}.btn.p:hover{background:var(--plum2)}
+.btn.o{border:1px solid var(--plum);color:var(--plum);background:transparent}.btn.o:hover{background:var(--plum);color:#fff}
+header .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;padding-top:40px;padding-bottom:80px}
+h1{font-family:"Noto Naskh Arabic";font-size:clamp(38px,5vw,64px);line-height:1.35;color:var(--plum);font-weight:700}
+header p{color:var(--mute);font-size:17px;margin:18px 0 30px;font-weight:300;max-width:30em}
+.arch{aspect-ratio:4/5;border-radius:240px 240px 24px 24px;background:linear-gradient(160deg,var(--plum) 0%,var(--plum2) 60%,var(--rose) 130%);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:34px}
+.arch svg{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
+.arch .q{position:relative;color:#fff}
+.arch .q b{font-family:"Noto Naskh Arabic";font-size:54px;line-height:1;display:block}
+.arch .q span{font-size:14px;opacity:.85}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:13px;background:var(--iv2);color:var(--plum);padding:6px 14px;border-radius:999px;margin-bottom:18px}
+section{padding:90px 0}
+h2{font-family:"Noto Naskh Arabic";font-size:clamp(28px,3.4vw,42px);color:var(--plum);line-height:1.4}
+.mode{background:#fff;border-radius:32px;padding:44px;box-shadow:0 30px 60px -40px rgba(74,35,65,.35)}
+.sw{display:inline-flex;background:var(--iv2);border-radius:999px;padding:5px;margin:22px 0 34px}
+.sw button{font:inherit;font-size:15px;border:0;background:transparent;padding:10px 26px;border-radius:999px;cursor:pointer;color:var(--mute);transition:.25s}
+.sw button.on{background:var(--plum);color:#fff}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mg div{padding:24px;border-radius:20px;background:var(--iv);transition:.3s}
+.mg b{display:block;font-size:17px;margin-bottom:6px;color:var(--plum)}
+.mg p{font-size:14px;color:var(--mute)}
+.mg i{font-style:normal;font-family:"Noto Naskh Arabic";font-size:30px;color:var(--rose);line-height:1}
+.fade{animation:f .4s ease}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.why ul{list-style:none;display:grid;gap:16px}
+.why li{display:flex;gap:14px;align-items:flex-start}
+.why li:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--plum2);margin-top:11px;flex:none}
+.visit{background:var(--plum);color:#fff;border-radius:40px 40px 0 0}
+.visit h2{color:#fff}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.vg div{border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:24px}
+.vg small{color:var(--rose);font-size:13px}
+.vg b{display:block;font-weight:600;margin-top:4px}
+footer{background:var(--plum);color:#b893aa;padding:0 0 28px;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);padding-top:24px;flex-wrap:wrap;gap:10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--plum);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;transition:.3s;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){header .wrap,.why{grid-template-columns:1fr}.mg,.vg{grid-template-columns:1fr}.mode{padding:28px;border-radius:24px}.arch{aspect-ratio:5/4;border-radius:180px 180px 20px 20px}section{padding:66px 0}.nav-c{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">تصميم مقترح من ويب كرافت لشركة المحامية مها العبدالكريم · مو الموقع الرسمي</div>
+<nav><div class="wrap">
+<a class="logo" href="#top"><i>م</i><b>مها محمد العبدالكريم<small>للمحاماة والاستشارات القانونية</small></b></a>
+<a class="btn p nav-c" href="#book">احجزي استشارة</a>
+</div></nav>
+
+<header id="top"><div class="wrap">
+<div>
+<span class="badge">● شركة محاماة بقيادة نسائية في جدة</span>
+<h1>استشارة قانونية<br>بخصوصية وراحة بال</h1>
+<p>استشارات قانونية وتمثيل أمام الجهات المختصة، حضورياً في مكتبنا بحي المحمدية أو أونلاين من بيتك.</p>
+<a class="btn p" href="#book">احجزي موعدك</a> <a class="btn o" href="#visit">موقع المكتب</a>
+</div>
+<div class="arch">
+<svg viewBox="0 0 400 500" fill="none" stroke="#fff" stroke-width="1"><path d="M200 60v380M120 140h160M140 140l-40 110a40 40 0 0 0 80 0zM260 140l-40 110a40 40 0 0 0 80 0zM150 440h100"/><circle cx="200" cy="56" r="10"/></svg>
+<div class="q"><b>5.0</b><span>تقييم 156 عميل في قوقل</span></div>
+</div>
+</div></header>
+
+<section id="book"><div class="wrap">
+<div class="mode">
+<h2>كيف تحبين تكون استشارتك؟</h2>
+<div class="sw"><button class="on" data-m="0">حضوري</button><button data-m="1">أونلاين</button></div>
+<div class="mg" id="mg"></div>
+<div style="margin-top:30px"><button class="btn p" data-toast="تصميم مقترح — في الموقع الفعلي يوصل طلبك للمكتب مباشرة">أكملي الحجز</button></div>
+</div>
+</div></section>
+
+<section><div class="wrap why">
+<div><h2>ليش يختارنا عملاؤنا</h2></div>
+<ul>
+<li>احترافية في التعامل من أول تواصل لين آخر خطوة.</li>
+<li>توجيه قانوني واضح، يخليك تعرفين حقوقك وخياراتك.</li>
+<li>مرونة: موعد حضوري أو أونلاين حسب اللي يناسبك.</li>
+<li>مكتب مهيأ بالكامل، ومداخل ومواقف مناسبة لذوي الإعاقة.</li>
+</ul>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap">
+<h2>تفضلوا بزيارتنا</h2>
+<div class="vg">
+<div><small>العنوان</small><b>طريق الأمير سلطان، حي المحمدية، جدة</b></div>
+<div><small>الدوام</small><b>الأحد – الخميس، 9 ص – 6 م</b></div>
+<div><small>الجوال</small><b dir="ltr" style="text-align:right">056 664 8085</b></div>
+</div>
+</div></section>
+<footer><div class="wrap"><span>© شركة المحامية مها محمد العبدالكريم للمحاماة والاستشارات القانونية</span><span>تصميم مقترح من ويب كرافت</span></div></footer>
+
+<script>
+const M=[
+[['١','تختارين الموعد','من الأحد للخميس، بين 9 الصبح و6 المساء.'],['٢','تزورينا في المكتب','طريق الأمير سلطان، حي المحمدية، مع مواقف قريبة.'],['٣','جلسة خاصة','تعرضين وضعك بخصوصية، وتطلعين بخطة واضحة.']],
+[['١','تختارين الموعد','نفس أيام الدوام، والوقت اللي يناسبك.'],['٢','يوصلك رابط الجلسة','على جوالك، بدون ما تطلعين من البيت.'],['٣','استشارة كاملة','نفس الجودة والخصوصية، من أي مكان.']]];
+const mg=document.getElementById('mg');
+function show(i){mg.innerHTML=M[i].map(x=>`<div class="fade"><i>${x[0]}</i><b>${x[1]}</b><p>${x[2]}</p></div>`).join('')}
+document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.sw button').forEach(x=>x.classList.remove('on'));b.classList.add('on');show(+b.dataset.m)});show(0);
+const T=document.createElement('div');T.className='toast';document.body.appendChild(T);
+function toast(m){T.textContent=m;T.classList.add('on');clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove('on'),2800)}
+document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();toast(b.dataset.toast)}));
+function glide(y){const s=scrollY,d=y-s,t0=performance.now(),D=Math.min(900,300+Math.abs(d)*.35);let stop=false;const st=()=>stop=true;addEventListener('wheel',st,{once:true,passive:true});addEventListener('touchstart',st,{once:true,passive:true});(function f(n){if(stop)return;const p=Math.min(1,(n-t0)/D),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;scrollTo(0,s+d*e);if(p<1)requestAnimationFrame(f)})(t0)}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();glide(t.getBoundingClientRect().top+scrollY-10)}));
+</script>
+</body>
+</html>

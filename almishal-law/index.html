@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شركة عبدالسلام المشعل للمحاماة — تصميم مقترح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0c;--g:#0e6b4f;--g2:#16a37a;--line:#e5e5e5;--mute:#6f6f73;--bg:#fafaf8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.demo{background:var(--ink);color:#aaa;font-size:12px;text-align:center;padding:6px 12px}
+.wrap{max-width:1180px;margin:auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:10;background:rgba(250,250,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:700;font-size:17px;display:flex;gap:10px;align-items:center}
+.logo b{background:var(--ink);color:#fff;width:32px;height:32px;display:grid;place-items:center;font-size:16px}
+.live{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--g)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--g2);box-shadow:0 0 0 0 rgba(22,163,122,.6);animation:p 1.8s infinite}
+@keyframes p{70%{box-shadow:0 0 0 10px rgba(22,163,122,0)}100%{box-shadow:0 0 0 0 rgba(22,163,122,0)}}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;font-weight:600;font-size:15px;font-family:inherit;border:0;cursor:pointer;transition:.2s}
+.btn.k{background:var(--ink);color:#fff}.btn.k:hover{background:var(--g)}
+.btn.l{border:1.5px solid var(--ink);background:transparent}.btn.l:hover{background:var(--ink);color:#fff}
+header{padding:72px 0 0}
+.hero{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:48px}
+h1{font-size:clamp(38px,5.4vw,72px);line-height:1.15;font-weight:700;letter-spacing:-.5px}
+h1 span{color:var(--g)}
+.hero p{font-size:19px;color:var(--mute);max-width:32em;margin-top:22px;font-weight:300}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.big{font-size:clamp(140px,20vw,260px);font-weight:700;line-height:.8;letter-spacing:-8px;color:var(--ink);text-align:left;position:relative}
+.big small{display:block;font-size:18px;letter-spacing:0;font-weight:400;color:var(--mute);margin-top:18px;text-align:center}
+.clock{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.clock div{padding:26px 0;border-left:1px solid var(--line);padding-right:0}
+.clock div:last-child{border-left:0}
+.clock div{padding:26px 24px}
+.clock small{color:var(--mute);font-size:13px;display:block}
+.clock b{font-size:24px;font-weight:600}
+section{padding:100px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+h2{font-size:clamp(28px,3.4vw,44px);line-height:1.25;font-weight:700}
+.sh p{color:var(--mute);max-width:28em}
+.list{border-top:1px solid var(--ink)}
+.it{display:grid;grid-template-columns:90px 1fr 1.2fr 40px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:.25s}
+.it:hover{padding-right:14px;background:#fff}
+.it .n{font-size:15px;color:var(--mute);font-feature-settings:"tnum"}
+.it h3{font-size:26px;font-weight:600}
+.it p{color:var(--mute);font-size:16px}
+.it .ar{font-size:22px;transition:.25s;color:var(--g)}
+.it:hover .ar{transform:translateX(-6px)}
+.wa{background:var(--ink);color:#fff}
+.wa .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.wa h2{color:#fff}
+.wa p{color:#a9a9ad;margin-top:14px;font-size:17px}
+.chat{background:#141416;border:1px solid #26262a;padding:22px;display:grid;gap:12px;font-size:15px}
+.msg{max-width:82%;padding:10px 14px;line-height:1.6}
+.msg.me{background:#1f3b31;justify-self:start}
+.msg.them{background:#232327;justify-self:end}
+.msg small{display:block;color:#7c7c82;font-size:11px;margin-top:4px}
+.find .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px}
+.addr{font-size:22px;font-weight:600;line-height:1.6}
+.meta{margin-top:26px;display:grid;gap:12px;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:600}
+.box{border:1.5px solid var(--ink);padding:30px;background:#fff}
+.box h3{font-size:22px;margin-bottom:8px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.ch button{font:inherit;font-size:14px;padding:8px 14px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.ch button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--g);color:#fff;padding:12px 20px;font-size:14px;transition:.3s;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.hero,.wa .wrap,.find .wrap{grid-template-columns:1fr}.big{text-align:right;letter-spacing:-4px}.big small{text-align:right}.it{grid-template-columns:44px 1fr 24px}.it p{grid-column:2/3}.it .ar{grid-row:1}.clock{grid-template-columns:1fr}.clock div{border-left:0;border-bottom:1px solid var(--line);padding:16px 0}section{padding:72px 0}.nav-cta{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">تصميم مقترح من ويب كرافت لشركة عبدالسلام المشعل للمحاماة · مو الموقع الرسمي</div>
+<nav><div class="wrap">
+<a class="logo" href="#top"><b>م</b>المشعل للمحاماة</a>
+<span class="live"><i class="dot"></i><span id="liveTxt">مفتوحين الحين</span></span>
+<a class="btn k nav-cta" href="#find">تواصل معنا</a>
+</div></nav>
+
+<header id="top"><div class="wrap">
+<div class="hero">
+<div>
+<h1>قضيتك ما تنتظر الدوام،<br><span>ولا حنا.</span></h1>
+<p>ترافع، استشارات، وصياغة مستندات. مكتبنا في حي الوادي بالرياض مفتوح على مدار الساعة، طول أيام الأسبوع.</p>
+<div class="cta"><a class="btn k" href="#find">احجز موعد</a><a class="btn l" href="#wa">كلمنا واتساب</a></div>
+</div>
+<div class="big">24<small>ساعة · 7 أيام</small></div>
+</div>
+<div class="clock">
+<div><small>الوقت الحين في الرياض</small><b id="t">--:--</b></div>
+<div><small>حالة المكتب</small><b style="color:var(--g)">مفتوح</b></div>
+<div><small>تقييم قوقل</small><b>4.8 ★ <span style="font-size:15px;color:var(--mute);font-weight:400">(83 تقييم)</span></b></div>
+</div>
+</div></header>
+
+<section><div class="wrap">
+<div class="sh"><h2>وش نسوي لك</h2><p>ثلاث خدمات أساسية، وكل وحدة يتابعها محامي من البداية للنهاية.</p></div>
+<div class="list">
+<a class="it" href="#find"><span class="n">01</span><h3>الترافع</h3><p>نمثلك أمام المحاكم والجهات القضائية، ونتابع قضيتك جلسة بجلسة.</p><span class="ar">←</span></a>
+<a class="it" href="#find"><span class="n">02</span><h3>الاستشارات</h3><p>تعرف موقفك النظامي قبل أي قرار، بكلام واضح ومباشر.</p><span class="ar">←</span></a>
+<a class="it" href="#find"><span class="n">03</span><h3>التوثيق والصياغة</h3><p>عقود ومذكرات ولوائح مكتوبة صح من أول مرة.</p><span class="ar">←</span></a>
+</div>
+</div></section>
+
+<section class="wa" id="wa"><div class="wrap">
+<div>
+<h2>اسأل على الواتساب،<br>ولو الساعة 3 الفجر.</h2>
+<p>أرسل سؤالك ونرتب معك موعد. ما تحتاج تنتظر الصبح عشان تعرف من وين تبدأ.</p>
+<a class="btn" style="background:var(--g2);color:#04120d;margin-top:28px" href="#" data-toast="في الموقع الفعلي يفتح لك الواتساب مباشرة">ابدأ المحادثة</a>
+</div>
+<div class="chat">
+<div class="msg me">السلام عليكم، عندي عقد إيجار تجاري وأبي أحد يراجعه قبل التوقيع<small>3:12 ص</small></div>
+<div class="msg them">وعليكم السلام، أكيد. أرسل لنا نسخة العقد ونحدد معك موعد اليوم<small>3:14 ص</small></div>
+<div class="msg me">ممتاز، الحين أرسله<small>3:15 ص</small></div>
+<small style="color:#6b6b70;font-size:12px">مثال توضيحي لطريقة التواصل</small>
+</div>
+</div></section>
+
+<section class="find" id="find"><div class="wrap">
+<div>
+<h2>تلقانا هنا</h2>
+<p class="addr" style="margin-top:20px">7734 طريق عثمان بن عفان الفرعي<br>حي الوادي، الرياض</p>
+<div class="meta">
+<span><b>الدوام:</b> مفتوح 24 ساعة، كل أيام الأسبوع</span>
+<span><b>الجوال:</b> <span dir="ltr">050 087 7140</span></span>
+<span><b>المواعيد:</b> بالحجز المسبق أو عبر الواتساب</span>
+</div>
+</div>
+<div class="box">
+<h3>احجز موعد</h3>
+<p style="color:var(--mute)">اختر نوع الخدمة ونتواصل معك.</p>
+<div class="ch" id="ch"><button class="on">ترافع</button><button>استشارة</button><button>صياغة عقد</button><button>توثيق</button></div>
+<button class="btn k" style="width:100%;justify-content:center" data-toast="تصميم مقترح — في الموقع الفعلي يوصل طلبك للمكتب">أكمل الحجز</button>
+</div>
+</div></section>
+
+<footer><div class="wrap"><span>© شركة عبدالسلام المشعل للمحاماة والاستشارات القانونية</span><span>تصميم مقترح من ويب كرافت</span></div></footer>
+
+<script>
+const tEl=document.getElementById('t');
+function tick(){tEl.textContent=new Intl.DateTimeFormat('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Riyadh'}).format(new Date())}
+tick();setInterval(tick,15000);
+document.querySelectorAll('#ch button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ch button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+const T=document.createElement('div');T.className='toast';document.body.appendChild(T);
+function toast(m){T.textContent=m;T.classList.add('on');clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove('on'),2800)}
+document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();toast(b.dataset.toast)}));
+function glide(y){const s=scrollY,d=y-s,t0=performance.now(),D=Math.min(900,300+Math.abs(d)*.35);let stop=false;const st=()=>stop=true;addEventListener('wheel',st,{once:true,passive:true});addEventListener('touchstart',st,{once:true,passive:true});(function f(n){if(stop)return;const p=Math.min(1,(n-t0)/D),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;scrollTo(0,s+d*e);if(p<1)requestAnimationFrame(f)})(t0)}
+document.querySelectorAll('a[href^="#"]:not([data-toast])').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h==='#')return;const t=document.querySelector(h);if(!t)return;e.preventDefault();glide(t.getBoundingClientRect().top+scrollY-64)}));
+</script>
+</body>
+</html>

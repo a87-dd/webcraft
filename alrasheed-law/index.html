@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شركة الرشيد للمحاماة — تصميم مقترح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d1b2e;--navy2:#14273f;--brass:#b8935a;--brass2:#d9bd8c;--paper:#f6f2ea;--ink:#1c232d;--mute:#6b7280}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.demo{background:#000;color:#cfcfcf;font-size:12px;text-align:center;padding:6px 12px}
+.wrap{max-width:1120px;margin:auto;padding:0 24px}
+nav{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(184,147,90,.35)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:12px;font-family:Amiri,serif;font-size:22px}
+.logo i{width:38px;height:38px;border:1.5px solid var(--brass);display:grid;place-items:center;font-style:normal;color:var(--brass);font-size:20px;transform:rotate(45deg)}
+.logo i span{transform:rotate(-45deg)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:15px;color:#cdd5df}
+nav ul a:hover{color:var(--brass2)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit;transition:.2s}
+.btn.b{background:var(--brass);color:var(--navy)}.btn.b:hover{background:var(--brass2)}
+.btn.o{border:1px solid rgba(255,255,255,.35);color:#fff;background:transparent}.btn.o:hover{border-color:var(--brass2);color:var(--brass2)}
+header{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 15% 0%,rgba(184,147,90,.18),transparent 60%)}
+header .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;padding-top:88px;padding-bottom:96px;align-items:center}
+.kick{color:var(--brass2);font-size:14px;letter-spacing:.5px;display:flex;align-items:center;gap:10px}
+.kick:before{content:"";width:28px;height:1px;background:var(--brass)}
+h1{font-family:Amiri,serif;font-size:clamp(40px,5.6vw,68px);line-height:1.25;margin:18px 0 20px;font-weight:700}
+h1 em{font-style:normal;color:var(--brass2)}
+header p{color:#b9c3cf;font-size:18px;max-width:34em}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.seal{border:1px solid rgba(184,147,90,.4);padding:34px 30px;text-align:center;position:relative}
+.seal:after{content:"";position:absolute;inset:8px;border:1px solid rgba(184,147,90,.18);pointer-events:none}
+.seal b{font-family:Amiri,serif;font-size:64px;color:var(--brass2);display:block;line-height:1}
+.seal .st{color:var(--brass);letter-spacing:6px;font-size:18px;margin:8px 0}
+.seal small{color:#9fb0c2;font-size:14px}
+.seal hr{border:0;border-top:1px solid rgba(184,147,90,.25);margin:22px 0}
+.seal ul{list-style:none;font-size:14px;color:#cdd5df;display:grid;gap:8px}
+section{padding:96px 0}
+.h2{font-family:Amiri,serif;font-size:clamp(30px,3.6vw,44px);line-height:1.3;color:var(--navy)}
+.lead{color:var(--mute);font-size:17px;max-width:40em;margin-top:10px}
+.tabs{display:flex;gap:0;margin-top:40px;border-bottom:1px solid #ddd3c2;flex-wrap:wrap}
+.tabs button{background:none;border:0;font:inherit;font-size:16px;padding:14px 22px;cursor:pointer;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--navy);border-color:var(--brass);font-weight:700}
+.pane{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:40px 0 0}
+.pane h3{font-family:Amiri,serif;font-size:28px;color:var(--navy);margin-bottom:10px}
+.pane p{color:#4b5563}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;background:#fff;padding:16px 18px 16px 18px;border-right:3px solid var(--brass);display:flex;gap:14px;align-items:flex-start}
+.steps li:before{content:counter(s);font-family:Amiri,serif;color:var(--brass);font-size:22px;line-height:1.2;min-width:16px}
+.team{background:#fff}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e8e0d1;margin-top:44px;border:1px solid #e8e0d1}
+.tg div{background:#fff;padding:34px 28px}
+.tg b{font-family:Amiri,serif;font-size:24px;color:var(--navy);display:block;margin-bottom:6px}
+.tg p{color:#5b6472;font-size:15px}
+.tg svg{width:34px;height:34px;stroke:var(--brass);fill:none;stroke-width:1.4;margin-bottom:16px}
+.voice{background:var(--navy2);color:#fff;text-align:center}
+.voice q{font-family:Amiri,serif;font-size:clamp(24px,3vw,34px);display:block;max-width:26em;margin:auto;line-height:1.6;quotes:none}
+.voice small{display:block;margin-top:18px;color:var(--brass2)}
+.stars{color:var(--brass2);letter-spacing:4px;margin-bottom:16px}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.card{background:#fff;padding:30px;border:1px solid #e8e0d1}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #e2d8c6;font-size:15px}
+.row:last-child{border:0}
+.row span:last-child{color:var(--navy);font-weight:700}
+form{display:grid;gap:12px;margin-top:20px}
+input,select,textarea{font:inherit;padding:12px 14px;border:1px solid #d8cfbd;background:#fdfbf7;width:100%}
+textarea{min-height:90px;resize:vertical}
+footer{background:var(--navy);color:#8b9bb0;padding:28px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--navy);color:#fff;border:1px solid var(--brass);padding:12px 20px;font-size:14px;transition:.3s;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){nav ul{display:none}header .wrap,.pane,.visit .wrap{grid-template-columns:1fr}.tg{grid-template-columns:1fr}section{padding:72px 0}header .wrap{padding-top:56px;padding-bottom:64px;gap:36px}.tabs button{padding:12px 14px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="demo">تصميم مقترح من ويب كرافت لشركة الرشيد للمحاماة · مو الموقع الرسمي</div>
+<nav><div class="wrap">
+<a class="logo" href="#top"><i><span>ر</span></i>الرشيد للمحاماة</a>
+<ul><li><a href="#services">خدماتنا</a></li><li><a href="#team">فريقنا</a></li><li><a href="#visit">زورونا</a></li></ul>
+<a class="btn b" href="#visit">اطلب استشارة</a>
+</div></nav>
+
+<header id="top"><div class="wrap">
+<div>
+<div class="kick">محاماة · استشارات · توثيق</div>
+<h1>حقّك محفوظ،<br><em>داخل المملكة وخارجها</em></h1>
+<p>فريق متكامل من المحامين والمستشارين القانونيين والموثقين المعتمدين، يتابع قضيتك من أول استشارة إلى آخر جلسة.</p>
+<div class="cta"><a class="btn b" href="#visit">احجز استشارتك</a><a class="btn o" href="#services">وش تحتاج؟</a></div>
+</div>
+<div class="seal">
+<b>4.8</b><div class="st">★★★★★</div><small>من 365 تقييم في قوقل</small>
+<hr>
+<ul><li>محامون مرخصون</li><li>موثقون معتمدون</li><li>قضايا داخل وخارج المملكة</li></ul>
+</div>
+</div></header>
+
+<section id="services"><div class="wrap">
+<h2 class="h2">وش تحتاج اليوم؟</h2>
+<p class="lead">اختر نوع طلبك، ونوضح لك الخطوات قبل لا تجي المكتب.</p>
+<div class="tabs" role="tablist">
+<button class="on" data-p="0">الوكالات والتوثيق</button><button data-p="1">الطلاق والحضانة</button><button data-p="2">قضايا خارج المملكة</button><button data-p="3">استشارة عامة</button>
+</div>
+<div id="pane"></div>
+</div></section>
+
+<section class="team" id="team"><div class="wrap">
+<h2 class="h2">فريق واحد، لكل مراحل قضيتك</h2>
+<p class="lead">ما تحتاج تتنقل بين مكاتب: المحامي والمستشار والموثق تحت سقف واحد.</p>
+<div class="tg">
+<div><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg><b>محامون</b><p>ترافع وتمثيل أمام الجهات القضائية في مختلف القضايا.</p></div>
+<div><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><b>مستشارون قانونيون</b><p>رأي واضح قبل أي خطوة، وخطة مكتوبة لقضيتك.</p></div>
+<div><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 13l2 2 4-4"/></svg><b>موثقون معتمدون</b><p>وكالات وإقرارات وعقود موثقة في نفس المكان.</p></div>
+</div>
+</div></section>
+
+<section class="voice"><div class="wrap">
+<div class="stars">★★★★★</div>
+<q>365 عميل قيّمونا في قوقل، بمتوسط 4.8 من 5</q>
+<small>اقرأ تقييماتهم كاملة على خرائط قوقل</small>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap">
+<div>
+<h2 class="h2">زورونا أو اطلبوا استشارة</h2>
+<p class="lead">طريق الدائري الجنوبي الفرعي، حي العوالي، الرياض.</p>
+<div class="card" style="margin-top:28px">
+<div class="row"><span>الأحد – الخميس</span><span>9 ص – 5 م</span></div>
+<div class="row"><span>الجمعة والسبت</span><span>مغلق</span></div>
+<div class="row"><span>الجوال</span><span dir="ltr">054 338 7237</span></div>
+</div>
+</div>
+<div class="card">
+<h3 style="font-family:Amiri,serif;font-size:26px;color:var(--navy)">طلب استشارة</h3>
+<form onsubmit="event.preventDefault();toast('هذا تصميم مقترح — في الموقع الفعلي يوصل طلبك للمكتب مباشرة')">
+<input placeholder="الاسم" required><input placeholder="رقم الجوال" inputmode="tel" required>
+<select><option>الوكالات والتوثيق</option><option>الطلاق والحضانة</option><option>قضية خارج المملكة</option><option>استشارة عامة</option></select>
+<textarea placeholder="نبذة مختصرة عن طلبك"></textarea>
+<button class="btn b" type="submit" style="justify-content:center">أرسل الطلب</button>
+</form>
+</div>
+</div></section>
+
+<footer><div class="wrap"><span>© شركة الرشيد للمحاماة</span><span>تصميم مقترح من ويب كرافت</span></div></footer>
+
+<script>
+const P=[
+{t:'الوكالات والتوثيق',d:'نجهز لك الوكالة أو الإقرار ونوثقه عندنا، سواء كنت داخل المملكة أو مسافر.',s:['تتواصل معنا وتوضح نوع الوكالة','نراجع البيانات والمستندات المطلوبة','الموثق يصدر الوكالة ويسلمك نسختها']},
+{t:'الطلاق والحضانة',d:'قضايا الأسرة تحتاج خبرة ومراعاة. نمشي معك خطوة بخطوة ونحفظ حقك وحق أطفالك.',s:['جلسة استشارة سرية نسمع فيها وضعك','نشرح خياراتك والمدة المتوقعة','نتابع القضية ونمثلك أمام المحكمة']},
+{t:'قضايا خارج المملكة',d:'لك قضية أو معاملة في دولة ثانية؟ نتابعها لك من الرياض.',s:['نراجع القضية والمستندات','ننسق مع الجهات المختصة','نبلغك بكل تحديث أول بأول']},
+{t:'استشارة عامة',d:'مو متأكد وش تحتاج؟ ابدأ باستشارة ونحدد معك الطريق الصح.',s:['تحجز موعد','تعرض وضعك على المستشار','تطلع بخطة واضحة']}];
+const pane=document.getElementById('pane');
+function show(i){const p=P[i];pane.innerHTML=`<div class="pane"><div><h3>${p.t}</h3><p>${p.d}</p><a class="btn b" href="#visit" style="margin-top:22px">ابدأ الآن</a></div><ol class="steps">${p.s.map(x=>`<li>${x}</li>`).join('')}</ol></div>`;bind()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');show(+b.dataset.p)});
+const T=document.createElement('div');T.className='toast';document.body.appendChild(T);
+function toast(m){T.textContent=m;T.classList.add('on');clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove('on'),2800)}
+function glide(y){const s=scrollY,d=y-s,t0=performance.now(),D=Math.min(900,300+Math.abs(d)*.35);let stop=false;const st=()=>stop=true;addEventListener('wheel',st,{once:true,passive:true});addEventListener('touchstart',st,{once:true,passive:true});(function f(n){if(stop)return;const p=Math.min(1,(n-t0)/D),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;scrollTo(0,s+d*e);if(p<1)requestAnimationFrame(f)})(t0)}
+function bind(){document.querySelectorAll('a[href^="#"]').forEach(a=>{if(a._b)return;a._b=1;a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();glide(t.getBoundingClientRect().top+scrollY-70)})})}
+show(0);
+</script>
+</body>
+</html>

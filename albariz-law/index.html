@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مكتب المحامي البارز — تصميم مقترح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Noto+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121214;--bg2:#1a1a1d;--line:#2a2a2e;--wine:#7d1f2f;--wine2:#b23a4c;--cream:#efe7dc;--mute:#9a948c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--cream);line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.demo{background:#000;color:#8a8a8a;font-size:12px;text-align:center;padding:6px 12px}
+.wrap{max-width:1140px;margin:auto;padding:0 26px}
+nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(18,18,20,.9);backdrop-filter:blur(8px);z-index:10}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:"El Messiri";font-size:24px;font-weight:700;letter-spacing:.3px}
+.logo span{color:var(--wine2)}
+nav ul{display:flex;gap:26px;list-style:none;font-size:15px;color:var(--mute)}
+nav ul a:hover{color:var(--cream)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;font:inherit;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:.2s;border-radius:2px}
+.btn.w{background:var(--wine);color:#fff}.btn.w:hover{background:var(--wine2)}
+.btn.g{border:1px solid #444;color:var(--cream);background:transparent}.btn.g:hover{border-color:var(--cream)}
+header{position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:620px;height:620px;border-radius:50%;left:-180px;top:-120px;background:radial-gradient(circle,rgba(125,31,47,.45),transparent 65%);pointer-events:none}
+header .wrap{position:relative;z-index:1;padding-top:100px;padding-bottom:90px;text-align:center}
+.eyebrow{font-size:14px;color:var(--wine2);letter-spacing:2px}
+h1{font-family:"El Messiri";font-size:clamp(40px,6vw,80px);line-height:1.2;margin:18px auto 20px;max-width:12em;font-weight:700}
+header p{font-size:18px;color:var(--mute);max-width:34em;margin:auto;font-weight:300}
+.cta{display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trio div{padding:34px 30px;border-left:1px solid var(--line)}
+.trio div:last-child{border-left:0}
+.trio b{font-family:"El Messiri";font-size:22px;display:block;margin-bottom:6px}
+.trio p{color:var(--mute);font-size:15px}
+.trio i{font-style:normal;color:var(--wine2);font-family:"El Messiri";font-size:15px}
+section{padding:96px 0}
+h2{font-family:"El Messiri";font-size:clamp(30px,3.6vw,46px);line-height:1.3}
+.lead{color:var(--mute);margin-top:10px;max-width:36em}
+.hours{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.now{margin-top:24px;display:inline-flex;gap:10px;align-items:center;background:var(--bg2);border:1px solid var(--line);padding:10px 16px;font-size:15px}
+.now i{width:9px;height:9px;border-radius:50%;background:#3cb371}
+.now.off i{background:#888}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:70px 1fr 120px;gap:14px;align-items:center;font-size:14px}
+.bar .tr{height:12px;background:var(--bg2);border:1px solid var(--line);position:relative}
+.bar .tr span{position:absolute;top:-1px;bottom:-1px;background:linear-gradient(90deg,var(--wine2),var(--wine))}
+.bar.today{color:#fff;font-weight:600}
+.bar.today .tr{border-color:var(--wine2)}
+.bar em{font-style:normal;color:var(--mute);font-size:13px;text-align:left}
+.scale{display:grid;grid-template-columns:70px 1fr 120px;gap:14px;font-size:11px;color:#666}
+.scale div{display:flex;justify-content:space-between;direction:ltr}
+.faq{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fq{max-width:780px;margin:40px auto 0}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 0;font-size:18px;font-weight:600;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--wine2);font-size:24px;line-height:1;transition:.2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 0 22px;max-width:44em}
+.end{text-align:center}
+.end .loc{color:var(--mute);margin:14px 0 30px}
+.end .num{font-family:"El Messiri";font-size:clamp(30px,4vw,44px);direction:ltr;display:block;margin-bottom:26px;color:#fff}
+footer{border-top:1px solid var(--line);padding:24px 0;color:#6d6a66;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--wine);color:#fff;padding:12px 20px;font-size:14px;transition:.3s;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){nav ul{display:none}.trio,.hours{grid-template-columns:1fr}.trio div{border-left:0;border-bottom:1px solid var(--line)}section{padding:70px 0}header .wrap{padding-top:64px;padding-bottom:64px}.bar,.scale{grid-template-columns:56px 1fr 96px;gap:10px}}
+</style>
+</head>
+<body>
+<div class="demo">تصميم مقترح من ويب كرافت لمكتب المحامي البارز · مو الموقع الرسمي</div>
+<nav><div class="wrap">
+<a class="logo" href="#top">البارز <span>للمحاماة</span></a>
+<ul><li><a href="#hours">الدوام</a></li><li><a href="#faq">أسئلة شائعة</a></li><li><a href="#contact">تواصل</a></li></ul>
+<a class="btn w" href="#contact">استشارة</a>
+</div></nav>
+
+<header id="top"><div class="wrap">
+<div class="eyebrow">محاماة · استشارات قانونية وشرعية</div>
+<h1>نحفظ حقك، ونحفظ سرّك.</h1>
+<p>خدمات قانونية وشرعية في جميع أنواع القضايا، مع تواصل مستمر يخليك تعرف وين وصلت قضيتك في كل وقت.</p>
+<div class="cta"><a class="btn w" href="#contact">اطلب استشارة</a><a class="btn g" href="#hours">متى نكون موجودين؟</a></div>
+</div>
+<div class="wrap"><div class="trio">
+<div><i>01</i><b>تواصل مستمر</b><p>نبلغك بكل جديد في قضيتك، بدون ما تلاحقنا.</p></div>
+<div><i>02</i><b>خصوصية تامة</b><p>تفاصيل قضيتك ما تطلع من المكتب.</p></div>
+<div><i>03</i><b>5 نجوم</b><p>تقييم 603 عميل على خرائط قوقل.</p></div>
+</div></div>
+</header>
+
+<section id="hours"><div class="wrap hours">
+<div>
+<h2>من 7 الصبح<br>لين 11:30 الليل</h2>
+<p class="lead">دوام طويل يناسب وقتك، حتى يوم الجمعة بعد الصلاة.</p>
+<div class="now" id="now"><i></i><span id="nowTxt"></span></div>
+</div>
+<div>
+<div class="bars" id="bars"></div>
+<div class="scale"><span></span><div><span>12ص</span><span>6ص</span><span>12م</span><span>6م</span><span>12ص</span></div><span></span></div>
+</div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+<h2 style="text-align:center">قبل لا تجينا</h2>
+<div class="fq">
+<details open><summary>وش أجيب معي في أول زيارة؟</summary><p>الهوية، وأي مستندات تخص القضية: عقود، صكوك، مراسلات، أو أحكام سابقة. ولو مو متأكد، كلمنا ونقول لك بالضبط.</p></details>
+<details><summary>هل تستقبلون القضايا الشرعية؟</summary><p>إيه، نقدم خدمات قانونية وشرعية في جميع أنواع القضايا.</p></details>
+<details><summary>كيف أعرف وين وصلت قضيتي؟</summary><p>نتواصل معك أول بأول بكل تحديث، وتقدر تسأل في أي وقت خلال الدوام.</p></details>
+<details><summary>هل معلوماتي في أمان؟</summary><p>الحفاظ على خصوصية العميل من أساسيات شغلنا، وتفاصيل قضيتك تبقى بينك وبين فريقك.</p></details>
+</div>
+</div></section>
+
+<section class="end" id="contact"><div class="wrap">
+<h2>تعال نتكلم</h2>
+<p class="loc">طريق الأمير محمد بن سعد بن عبدالعزيز، حي الملقا، الرياض</p>
+<span class="num">055 548 0456</span>
+<div class="cta"><a class="btn w" href="#" data-toast="في الموقع الفعلي يتصل مباشرة">اتصل الحين</a><a class="btn g" href="#" data-toast="في الموقع الفعلي يفتح الواتساب">واتساب</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>© مكتب المحامي البارز للمحاماة والاستشارات القانونية</span><span>تصميم مقترح من ويب كرافت</span></div></footer>
+
+<script>
+// Sun..Sat, hours as [start,end] in decimal (Riyadh)
+const D=[['الأحد',7,23.5],['الاثنين',7,23.5],['الثلاثاء',7,23.5],['الأربعاء',7,23.5],['الخميس',7,23.5],['الجمعة',13,23.5],['السبت',8,23.5]];
+const f=h=>{const H=Math.floor(h),m=Math.round((h-H)*60);const p=H<12?'ص':'م';const hh=H%12||12;return hh+(m?':'+String(m).padStart(2,'0'):'')+p};
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Riyadh'}));const di=now.getDay(),hr=now.getHours()+now.getMinutes()/60;
+document.getElementById('bars').innerHTML=D.map((d,i)=>`<div class="bar${i===di?' today':''}"><span>${d[0]}</span><div class="tr"><span style="left:${d[1]/24*100}%;width:${(d[2]-d[1])/24*100}%"></span></div><em>${f(d[1])} – ${f(d[2])}</em></div>`).join('');
+const open=hr>=D[di][1]&&hr<D[di][2];const n=document.getElementById('now');if(!open)n.classList.add('off');
+document.getElementById('nowTxt').textContent=open?'مفتوحين الحين':'مغلق الحين · نفتح '+(hr<D[di][1]?'اليوم '+f(D[di][1]):'بكرة '+f(D[(di+1)%7][1]));
+const T=document.createElement('div');T.className='toast';document.body.appendChild(T);
+function toast(m){T.textContent=m;T.classList.add('on');clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove('on'),2800)}
+document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();toast(b.dataset.toast)}));
+function glide(y){const s=scrollY,d=y-s,t0=performance.now(),Dd=Math.min(900,300+Math.abs(d)*.35);let stop=false;const st=()=>stop=true;addEventListener('wheel',st,{once:true,passive:true});addEventListener('touchstart',st,{once:true,passive:true});(function g(t){if(stop)return;const p=Math.min(1,(t-t0)/Dd),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;scrollTo(0,s+d*e);if(p<1)requestAnimationFrame(g)})(t0)}
+document.querySelectorAll('a[href^="#"]:not([data-toast])').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();glide(t.getBoundingClientRect().top+scrollY-70)}));
+</script>
+</body>
+</html>

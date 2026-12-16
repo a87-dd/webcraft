@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شركة المحامي خالد العنيبر — تصميم مقترح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#efe6d8;--sand2:#e4d6bf;--brown:#3b2a1e;--terra:#b5562d;--terra2:#d26c3f;--mute:#7a6a5c;--card:#fbf7f1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Readex Pro",sans-serif;background:var(--sand);color:var(--brown);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.demo{background:var(--brown);color:#d9c9b4;font-size:12px;text-align:center;padding:6px 12px}
+.wrap{max-width:1100px;margin:auto;padding:0 24px}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
+.logo{font-weight:700;font-size:18px;line-height:1.2}
+.logo small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.pill{background:var(--brown);color:var(--sand);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500}
+header .wrap{padding-top:40px;padding-bottom:70px}
+.tag{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--sand2);padding:6px 14px;border-radius:999px;font-size:13px;color:var(--terra)}
+h1{font-size:clamp(36px,5vw,62px);line-height:1.2;font-weight:700;margin:22px 0 18px;max-width:14em}
+h1 em{font-style:normal;color:var(--terra)}
+.sub{font-size:18px;color:var(--mute);max-width:36em;font-weight:300}
+.flow{margin-top:44px;background:var(--card);border-radius:28px;padding:34px;box-shadow:0 30px 60px -30px rgba(59,42,30,.35);display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+.stp h3{font-size:14px;color:var(--mute);font-weight:500;margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.stp h3 b{width:24px;height:24px;border-radius:50%;background:var(--brown);color:var(--sand);display:grid;place-items:center;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:14px;padding:9px 14px;border-radius:12px;border:1px solid var(--sand2);background:#fff;cursor:pointer;color:var(--brown);transition:.15s}
+.chips button:hover{border-color:var(--terra)}
+.chips button.on{background:var(--terra);color:#fff;border-color:var(--terra)}
+.sum{background:var(--brown);color:var(--sand);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;min-height:100%}
+.sum small{color:#bfa98f;font-size:12px}
+.sum b{font-size:18px;font-weight:500}
+.sum .go{margin-top:auto;background:var(--terra2);color:#fff;border:0;font:inherit;font-weight:500;padding:12px;border-radius:12px;cursor:pointer}
+.sum .go:hover{background:#e07a4a}
+section{padding:90px 0}
+h2{font-size:clamp(28px,3.4vw,42px);line-height:1.3;font-weight:700}
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.ar{background:var(--card);border-radius:20px;padding:26px;border:1px solid var(--sand2);transition:.2s}
+.ar:hover{transform:translateY(-4px);border-color:var(--terra)}
+.ar i{font-style:normal;font-size:13px;color:var(--terra);font-weight:500}
+.ar h3{font-size:21px;margin:6px 0 6px}
+.ar p{font-size:15px;color:var(--mute)}
+.how{background:var(--brown);color:var(--sand);border-radius:36px;margin:0 16px}
+.how h2{color:#fff}
+.hg{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px}
+.hg div{border-top:1px solid #5c4636;padding-top:20px}
+.hg b{font-size:40px;font-weight:300;color:var(--terra2);line-height:1}
+.hg h3{font-size:18px;margin:12px 0 6px;color:#fff;font-weight:500}
+.hg p{font-size:14px;color:#c9b59c}
+.new{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.new p{color:var(--mute);margin-top:14px;font-size:17px}
+.stamp{background:var(--card);border-radius:28px;padding:36px;text-align:center;border:1px dashed var(--terra)}
+.stamp b{font-size:56px;color:var(--terra);line-height:1}
+.stamp p{margin-top:6px}
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.contact div{background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--sand2)}
+.contact small{color:var(--mute);font-size:13px;display:block}
+.contact b{font-weight:500}
+footer{padding:30px 0;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--brown);color:var(--sand);padding:12px 20px;border-radius:999px;font-size:14px;transition:.3s;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:880px){.flow,.areas,.new,.contact{grid-template-columns:1fr}.hg{grid-template-columns:1fr 1fr}.how{margin:0;border-radius:0}section{padding:70px 0}.flow{padding:24px;border-radius:22px}}
+</style>
+</head>
+<body>
+<div class="demo">تصميم مقترح من ويب كرافت لشركة المحامي خالد العنيبر · مو الموقع الرسمي</div>
+<nav><div class="wrap">
+<a class="logo" href="#top">خالد عبدالله العنيبر<small>للمحاماة والاستشارات القانونية</small></a>
+<a class="pill" href="#start">استشارة أونلاين</a>
+</div></nav>
+
+<header id="top"><div class="wrap">
+<span class="tag">● استشارات أونلاين بالموعد</span>
+<h1>قل لنا وش قضيتك،<br><em>ونرتب لك الباقي.</em></h1>
+<p class="sub">استشارات، صياغة مستندات، تدقيق عقود، وترافع في القضايا الجنائية والأحوال الشخصية والتجارية والمالية والعمالية والتنفيذ.</p>
+
+<div class="flow" id="start">
+<div class="stp"><h3><b>1</b>نوع القضية</h3>
+<div class="chips" data-k="c"><button class="on">جنائية</button><button>أحوال شخصية</button><button>تجارية</button><button>مالية</button><button>عمالية</button><button>تنفيذ</button></div></div>
+<div class="stp"><h3><b>2</b>الخدمة اللي تحتاجها</h3>
+<div class="chips" data-k="s"><button class="on">استشارة</button><button>صياغة مستند</button><button>تدقيق عقد</button><button>ترافع</button></div></div>
+<div class="sum"><small>طلبك</small><b id="sum">استشارة في قضية جنائية</b><small>المحامي يتواصل معك ويحدد موعد الاستشارة الأونلاين.</small>
+<button class="go" data-toast="تصميم مقترح — في الموقع الفعلي يوصل طلبك للمكتب مباشرة">أرسل الطلب</button></div>
+</div>
+</div></header>
+
+<section><div class="wrap">
+<h2>مجالات نشتغل فيها</h2>
+<div class="areas">
+<div class="ar"><i>01</i><h3>القضايا الجنائية</h3><p>دفاع ومتابعة من مرحلة التحقيق إلى الحكم.</p></div>
+<div class="ar"><i>02</i><h3>الأحوال الشخصية</h3><p>زواج، طلاق، حضانة، نفقة، وإرث.</p></div>
+<div class="ar"><i>03</i><h3>القضايا التجارية</h3><p>نزاعات الشركات والشركاء والعقود التجارية.</p></div>
+<div class="ar"><i>04</i><h3>القضايا المالية</h3><p>المطالبات المالية والديون والتحصيل.</p></div>
+<div class="ar"><i>05</i><h3>القضايا العمالية</h3><p>حقوق الموظف وصاحب العمل، والفصل والمستحقات.</p></div>
+<div class="ar"><i>06</i><h3>التنفيذ</h3><p>تنفيذ الأحكام والسندات وطلبات التنفيذ.</p></div>
+</div>
+</div></section>
+
+<section class="how"><div class="wrap">
+<h2>كيف تمشي الاستشارة</h2>
+<div class="hg">
+<div><b>١</b><h3>ترسل طلبك</h3><p>تختار نوع القضية والخدمة من الموقع.</p></div>
+<div><b>٢</b><h3>نحدد موعد</h3><p>نتواصل معك ونثبت وقت يناسبك.</p></div>
+<div><b>٣</b><h3>الاستشارة</h3><p>جلسة أونلاين مع المحامي تعرض فيها وضعك.</p></div>
+<div><b>٤</b><h3>الخطة</h3><p>تطلع بخطوات واضحة، ونكمل معك إذا تبي.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap new">
+<div>
+<h2>مكتبنا في العليا،<br>بخدمة تحس فيها إنك أولوية.</h2>
+<p>شارع العروبة، حي العليا، الرياض. نستقبل الطلبات من الأحد للخميس على مدار الساعة، والاستشارات بالموعد المسبق.</p>
+</div>
+<div class="stamp"><b>4.8</b><p>تقييم عملائنا في قوقل</p><small style="color:var(--mute)">من 17 تقييم حتى الآن</small></div>
+</div>
+<div class="wrap"><div class="contact">
+<div><small>الجوال</small><b dir="ltr">058 013 7787</b></div>
+<div><small>العنوان</small><b>طريق العروبة، العليا، الرياض</b></div>
+<div><small>استقبال الطلبات</small><b>الأحد – الخميس، 24 ساعة</b></div>
+</div></div>
+</section>
+
+<footer><div class="wrap"><span>© شركة المحامي خالد عبدالله العنيبر للمحاماة والاستشارات القانونية</span><span>تصميم مقترح من ويب كرافت</span></div></footer>
+
+<script>
+const sel={c:'جنائية',s:'استشارة'},map={'جنائية':'قضية جنائية','أحوال شخصية':'قضية أحوال شخصية','تجارية':'قضية تجارية','مالية':'قضية مالية','عمالية':'قضية عمالية','تنفيذ':'طلب تنفيذ'};
+const sum=document.getElementById('sum');
+document.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel[g.dataset.k]=b.textContent;sum.textContent=sel.s+' في '+map[sel.c]}));
+const T=document.createElement('div');T.className='toast';document.body.appendChild(T);
+function toast(m){T.textContent=m;T.classList.add('on');clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove('on'),2800)}
+document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();toast(b.dataset.toast)}));
+function glide(y){const s=scrollY,d=y-s,t0=performance.now(),D=Math.min(900,300+Math.abs(d)*.35);let stop=false;const st=()=>stop=true;addEventListener('wheel',st,{once:true,passive:true});addEventListener('touchstart',st,{once:true,passive:true});(function f(n){if(stop)return;const p=Math.min(1,(n-t0)/D),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;scrollTo(0,s+d*e);if(p<1)requestAnimationFrame(f)})(t0)}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();glide(t.getBoundingClientRect().top+scrollY-20)}));
+</script>
+</body>
+</html>
