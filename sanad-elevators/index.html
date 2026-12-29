@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>سند للمصاعد | تصميم مقترح من ويب كرافت</title>
+<meta name="description" content="تصميم مقترح للصفحة الأولى لشركة سند للمصاعد في الرياض.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e6ebee;--card:#f7f9fa;--ink:#0c1216;--mut:#4b5960;--line:#c5cfd5;--blue:#0f78ae;--blue-d:#0a5d89;--sky:#35b0e6;--r:14px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.75 "Readex Pro",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.25;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,48px)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.demo{background:var(--ink);color:#dfe7eb;font-size:13px;text-align:center;padding:7px 16px}
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:70px}
+.brand{font-weight:700;font-size:21px;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--blue)}
+.bar nav{display:flex;gap:30px}
+.bar nav a{text-decoration:none;font-size:15px;padding:10px 0}
+.bar nav a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:var(--r);border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,transform .1s}
+.btn:hover{background:var(--blue-d);border-color:var(--blue-d)}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#fff}
+.bar .btn{min-height:44px;padding:6px 18px;font-size:15px}
+
+.hero{position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:24px;min-height:min(790px,calc(100svh - 104px))}
+.hero h1{font-size:clamp(33px,4.2vw,60px);line-height:1.18}
+.hero p{color:var(--mut);font-size:19px;max-width:31em;margin:20px 0 30px;text-wrap:pretty}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.rate{display:flex;align-items:center;gap:14px;margin-top:36px;font-size:15px;color:var(--mut)}
+.rate b{font-size:34px;color:var(--ink);line-height:1}
+.stage{position:relative;height:min(700px,calc(100svh - 130px));min-height:460px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.panel{position:absolute;left:0;top:50%;transform:translateY(-50%);background:var(--ink);border-radius:20px;padding:12px;display:grid;gap:9px;justify-items:center}
+.panel output{color:var(--sky);font-weight:700;font-size:24px;line-height:1;min-height:40px;display:grid;place-items:center;direction:ltr}
+.panel button{width:50px;height:50px;border-radius:50%;border:2px solid #56646c;background:#1a2329;color:#fff;font-weight:600;cursor:pointer;transition:border-color .2s,color .2s}
+.panel button:hover{border-color:#fff}
+.panel button[aria-pressed=true]{border-color:var(--sky);color:var(--sky)}
+.finish{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:var(--card);border-radius:999px;padding:5px;border:1px solid var(--line)}
+.finish button{display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:999px;padding:8px 14px 8px 16px;min-height:44px;font-size:14px;cursor:pointer;white-space:nowrap}
+.finish button[aria-pressed=true]{background:var(--ink);color:#fff}
+.finish i{width:18px;height:18px;border-radius:50%;border:1px solid #0003}
+.nogl .panel,.nogl .finish{display:none}
+.nogl .stage{display:none}
+.nogl .hero .wrap{grid-template-columns:1fr}
+
+.path{background:var(--card);padding:100px 0}
+.path .lead{color:var(--mut);max-width:38em;margin-top:14px}
+.floors{margin-top:52px;border-top:2px solid var(--ink)}
+.floors li{list-style:none;display:grid;grid-template-columns:90px minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:baseline;padding:32px 0;border-bottom:1px solid var(--line)}
+.floors{padding-inline-start:0}
+.floors b{font-size:44px;line-height:1;color:var(--blue)}
+.floors h3{font-size:26px}
+.floors p{color:var(--mut)}
+
+.say{background:var(--ink);color:#fff;padding:100px 0}
+.say .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:64px;align-items:start}
+.say .num{font-size:clamp(100px,14vw,176px);font-weight:700;line-height:.95;color:var(--sky);direction:ltr;text-align:right}
+.say .num+p{color:#b5c3ca;margin-top:16px}
+.say h2{margin-bottom:34px}
+.say blockquote{border-top:1px solid #35434b;padding:26px 0;font-size:20px;line-height:1.85}
+.say cite{display:block;font-style:normal;font-size:14px;color:#9fb0b8;margin-top:8px}
+
+.ask{padding:100px 0}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:64px;align-items:start}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#d5dde1;border-radius:var(--r);padding:6px;margin:30px 0 24px}
+.seg button{min-height:48px;border:0;border-radius:10px;background:none;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card)}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
+.f{margin-bottom:18px}
+input{width:100%;min-height:52px;border:1.5px solid #8b9aa2;border-radius:var(--r);background:var(--card);padding:8px 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chat{background:#dfe9e2;border:1px solid var(--line);border-radius:24px;padding:24px;position:sticky;top:100px}
+.chat h3{font-size:17px;margin-bottom:18px}
+.msg{background:#fff;border-radius:16px 4px 16px 16px;padding:16px 18px;white-space:pre-line;overflow-wrap:anywhere}
+.ok{margin-top:16px;font-size:15px;min-height:52px;color:#23422f}
+
+footer{background:var(--card);border-top:1px solid var(--line);padding:64px 0 40px}
+.info{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.info h3{font-size:15px;font-weight:500;color:var(--mut);margin-bottom:6px}
+.info p{font-size:20px;font-weight:600;line-height:1.6}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.fine{margin-top:48px;font-size:14px;color:var(--mut)}
+
+@media(max-width:900px){
+.bar nav{display:none}
+.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:36px;gap:16px}
+.hero p{margin:14px 0 22px;font-size:17px}
+.rate{margin-top:22px}
+.stage{height:500px;min-height:0}
+.path,.say,.ask{padding:68px 0}
+.say .wrap,.ask .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+.floors li{grid-template-columns:52px minmax(0,1fr);gap:4px 16px}
+.floors p{grid-column:2}
+.chat{position:static}
+.info{grid-template-columns:1fr;gap:26px}
+}
+@media(max-width:480px){.acts .btn{flex:1 1 100%}.finish button{padding:8px 11px;font-size:13px}.panel{padding:9px;gap:7px}.panel button{width:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">تصميم مقترح من ويب كرافت لشركة سند للمصاعد، وليس الموقع الرسمي</div>
+<header class="bar"><div class="wrap">
+<a class="brand" href="#top">سند <span>للمصاعد</span></a>
+<nav aria-label="أقسام الصفحة"><a href="#path">خدماتنا</a><a href="#say">آراء العملاء</a><a href="#visit">موقعنا</a></nav>
+<a class="btn" href="#ask">اطلب تسعيرة</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div>
+<h1>مصعد بيتك مع سند،<br>من أول سؤال<br>إلى آخر صيانة</h1>
+<p>نبيع المصاعد ونركّبها ونصونها في الرياض والخرج، بضمان شامل 20 سنة.</p>
+<div class="acts"><a class="btn" href="#ask" data-kind="quote">اطلب تسعيرة</a><a class="btn alt" href="#ask" data-kind="fix">اطلب صيانة</a></div>
+<div class="rate"><b>4.8</b><span>من 5 في قوقل<br>752 تقييم</span></div>
+</div>
+<div class="stage" id="stage">
+<div class="panel" role="group" aria-label="اختر الدور"><output id="now" aria-live="polite">G</output>
+<button data-f="3" aria-label="الدور الثالث">3</button><button data-f="2" aria-label="الدور الثاني">2</button><button data-f="1" aria-label="الدور الأول">1</button><button data-f="0" aria-label="الدور الأرضي" aria-pressed="true">G</button></div>
+<div class="finish" role="group" aria-label="تشطيب الكبينة">
+<button data-c="steel" aria-pressed="true"><i style="background:#b9c2c7"></i>ستيل</button><button data-c="wood" aria-pressed="false"><i style="background:#9a6238"></i>خشبي</button><button data-c="black" aria-pressed="false"><i style="background:#20262a"></i>أسود</button></div>
+</div>
+</div></section>
+
+<section class="path" id="path"><div class="wrap">
+<h2>ثلاث مراحل مع نفس الشركة</h2>
+<p class="lead">ما تحتاج تنسّق بين بائع ومركّب وفني صيانة.</p>
+<ol class="floors">
+<li><b>1</b><h3>اختيار المصعد</h3><p>تقول لنا كم دور عندك ووش نوع المبنى، ونشرح لك الأنواع المناسبة قبل ما تقرر.</p></li>
+<li><b>2</b><h3>التركيب</h3><p>مهندسونا يتابعون التركيب معك في الموقع لين يشتغل المصعد.</p></li>
+<li><b>3</b><h3>الصيانة الدورية</h3><p>نذكّرك بموعد الصيانة قبل ما يجي، والفني يشرح لك وش سوّى.</p></li>
+</ol>
+</div></section>
+
+<section class="say" id="say"><div class="wrap">
+<div><div class="num">4.8</div><p>متوسط 752 تقييم في قوقل ماب</p></div>
+<div><h2>وش يقولون عملاء سند</h2>
+<blockquote>«تجربتي مع فرع الخرج كانت رائعة في جميع مراحلها منذ السؤال عن أنواع المصاعد مروراً بالتركيب وصولاً للصيانة الدورية»<cite>مراجعة في قوقل، ديسمبر 2026</cite></blockquote>
+<blockquote>«اشتغل باحترافية وأنجز المطلوب بكل إتقان، وكان متعاون ويشرح كل شيء بكل احترام»<cite>مراجعة في قوقل عن فني الصيانة</cite></blockquote>
+</div>
+</div></section>
+
+<section class="ask" id="ask"><div class="wrap">
+<form id="form" novalidate>
+<h2>طلبك يوصلنا جاهز على واتساب</h2>
+<div class="seg" role="group" aria-label="نوع الطلب"><button type="button" data-k="quote" aria-pressed="true">تسعيرة مصعد</button><button type="button" data-k="fix" aria-pressed="false">صيانة مصعد</button></div>
+<div class="f"><label for="n">الاسم</label><input id="n" autocomplete="name"></div>
+<div class="two"><div class="f"><label for="d">الحي أو المدينة</label><input id="d"></div><div class="f"><label for="l">عدد الأدوار</label><input id="l" type="number" min="2" max="60" inputmode="numeric"></div></div>
+<div class="f"><label for="x">ملاحظات</label><input id="x"></div>
+<button class="btn" type="submit">أرسل الطلب</button>
+</form>
+<div class="chat"><h3>الرسالة اللي توصل لسند</h3><div class="msg" id="msg"></div><p class="ok" id="ok" role="status"></p></div>
+</div></section>
+</main>
+
+<footer id="visit"><div class="wrap">
+<div class="info">
+<div><h3>المعرض</h3><p>طريق أنس بن مالك، حي الياسمين، الرياض</p></div>
+<div><h3>الجوال</h3><p><span class="ltr">050 510 4406</span></p></div>
+<div><h3>إنستغرام</h3><p><span class="ltr">@sanad_elevators</span></p></div>
+</div>
+<p class="fine">البيانات من حساب سند في قوقل ماب وإنستغرام. المجسم والتشطيبات توضيحية.</p>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let kind='quote';
+function write(){
+ const v=i=>$(i).value.trim();
+ const a=['السلام عليكم، '+(kind==='quote'?'أبغى تسعيرة مصعد.':'أحتاج صيانة لمصعدي.')];
+ if(v('#n'))a.push('الاسم: '+v('#n'));
+ if(v('#d'))a.push('الموقع: '+v('#d'));
+ if(v('#l'))a.push('عدد الأدوار: '+v('#l'));
+ if(v('#x'))a.push('ملاحظات: '+v('#x'));
+ $('#msg').textContent=a.join('\n');$('#ok').textContent='';
+}
+function setKind(k){kind=k;$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));write()}
+$$('.seg button').forEach(b=>b.onclick=()=>setKind(b.dataset.k));
+$$('[data-kind]').forEach(a=>a.addEventListener('click',()=>setKind(a.dataset.kind)));
+$('#form').addEventListener('input',write);
+// نموذج عرض فقط: لا يفتح واتساب ولا يرسل أي شيء
+$('#form').addEventListener('submit',e=>{e.preventDefault();$('#ok').textContent='هذا نموذج عرض، فما انرسل شي. في الموقع الفعلي ينفتح واتساب سند بهالرسالة.'});
+write();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>setTimeout(()=>{if(!window.__lift)document.documentElement.classList.add('nogl')},12000)</script>
+<script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,box=$('#stage');
+let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){document.documentElement.classList.add('nogl');throw e}
+window.__lift=true;document.documentElement.classList.remove('nogl');
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.02;
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;box.prepend(R.domElement);
+const S=new T.Scene();S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new T.PerspectiveCamera(24,1,.1,100);
+const sun=new T.DirectionalLight(0xfff4e6,2.1);sun.position.set(-5,9,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:7,bottom:-5});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;sun.shadow.radius=5;S.add(sun,new T.HemisphereLight(0xffffff,0xd8cfc4,1.1));
+const M=(c,r=.85,m=0,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,envMapIntensity:.55,...o});
+const wall=M('#eef1f2'),slab=M('#d3dade'),floorM=M('#c9a987',.7),blue=M('#1587c0',.35,.5),dark=M('#263238',.6),soft=M('#7fa3b5'),cream=M('#f4eee4'),green=M('#4f7a5a'),wood=M('#a5744b',.7);
+const glass=new T.MeshPhysicalMaterial({color:'#8fd0ee',transparent:true,opacity:.2,roughness:.05,metalness:0,side:T.DoubleSide,depthWrite:false});
+const G=new T.Group();S.add(G);
+const B=(w,h,d,m,x,y,z,p=G,r=0)=>{const g=r?new RoundedBoxGeometry(w,h,d,3,r):new T.BoxGeometry(w,h,d),o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=m!==glass;p.add(o);return o};
+const H=1.18,N=4,W=3.3,D=2,X=.62; // بيت من أربع أدوار، والمصعد على يساره
+B(5.7,.16,3.3,slab,0,-.1,.1,G,.06);
+for(let i=0;i<=N;i++){
+ B(W,.09,D,slab,X,i*H,0);
+ if(i<N){
+  B(W-.12,.02,D-.12,floorM,X,i*H+.055,.03);
+  B(W,H-.09,.08,wall,X,i*H+H/2,-D/2+.04);
+  B(.08,H-.09,D,wall,X+W/2-.04,i*H+H/2,0);
+  B(.9,.5,.03,glass,X+.6,i*H+.68,-D/2+.09);B(.96,.03,.05,dark,X+.6,i*H+.42,-D/2+.1);
+ }
+}
+B(W,.2,.07,wall,X,N*H+.13,-D/2+.035);B(.07,.2,D,wall,X+W/2-.035,N*H+.13,0);
+const y=i=>i*H+.065;
+// أرضي: مجلس
+B(1.3,.2,.42,soft,X+.55,y(0)+.13,-.6,G,.05);B(1.3,.26,.13,soft,X+.55,y(0)+.32,-.78,G,.05);B(.42,.2,.9,soft,X+1.25,y(0)+.13,-.05,G,.05);B(.6,.07,.4,wood,X+.45,y(0)+.16,.05,G,.03);
+// الأول: طعام
+B(1.15,.05,.6,wood,X+.5,y(1)+.36,-.2,G,.02);for(const a of[-.48,.48])B(.05,.34,.45,dark,X+.5+a,y(1)+.17,-.2);
+for(const a of[-.35,0,.35])for(const z of[-.66,.28]){B(.22,.05,.22,cream,X+.5+a,y(1)+.2,z,G,.02);B(.22,.26,.04,cream,X+.5+a,y(1)+.34,z+(z<0?-.1:.1),G,.02);B(.04,.18,.04,dark,X+.5+a,y(1)+.09,z)}
+// الثاني: نوم
+B(1.05,.16,1.25,wood,X+.55,y(2)+.1,-.25,G,.03);B(1,.13,1.18,cream,X+.55,y(2)+.23,-.24,G,.05);B(1.02,.05,.7,soft,X+.55,y(2)+.31,.0,G,.02);B(1.15,.5,.07,wood,X+.55,y(2)+.27,-.88,G,.03);for(const a of[-.25,.25])B(.38,.09,.22,wall,X+.55+a,y(2)+.34,-.68,G,.04);
+// الثالث: مكتب
+B(1.1,.05,.5,wood,X+.6,y(3)+.4,-.55,G,.02);for(const a of[-.48,.48])B(.05,.38,.4,dark,X+.6+a,y(3)+.19,-.55);B(.5,.3,.03,dark,X+.6,y(3)+.62,-.68,G,.01);B(.3,.06,.3,soft,X+.6,y(3)+.24,-.02,G,.03);B(.3,.34,.05,soft,X+.6,y(3)+.43,.14,G,.02);B(.05,.2,.05,dark,X+.6,y(3)+.1,-.02);
+const plant=(x,yy,z,s=1)=>{B(.17*s,.17*s,.17*s,cream,x,yy+.085*s,z,G,.02);for(const[a,b,c,r]of[[0,.3,0,.15],[.08,.22,.05,.1],[-.08,.24,-.03,.11]]){const o=new T.Mesh(new T.IcosahedronGeometry(r*s,1),green);o.position.set(x+a*s,yy+b*s,z+c*s);o.castShadow=true;G.add(o)}};
+plant(X+1.4,y(1),.65);plant(X-.55,y(2),-.7);plant(X+1.4,y(3),.6);plant(X+1.3,N*H+.045,-.6,1.3);plant(X+.7,N*H+.045,-.7,1);plant(2.45,-.02,1.35,1.5);
+// بئر المصعد
+const sx=X-W/2-.52,sw=1,sd=1.1,sh=N*H+.42,sz=.1;
+for(const a of[-1,1])for(const b of[-1,1])B(.055,sh,.055,blue,sx+a*sw/2,sh/2,sz+b*sd/2);
+for(let i=0;i<=N;i++)for(const b of[-1,1]){B(sw,.045,.045,blue,sx,i*H+.02,sz+b*sd/2);B(.045,.045,sd,blue,sx+b*sw/2,i*H+.02,sz)}
+B(sw+.12,.1,sd+.12,dark,sx,sh+.02,sz,G,.02);
+const pane=(w,h,x,yy,z,ry=0)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),glass);o.position.set(x,yy,z);o.rotation.y=ry;G.add(o)};
+pane(sw,sh,sx,sh/2,sz+sd/2);pane(sw,sh,sx,sh/2,sz-sd/2);pane(sd,sh,sx-sw/2,sh/2,sz,Math.PI/2);
+// الكبينة
+const car=new T.Group();G.add(car);
+const FIN={steel:['#b9c2c7',.28,.85],wood:['#9a6238',.6,.05],black:['#20262a',.35,.5]},fin=M('#b9c2c7',.28,.85,{envMapIntensity:1});
+const cw=.82,cd=.9,ch=.92;
+B(cw,.05,cd,dark,0,.03,0,car);B(cw,.06,cd,dark,0,ch,0,car);
+B(cw,ch,.03,fin,0,ch/2,-cd/2,car);B(.03,ch,cd,fin,-cw/2,ch/2,0,car);
+B(cw-.1,.025,.025,blue,0,.4,-cd/2+.05,car);
+const lamp=new T.Mesh(new T.PlaneGeometry(cw-.2,cd-.2),new T.MeshBasicMaterial({color:'#fff6df'}));lamp.rotation.x=Math.PI/2;lamp.position.y=ch-.035;car.add(lamp);
+const pl=new T.PointLight(0xffe9c4,1.6,2.2,2);pl.position.y=ch-.2;car.add(pl);
+const ropes=[-.08,.08].map(a=>B(.014,1,.014,dark,sx+a,1,sz));
+// إضاءة الدور المختار
+const glow=new T.PointLight(0xffe2b8,0,3.4,1.6);glow.position.set(X+.2,.9,.3);G.add(glow);
+G.position.set(.1,-N*H/2+.02,0);
+
+let cur=0,from=0,to=0,t0=0,dur=1,target=0;
+const yAt=f=>f*H+.05,names=['G','1','2','3'];
+function go(f){if(f===target&&cur===f)return;target=f;from=cur;to=f;t0=performance.now();dur=RM?1:700+Math.abs(to-from)*650;$$('.panel button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===f));wake()}
+let touched=false;
+$$('.panel button').forEach(b=>b.onclick=()=>{touched=true;go(+b.dataset.f)});
+$$('.finish button').forEach(b=>b.onclick=()=>{const[c,r,m]=FIN[b.dataset.c];fin.color.set(c);fin.roughness=r;fin.metalness=m;$$('.finish button').forEach(o=>o.setAttribute('aria-pressed',o===b));wake()});
+let yaw=-.5,ty=-.5,drag=null;
+const cv=R.domElement;
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,ty];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(drag){ty=Math.max(-1.05,Math.min(.35,drag[1]-(e.clientX-drag[0])*.006));wake()}});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>drag=null);
+const fit=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();wake()};
+let on=true,raf=0;
+function wake(){if(!raf&&on)raf=requestAnimationFrame(tick)}
+function tick(now){
+ raf=0;const k=Math.min(1,Math.max(0,(now-t0)/dur)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+ cur=from+(to-from)*e;car.position.set(sx,yAt(cur),sz);
+ const top=sh-.03,bot=car.position.y+ch+.03;ropes.forEach(r=>{r.scale.y=Math.max(.01,top-bot);r.position.y=(top+bot)/2});
+ $('#now').textContent=names[Math.round(cur)];
+ glow.position.y=target*H+.85;glow.intensity=k>=1?2.4:2.4*Math.max(0,(k-.7)/.3);
+ yaw+=(ty-yaw)*(RM?1:.12);
+ const a=cam.aspect,dist=Math.max(16.4,16.4/a);
+ cam.position.set(Math.sin(yaw)*dist,2.5,Math.cos(yaw)*dist);cam.lookAt(0,.02,0);
+ R.render(S,cam);
+ if(k<1||Math.abs(ty-yaw)>.001)wake();
+}
+new ResizeObserver(fit).observe(box);
+new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on)wake()}).observe(box);
+fit();setTimeout(()=>{if(!touched)go(2)},900);
+</script>
+</body>
+</html>
