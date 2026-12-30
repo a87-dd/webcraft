@@ -20,7 +20,7 @@ a{color:inherit;text-decoration:none}
 #ld .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
 #ld .n{margin-top:12px;font:200 12px "IBM Plex Sans Arabic";color:var(--mute);letter-spacing:.2em}
 /* nav */
-nav{position:fixed;top:0;inset-inline:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:26px clamp(20px,4vw,56px);mix-blend-mode:difference;color:#fff;direction:rtl}
+nav{position:fixed;top:0;inset-inline:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:26px clamp(20px,4vw,56px);color:#fff8ec;text-shadow:0 1px 14px rgba(40,18,8,.6);direction:rtl}
 nav .lg{font:700 22px/1 Amiri,serif}
 nav .lg small{font:200 11px "IBM Plex Sans Arabic";letter-spacing:.25em;margin-inline-start:10px;opacity:.8}
 nav .lk{display:flex;gap:30px;font-size:14px}
@@ -67,8 +67,8 @@ section.s{padding:clamp(90px,14vw,180px) clamp(22px,7vw,120px);direction:rtl}
 .stats span{color:var(--mute);font-size:14px}
 .res{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;margin-top:70px}
 .card{position:relative;border-radius:6px;overflow:hidden;min-height:520px;background:#1a1714;isolation:isolate}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1);z-index:-1}
-.card:hover img{transform:scale(1.06)}
+.card canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.card:hover canvas{transform:scale(1.06)}
 .card:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,6,.92),rgba(10,8,6,.1) 55%);z-index:-1}
 .card .in{position:absolute;inset:auto 0 0 0;padding:30px}
 .card h3{font:700 36px/1.1 Amiri,serif}
@@ -80,7 +80,7 @@ section.s{padding:clamp(90px,14vw,180px) clamp(22px,7vw,120px);direction:rtl}
 .am h4{font:400 clamp(30px,3.6vw,52px)/1.1 Amiri,serif}
 .am span{color:var(--mute);font-size:14px;text-align:left}
 #end{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;overflow:hidden;direction:rtl}
-#end img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transform:scale(1.08)}
+#end canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transform:scale(1.08)}
 #end:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(13,12,11,.72),rgba(13,12,11,.9));z-index:-1}
 #end h2{font:700 clamp(60px,10vw,150px)/.95 Amiri,serif;text-shadow:0 6px 40px rgba(0,0,0,.6)}
 #end p{color:#dcd3c5;margin:22px auto 36px;max-width:40ch}
@@ -102,7 +102,7 @@ footer{padding:40px clamp(22px,7vw,120px) 110px;display:flex;justify-content:spa
  footer{flex-direction:column;gap:8px}
 }
 @media (prefers-reduced-motion:reduce){.grain,#cue i{animation:none}.rv{transition:none}}
-</style></head><body>
+#stick .ch h1,#stick .ch h2,#fl b{text-shadow:0 2px 6px rgba(48,20,8,.35),0 6px 44px rgba(48,20,8,.75)}#stick .ch p,#stick .ch .k,#stick .sub,#fl span{text-shadow:0 1px 3px rgba(40,16,6,.7),0 0 22px rgba(40,16,6,.8);color:#fff6e8}#stick .ch .k,#fl b{color:#ffdda3}#end canvas{filter:brightness(.38)}</style></head><body>
 <div id="ld"><div class="w"><div class="t">فوق المدينة</div><div class="bar"><i id="lb"></i></div><div class="n" id="ln">٠٪</div></div></div>
 <nav><a class="lg" href="#top">الأفق<small>جدة</small></a><div class="lk"><a href="#about">البرج</a><a href="#res">الوحدات</a><a href="#am">المرافق</a></div><a class="cta demo" href="#">احجز زيارة</a></nav>
 
@@ -134,9 +134,9 @@ footer{padding:40px clamp(22px,7vw,120px) 110px;display:flex;justify-content:spa
  <div class="eyebrow rv">الوحدات</div>
  <h2 class="big rv">اختر ارتفاعك.</h2>
  <div class="res">
-  <a class="card rv demo" href="#"><img src="img/r1.webp" alt="غروب البحر من البرج" loading="lazy"><span class="tag">الأدوار ١٢–٣٠</span><div class="in"><h3>شقق البحر</h3><p>غرفتين وثلاث، واجهة كاملة على الغروب.</p></div></a>
-  <a class="card rv demo" href="#"><img src="img/r2.webp" alt="البرج فوق المدينة" loading="lazy"><span class="tag">الأدوار ٣١–٥٠</span><div class="in"><h3>دوبلكس السما</h3><p>دورين، صالة بارتفاع مضاعف.</p></div></a>
-  <a class="card rv demo" href="#"><img src="img/r3.webp" alt="تاج البرج ليلًا" loading="lazy"><span class="tag">الأدوار ٥١–٥٨</span><div class="in"><h3>بنتهاوس التاج</h3><p>عدد محدود، مع وصول خاص للمسبح.</p></div></a>
+  <a class="card rv demo" href="#"><canvas class="shot" data-s="r1" role="img" aria-label="غروب البحر من البرج"></canvas><span class="tag">الأدوار ١٢–٣٠</span><div class="in"><h3>شقق البحر</h3><p>غرفتين وثلاث، واجهة كاملة على الغروب.</p></div></a>
+  <a class="card rv demo" href="#"><canvas class="shot" data-s="r2" role="img" aria-label="البرج فوق المدينة"></canvas><span class="tag">الأدوار ٣١–٥٠</span><div class="in"><h3>دوبلكس السما</h3><p>دورين، صالة بارتفاع مضاعف.</p></div></a>
+  <a class="card rv demo" href="#"><canvas class="shot" data-s="r3" role="img" aria-label="تاج البرج ليلًا"></canvas><span class="tag">الأدوار ٥١–٥٨</span><div class="in"><h3>بنتهاوس التاج</h3><p>عدد محدود، مع وصول خاص للمسبح.</p></div></a>
  </div>
 </section>
 
@@ -151,7 +151,7 @@ footer{padding:40px clamp(22px,7vw,120px) 110px;display:flex;justify-content:spa
  </div>
 </section>
 
-<section id="end"><img src="img/end.webp" alt="" loading="lazy"><div class="rv">
+<section id="end"><canvas class="shot" data-s="end" aria-hidden="true"></canvas><div class="rv">
  <h2>مكانك<br>فوق.</h2>
  <p>الزيارات بموعد مسبق. كلمنا ونرتب لك جولة في الوحدة النموذجية.</p>
  <div class="row"><a class="btn demo" href="#">احجز زيارة</a><a class="btn ghost demo" href="#">حمّل البروشور</a></div>
@@ -160,33 +160,218 @@ footer{padding:40px clamp(22px,7vw,120px) 110px;display:flex;justify-content:spa
 <div id="toast"></div>
 <a id="wcb" href="../">✦ صمم موقعك مع ويب كرافت</a>
 
-<script>
-const N=180,AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'],ar=n=>String(n).replace(/\d/g,d=>AR[d]);
-const cv=document.getElementById('cv'),cx=cv.getContext('2d');
-let set=null,imgs=[],loaded=new Uint8Array(N),cur=0,tgt=0,need=true;
-const pickSet=()=>innerWidth/innerHeight<.85?'m':'d';
-function order(){const o=[],seen=new Set();for(const st of [12,6,3,1])for(let i=0;i<N;i+=st)if(!seen.has(i)){seen.add(i);o.push(i)}if(!seen.has(N-1))o.splice(1,0,N-1);return o}
-function load(s){set=s;imgs=new Array(N);loaded=new Uint8Array(N);let done=0,first=Math.ceil(N/12)+1,q=order(),k=0,live=0;
- const lb=document.getElementById('lb'),ln=document.getElementById('ln');
- const next=()=>{while(live<6&&k<q.length){const i=q[k++];live++;const im=new Image();im.decoding='async';
-  im.onload=im.onerror=()=>{live--;loaded[i]=1;imgs[i]=im;done++;need=true;
-   if(done<=first){const p=Math.min(100,Math.round(done/first*100));lb.style.width=p+'%';ln.textContent=ar(p)+'٪';if(done===first)document.getElementById('ld').classList.add('out')}
-   next()};im.src=`fr/${s}/${String(i).padStart(3,'0')}.webp`}};next()}
-function near(i){if(loaded[i])return imgs[i];for(let d=1;d<N;d++){if(i-d>=0&&loaded[i-d])return imgs[i-d];if(i+d<N&&loaded[i+d])return imgs[i+d]}return null}
-function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;need=true;const s=pickSet();if(s!==set)load(s)}
-addEventListener('resize',size);size();
-function draw(){const im=near(Math.round(cur));if(!im||!im.naturalWidth)return;const W=cv.width,H=cv.height,r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
-const story=document.getElementById('story'),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'],ar=n=>String(n).replace(/\d/g,d=>AR[d]);
+const cv=document.getElementById('cv'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)};
+const lb=document.getElementById('lb'),ln=document.getElementById('ln'),pr=p=>{lb.style.width=p+'%';ln.textContent=ar(p)+'٪'};pr(30);
+let render3D=null;
+try{render3D=build()}catch(e){console.error(e);cv.style.background='linear-gradient(#5f7f8c,#d9a27c 55%,#0d0c0b)'}
+function build(){
+const mob=innerWidth<820;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:mob,powerPreference:'high-performance'});
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.84;
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.5,2600);
+const F=58,TW=6.1; // الأدوار ونصف عرض البرج
+const G={N:{value:0},T:{value:0},B:{value:0},sun:{value:new THREE.Vector3(-.42,.085,-1).normalize()}};
+// السما: مصدر كل الانعكاسات (الزجاج والبحر والمدينة)
+const SKY=`uniform float N,T,B;uniform vec3 sun;
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=mat2(.8,.6,-.6,.8)*p*2.03+7.1;a*=.5;}return s;}
+vec3 skyc(vec3 d,float cl){float y=max(d.y,0.),sd=max(dot(d,sun),0.),az=.5+.5*dot(normalize(d.xz+1e-5),normalize(sun.xz));
+ vec3 hz=mix(vec3(.62,.36,.30),vec3(1.55,.62,.22),az*az),md=mix(vec3(.36,.38,.46),vec3(.95,.58,.42),az),zn=vec3(.075,.17,.29);
+ vec3 c=mix(hz,md,smoothstep(0.,.13,y));c=mix(c,zn,smoothstep(.08,.62,y));
+ c+=vec3(1.5,.62,.20)*pow(sd,18.)*.55+vec3(3.,1.5,.6)*pow(sd,260.);
+ if(cl>0.){vec2 q=d.xz/(y+.09);float k=smoothstep(.50,.80,fbm(mat2(.88,.47,-.47,.88)*q*vec2(.7,1.5)+vec2(T*.004,0.)))*smoothstep(.015,.10,y)*(1.-smoothstep(.35,.8,y));
+  c=mix(c,mix(vec3(.30,.20,.24),vec3(2.,.80,.36),pow(az,3.)),k*.62*cl);}
+ vec3 n=mix(vec3(.060,.042,.050),vec3(.004,.008,.020),smoothstep(0.,.30,y))+vec3(.10,.035,.012)*az*exp(-y*9.);
+ return mix(c,n,N);}
+vec3 sundisc(vec3 d){return vec3(26.,13.,5.)*smoothstep(.99962,.99982,dot(d,sun))*(1.-N);}
+vec3 haze(vec3 c,vec3 w){vec3 v=w-cameraPosition;float l=length(v);v/=l;float f=1.-exp(-l*l*mix(3.2e-6,4.2e-6,N));return mix(c,skyc(normalize(vec3(v.x,.012,v.z)),0.),f);}
+`;
+const OUT=`
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`;
+const mat=(vs,fs,o={})=>new THREE.ShaderMaterial({uniforms:G,vertexShader:vs,fragmentShader:SKY+fs+OUT,...o});
+const add=(g,m)=>{const o=new THREE.Mesh(g,m);o.frustumCulled=false;S.add(o);return o};
+const dome=add(new THREE.SphereGeometry(1800,48,32),mat('varying vec3 w;void main(){w=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+`varying vec3 w;void main(){vec3 d=normalize(w),c=skyc(d,1.)+sundisc(d);vec2 q=floor(d.xz/(d.y+.3)*260.);c+=N*step(.9975,h1(q))*smoothstep(.12,.4,d.y)*.5*h1(q+3.);gl_FragColor=vec4(c,1.);`,{side:THREE.BackSide,depthWrite:false}));dome.renderOrder=4;
+const WP='varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}';
+// الساحل: البحر شمال الخط، المدينة جنوبه
+const SHORE=-38;
+const COAST=`float coast(float x){return ${SHORE.toFixed(1)}+x*.10+3.*sin(x*.021)+1.2*sin(x*.067);}\n`;
+const coast=x=>SHORE+x*.10+3*Math.sin(x*.021)+1.2*Math.sin(x*.067);
+// البحر: يعكس السما والشمس والبرج وأنوار الساحل
+const sea=add(new THREE.PlaneGeometry(3400,3400).rotateX(-Math.PI/2),mat(WP,COAST+`varying vec3 w;
+void main(){float cz=coast(w.x);if(w.z>cz+1.)discard;vec3 v=normalize(w-cameraPosition);float l=length(w-cameraPosition),k=1./(1.+l*.012);
+ vec2 p=w.xz;float t=T;vec2 g=vec2(0.);
+ g+=vec2(ns(p*.55+vec2(t*.5,t*.2))-.5,ns(p*.55+vec2(9.-t*.3,t*.45))-.5)*.16;
+ g+=vec2(ns(p*1.7+vec2(-t*.9,t*.5))-.5,ns(p*1.7+vec2(4.+t*.7,-t*.6))-.5)*.13*k;
+ g+=vec2(ns(p*.12+t*.1)-.5,ns(p*.12-t*.12+5.)-.5)*.07;
+ vec3 n=normalize(vec3(g.x,1.,g.y)),r=reflect(v,n);r.y=abs(r.y)+.004;r=normalize(r);
+ float F=.03+.97*pow(1.-max(dot(-v,n),0.),5.);
+ vec3 c=skyc(r,.0);
+ c+=vec3(9.,4.3,1.5)*pow(max(dot(r,sun),0.),420.)*(1.-N)+vec3(1.6,.7,.25)*pow(max(dot(r,sun),0.),50.)*(1.-N);
+ float a=dot(r.xz,r.xz),b=dot(w.xz,r.xz),q=b*b-a*(dot(w.xz,w.xz)-42.);
+ if(q>0.){float s=(-b-sqrt(q))/a,y=w.y+r.y*s,top=min(B,${F}.)+(B>=${F}.?13.*smoothstep(.84,.9,1.):0.);
+  if(s>0.&&y<top){float fl=smoothstep(.2,.5,fract(y));vec3 tc=mix(vec3(.75,.44,.22)*(.5+.5*fl),vec3(2.1,1.25,.55)*fl,N);if(y>${F}.)tc=mix(vec3(.8,.5,.25),vec3(2.4,1.5,.7),N);c=mix(c,tc,smoothstep(0.,6.,q/a));}}
+ if(r.z>0.){float s=(cz-w.z)/r.z,y=r.y*s,x=w.x+r.x*s;float hh=3.+10.*h1(vec2(floor(x/5.),2.));c=mix(c,mix(vec3(.17,.11,.10),vec3(1.1,.62,.28)*step(.62,h1(vec2(floor(x/2.),floor(y)))),N),.7*smoothstep(hh,hh*.55,y)*smoothstep(75.,18.,s));}
+ vec3 dp=mix(vec3(.012,.055,.075),vec3(.002,.006,.012),N);
+ dp+=vec3(.02,.12,.12)*smoothstep(16.,0.,cz-w.z)*(1.-N*.9);
+ c=mix(dp,c,F);
+ float fo=smoothstep(1.6,.2,cz-w.z+.7*sin(p.x*.6+t*.8)+ns(p*1.2+t*.3));c+=fo*mix(vec3(.62,.45,.36),vec3(.05,.04,.035),N);
+ gl_FragColor=vec4(haze(c,w),1.);`));sea.position.y=-.25;sea.renderOrder=3;
+// الأرض والشوارع
+const CELL=11,ST=2.4;
+const ground=add(new THREE.PlaneGeometry(3400,3400).rotateX(-Math.PI/2),mat(WP,COAST+`varying vec3 w;
+void main(){float cz=coast(w.x);float ed=w.z-cz;if(ed<0.)discard;vec2 q=mod(w.xz+${ST/2},${CELL}.),id=floor((w.xz+${ST/2})/${CELL}.);float l=length(w-cameraPosition);
+ float aa=.02+l*.0016;vec2 rd=1.-smoothstep(vec2(${ST}-aa),vec2(${ST}+aa),q);float road=max(rd.x,rd.y),far=exp(-l*.0035);
+ float n=fbm(w.xz*.35),rr=length(w.xz);
+ vec3 c=mix(vec3(.21,.135,.095),vec3(.15,.10,.08),n);c=mix(c,vec3(.055,.045,.048),road*far*.9);
+ float gr=step(.86,h1(id+.5))*(1.-road);c=mix(c,vec3(.045,.065,.03)*(.7+n),gr);
+ float pl=1.-smoothstep(16.,16.5,rr);float ring=abs(fract(rr*.5)-.5);c=mix(c,mix(vec3(.24,.17,.125),vec3(.31,.22,.16),smoothstep(.05,.1,ring)),pl);
+ float gn=smoothstep(12.6,12.8,rr)*(1.-smoothstep(15.4,15.6,rr));c=mix(c,vec3(.04,.07,.03)*(.7+n),gn*step(.25,fract(atan(w.z,w.x)*1.273)));
+ float bch=1.-smoothstep(3.,4.,ed);c=mix(c,vec3(.52,.36,.24)*(.85+.3*n),bch);
+ float cor=smoothstep(4.,4.2,ed)*(1.-smoothstep(6.4,6.6,ed));c=mix(c,vec3(.075,.06,.06),cor);
+ c*=mix(vec3(1.35,1.05,.9),vec3(.10,.10,.14),N);
+ float lamp=0.;vec2 g=vec2(w.x,w.z);
+ lamp+=rd.x*exp(-pow((mod(g.y,5.5)-2.75),2.)*.5)*(1.-pl)+rd.y*exp(-pow((mod(g.x,5.5)-2.75),2.)*.5)*(1.-pl);lamp+=cor*(.6+.7*exp(-pow(mod(g.x,4.)-2.,2.)));
+ c+=N*vec3(1.05,.52,.19)*lamp*mix(.35,.55,far);
+ float cx=mod(q.x,1.2)-.6,dir=q.x<1.2?1.:-1.;float car=step(.93,h1(vec2(id.x*2.+dir,floor((g.y+dir*T*3.)/2.2))))*rd.x*smoothstep(.22,.1,abs(cx))*smoothstep(.5,.3,abs(fract((g.y+dir*T*3.)/2.2)-.5));
+ c+=(1.-pl)*car*far*mix(vec3(.12),dir>0.?vec3(3.,2.6,2.):vec3(2.6,.25,.12),N);
+ c+=pl*mix(vec3(0.),vec3(.8,.46,.2),N)*(.12+.6*exp(-pow(rr-12.7,2.)*4.)+.5*exp(-max(rr-8.,0.)*.7));
+ gl_FragColor=vec4(haze(c,w),1.);`));
+ground.renderOrder=2;
+// مباني المدينة
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const bl=[],ext=mob?300:380;for(let gx=-ext;gx<ext;gx+=CELL)for(let gz=-66;gz<ext;gz+=CELL){const cx=gx-((gx%CELL)+CELL)%CELL+ST/2+(CELL-ST)/2+.0,cz=gz-((gz%CELL)+CELL)%CELL+ST/2+(CELL-ST)/2,x0=cx-(CELL-ST)/2,z0=cz-(CELL-ST)/2;
+ if(Math.hypot(cx,cz)<21||cz<Math.max(coast(cx-6),coast(cx+6))+12)continue;const id=rnd();if(id>.93)continue;const D=Math.hypot(cx-70,cz-90),dt=Math.exp(-D*D/9000)+.7*Math.exp(-((cx+130)**2+(cz-60)**2)/5000);
+ const n=rnd()<.35+dt*.5?1:2,sp=(CELL-ST);for(let a=0;a<n;a++)for(let b=0;b<n;b++){if(rnd()<.10)continue;const s=sp/n,wd=s*(.70+rnd()*.24),dp=s*(.70+rnd()*.24);let h=1.6+rnd()*3.4+rnd()*rnd()*5;if(n==1&&rnd()<.25+dt*.55)h=8+rnd()*12+dt*22*rnd();if(Math.hypot(cx,cz)<48)h=Math.min(h,9);
+  const X=x0+s*(a+.5),Z=z0+s*(b+.5);bl.push([X,Z,wd,dp,h]);if(h>12&&rnd()<.7)bl.push([X,Z,wd*.66,dp*.66,h*(1.12+rnd()*.14)]);if(h<9&&rnd()<.6)bl.push([X+(rnd()-.5)*wd*.4,Z+(rnd()-.5)*dp*.4,wd*.28,dp*.28,h+.6])}}
+const bg=new THREE.BoxGeometry(1,1,1).translate(0,.5,0),bi=new THREE.InstancedMesh(bg,mat(`varying vec3 w,n,L;varying float id,H;void main(){vec4 p=instanceMatrix*vec4(position,1.);w=p.xyz;n=normal;H=length(instanceMatrix[1].xyz);L=position;id=fract(instanceMatrix[3].x*.137+instanceMatrix[3].z*.291);gl_Position=projectionMatrix*viewMatrix*p;}`,
+`varying vec3 w,n,L;varying float id,H;void main(){vec3 v=normalize(w-cameraPosition);float l=length(w-cameraPosition),far=1.-smoothstep(120.,330.,l);
+ vec3 al=mix(vec3(.46,.33,.25),vec3(.60,.47,.37),fract(id*7.));al=mix(al,vec3(.33,.27,.25),step(.78,fract(id*13.)));
+ float gl=step(9.,H)*step(.35,fract(id*17.));float sd=max(dot(n,sun),0.),up=max(n.y,0.),ao=mix(.42,1.,smoothstep(0.,5.,w.y))*mix(.75,1.,smoothstep(0.,.4,L.y));
+ vec3 amb=mix(vec3(.40,.38,.44),vec3(.62,.56,.58),up)+vec3(.25,.12,.06)*max(-n.z,0.);
+ vec3 c=al*(amb*ao+vec3(2.5,1.15,.5)*sd*smoothstep(1.,9.,w.y)*1.1);
+ vec3 lit=vec3(0.);
+ if(n.y<.5){float u=abs(n.x)>.5?w.z:w.x;vec2 q=vec2(u*1.35,w.y*1.05),i=floor(q),f=fract(q);float wn=step(.24,f.x)*step(f.x,.78)*step(.28,f.y)*step(f.y,.78);wn=mix(.30,wn,far);
+  float bd=step(.12,f.y);bd=mix(.88,bd,far);
+  vec3 nn=normalize(n+.02*(vec3(h1(i),h1(i+3.),h1(i+7.))-.5)),r=reflect(v,nn);r.y=abs(r.y);float F=.18+.82*pow(1.-max(dot(-v,nn),0.),4.);
+  vec3 rf=skyc(r,0.);
+  c=mix(c,mix(vec3(.05,.06,.07),rf,F),gl>.5?bd*.9:wn*.75);
+  float rn=h1(i+floor(id*97.)),on=step(gl>.5?.52:.58,rn);on=mix(.5,on,far);float ms=gl>.5?bd*step(.08,f.x):wn;ms=mix(.45,ms,far);
+  lit=mix(vec3(1.5,.80,.34),vec3(1.1,1.05,.95),step(.8,h1(i.yx+id)))*on*ms*(.35+.9*h1(i+11.));
+ }else{c*=.85+.2*ns(w.xz*1.5);}
+ c=mix(c,c*vec3(.055,.06,.09)+vec3(.05,.022,.008)*exp(-w.y*.35),N)+lit*N*.95;
+ if(H>18.&&L.y>.985&&max(abs(L.x),abs(L.z))<.07)c+=N*vec3(1.4,.1,.05)*step(.5,fract(T*.5+id));
+ gl_FragColor=vec4(haze(c,w),1.);`),bl.length);
+{const m=new THREE.Matrix4();bl.forEach((b,i)=>{m.makeScale(b[2],b[4],b[3]).setPosition(b[0],0,b[1]);bi.setMatrixAt(i,m)})}bi.frustumCulled=false;bi.renderOrder=1;S.add(bi);
+// نخيل الساحة والكورنيش
+{const pts=[];for(let i=0;i<34;i++){const a=i/34*Math.PI*2;pts.push([Math.cos(a)*14,Math.sin(a)*14,1])}for(let x=-120;x<130;x+=4.4)pts.push([x,coast(x)+4.1,.9+rnd()*.3]);
+ const g=[],ix=[];const v=(x,y,z,k)=>{g.push(x,y,z,k);return g.length/4-1};for(let k=0;k<3;k++){const a=k*2.094,b=a+2.094,p=[v(Math.cos(a)*.07,0,Math.sin(a)*.07,0),v(Math.cos(b)*.07,0,Math.sin(b)*.07,0),v(Math.cos(a)*.05,2.1,Math.sin(a)*.05,0),v(Math.cos(b)*.05,2.1,Math.sin(b)*.05,0)];ix.push(p[0],p[1],p[2],p[1],p[3],p[2])}
+ for(let k=0;k<11;k++){const a=k/11*6.283,c=Math.cos(a),s=Math.sin(a);let L0=v(-s*.03,2.1,c*.03,1),R0=v(s*.03,2.1,-c*.03,1);for(let j=1;j<=4;j++){const t=j/4,r=t*1.15,y=2.1+.42*Math.sin(t*2.2)-.62*t*t,wd=.13*Math.sin((1-t*.92)*2.6),l=v(c*r-s*wd,y-.04,s*r+c*wd,1),q=v(c*r+s*wd,y-.04,s*r-c*wd,1);ix.push(L0,R0,l,R0,q,l);L0=l;R0=q}}
+ const bgm=new THREE.BufferGeometry(),ib=new THREE.InterleavedBuffer(new Float32Array(g),4);bgm.setAttribute('position',new THREE.InterleavedBufferAttribute(ib,3,0));bgm.setAttribute('k',new THREE.InterleavedBufferAttribute(ib,1,3));bgm.setIndex(ix);
+ const im=new THREE.InstancedMesh(bgm,mat('attribute float k;varying float K;varying vec3 w;void main(){vec4 p=instanceMatrix*vec4(position,1.);w=p.xyz;K=k;gl_Position=projectionMatrix*viewMatrix*p;}','varying float K;varying vec3 w;void main(){vec3 c=mix(vec3(.16,.10,.06),vec3(.07,.11,.035),K);c=mix(c*1.2,c*.12+vec3(.16,.08,.03)*exp(-w.y*.9),N);gl_FragColor=vec4(haze(c,w),1.);',{side:THREE.DoubleSide}),pts.length),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();
+ pts.forEach((p,i)=>{q.setFromEuler(e.set(0,i*1.7,0));m.compose(new THREE.Vector3(p[0],0,p[1]),q,new THREE.Vector3(p[2],p[2]*(1+.2*rnd()),p[2]));im.setMatrixAt(i,m)});im.frustumCulled=false;S.add(im)}
+// ===== البرج =====
+const outline=(r,c,n)=>{const o=[];const s=[[1,1,0],[-1,1,1],[-1,-1,2],[1,-1,3]];for(const [sx,sz,k] of s)for(let i=0;i<=n;i++){const a=(k+i/n)*Math.PI/2;o.push([sx*(r-c)+Math.cos(a)*c,sz*(r-c)+Math.sin(a)*c,Math.cos(a),Math.sin(a)])}o.push(o[0]);return o};
+const wall=(o)=>{const P=[],Nn=[],U=[],I=[];let u=0;o.forEach((p,i)=>{if(i)u+=Math.hypot(p[0]-o[i-1][0],p[1]-o[i-1][1]);for(const y of [0,1]){P.push(p[0],y,p[1]);Nn.push(p[2],0,p[3]);U.push(u,y)}if(i){const k=i*2;I.push(k-2,k-1,k,k-1,k+1,k)}});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);return g};
+const slab=(o)=>{const sh=new THREE.Shape(o.slice(0,-1).map(p=>new THREE.Vector2(p[0],-p[1])));return new THREE.ExtrudeGeometry(sh,{depth:1,bevelEnabled:false}).rotateX(-Math.PI/2)};
+const FV=`attribute float fi;varying vec3 w,n;varying vec2 u;varying float f;uniform float B;
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+void main(){f=fi;float k=smoothstep(0.,1.,B-fi),a=fi*.0285+(1.-k)*.12,sc=1.-.10*pow(fi/${F}.,1.6);vec3 p=position;p.xz*=sc;p.xz=rot(a)*p.xz;n=normal;n.xz=rot(a)*n.xz;u=uv;p.y=fi+SY+(1.-k)*2.2;if(B-fi<=.001)p=vec3(0.,-50.,0.);w=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`;
+const inst=(g,n)=>{const i=new THREE.InstancedBufferGeometry();i.index=g.index;for(const k in g.attributes)i.setAttribute(k,g.attributes[k]);i.setAttribute('fi',new THREE.InstancedBufferAttribute(new Float32Array(Array.from({length:n},(_,k)=>k)),1));i.instanceCount=n;return i};
+// زجاج الواجهة: كل لوح مايل شوي عن جاره، فالغروب ينكسر عليه زي الزجاج الحقيقي
+add(inst(wall(outline(TW,1.5,8)),F),mat(FV.replace('SY','.14+position.y*.86'),COAST+`varying vec3 w,n;varying vec2 u;varying float f;
+vec3 world(vec3 o,vec3 r){vec3 c=skyc(normalize(vec3(r.x,max(r.y,.004),r.z)),1.);
+ if(r.y<0.){float s=o.y/-r.y;vec3 h=o+r*s;float se=step(h.z,coast(h.x));
+  vec3 sr=normalize(vec3(r.x,-r.y,r.z)+vec3(ns(h.xz*.5+T*.4)-.5,0.,ns(h.xz*.5-T*.4)-.5)*.10);sr.y=abs(sr.y);
+  vec3 wa=mix(vec3(.015,.06,.08),skyc(sr,0.),.10+.9*pow(1.-abs(sr.y),5.))+vec3(7.,3.2,1.1)*pow(max(dot(sr,sun),0.),90.)*(1.-N);
+  vec2 q=h.xz/5.,i=floor(q);float b=h1(i);vec3 ci=mix(vec3(.12,.085,.07),vec3(.42,.26,.17),b*b)*step(.2,fract(q.x))*step(.2,fract(q.y));ci=mix(ci,vec3(.02)+vec3(1.1,.58,.24)*step(.80,h1(floor(h.xz/1.1)))*.9,N);
+  vec3 g=mix(ci,wa,se);c=mix(g,c,1.-exp(-s*.0045));}
+ return c;}
+void main(){vec3 v=normalize(w-cameraPosition),N0=normalize(n);float l=length(w-cameraPosition),W=1.02;vec2 q=vec2(u.x/W,u.y),i=vec2(floor(q.x),f);float fx=fract(q.x);
+ vec3 tn=vec3(-N0.z,0.,N0.x);vec3 nn=normalize(N0+tn*(h1(i)-.5)*.045+vec3(0.,(h1(i+9.)-.5)*.035,0.)+tn*sin(u.x*2.3+f)*.004);
+ vec3 r=reflect(v,nn);float cs=max(dot(-v,nn),0.),F=.30+.70*pow(1.-cs,4.);
+ vec3 tint=mix(vec3(1.02,.80,.55),vec3(1.),pow(1.-cs,3.));
+ vec3 rf=world(w,r)*tint+vec3(20.,9.,3.)*tint*smoothstep(.9975,.9995,dot(r,sun))*(1.-N);
+ // غرفة وهمية ورا الزجاج
+ float du=dot(v,tn)/max(cs,.12),dy=v.y/max(cs,.12);float dep=1.6,ix=q.x+du*dep/W,iy=u.y+dy*dep;float room=floor(q.x/3.),on=step(.30,h1(vec2(room,f)));
+ vec3 wm=mix(vec3(1.30,.78,.38),vec3(1.1,.95,.78),h1(vec2(room,f+31.)));float ceil_=smoothstep(.75,1.1,iy),wl=.55+.45*step(.5,fract(ix/3.));
+ vec3 day=vec3(.045,.040,.040)*(1.+ceil_)+vec3(.10,.055,.025)*on*ceil_;
+ vec3 nig=wm*(on*(.30+.75*ceil_)*wl+.03)*(.55+.45*h1(i+2.));
+ float cur=step(.72,h1(vec2(i.x,f+5.)));nig=mix(nig,wm*.42*on+.01,cur*.8);
+ vec3 c=mix(mix(day,nig,N),rf,mix(F,F*.75,N));
+ float aa=clamp(l*.0011,.012,.30),mu=1.-smoothstep(.035,.035+aa,min(fx,1.-fx)),sp=1.-smoothstep(.13,.13+aa*.6,u.y);mu*=1.-smoothstep(60.,170.,l)*.7;
+ vec3 gd=vec3(.50,.32,.17)*(mix(skyc(normalize(vec3(r.x,abs(r.y)+.1,r.z)),0.)*1.1+.10,vec3(.20,.14,.09),N));
+ c=mix(c,gd,max(mu*.9,sp*.75));
+ gl_FragColor=vec4(haze(c,w),1.);`,{side:THREE.DoubleSide}));
+// بلاطات الأدوار (شرفات بارزة)
+add(inst(slab(outline(TW+.42,1.7,6)),F+1),mat(FV.replace('SY','position.y*.15').replaceAll('B-fi','B+1.-fi'),
+`varying vec3 w,n;varying vec2 u;varying float f;void main(){vec3 N0=normalize(n),v=normalize(w-cameraPosition),r=reflect(v,N0);r.y=abs(r.y);
+ vec3 al=vec3(.72,.60,.48);float sd=max(dot(N0,sun),0.);vec3 c=al*(mix(vec3(.38,.34,.38),vec3(.62,.55,.55),max(N0.y,0.))*mix(1.,.45,max(-N0.y,0.))+vec3(2.6,1.2,.5)*sd)+skyc(r,0.)*.10;
+ vec3 g=al*vec3(.05,.05,.07)+vec3(1.25,.72,.32)*(max(-N0.y,0.)*.35+(1.-abs(N0.y))*.38);c=mix(c,g,N);gl_FragColor=vec4(haze(c,w),1.);`,{side:THREE.DoubleSide}));
+// نواة الخرسانة وحلقة الدور اللي ينبني
+const solid=(col,em,mt=.0)=>mat('varying vec3 w,n;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*p;}',
+`varying vec3 w,n;void main(){vec3 N0=normalize(n)*(gl_FrontFacing?1.:-1.),v=normalize(w-cameraPosition),r=reflect(v,N0);r.y=abs(r.y)*.9+.02;r=normalize(r);vec3 al=vec3(${col});float sd=max(dot(N0,sun),0.);
+ vec3 df=al*(vec3(.42,.38,.40)+vec3(2.4,1.1,.45)*sd),mr=al*(skyc(r,1.)*1.25+vec3(6.,3.,1.2)*pow(max(dot(r,sun),0.),40.)*(1.-N)+vec3(.05));
+ vec3 c=mix(df,mr,${mt.toFixed(2)});c=mix(c,c*.6+vec3(${em})*(.10+.62*pow(.5+.5*dot(N0,normalize(vec3(.5,-.5,-.6))),2.)+.5*pow(1.-abs(dot(v,N0)),3.)),N);gl_FragColor=vec4(haze(c,w),1.);`,{side:THREE.DoubleSide});
+const core=add(new THREE.BoxGeometry(4.2,1,4.2).translate(0,.5,0),solid('.42,.35,.30','0.,0.,0.'));
+const halo=add(new THREE.TorusGeometry(TW*1.22,.05,8,96).rotateX(Math.PI/2),new THREE.MeshBasicMaterial({color:new THREE.Color(4,2.3,.9),transparent:true}));
+// المدخل
+add(new THREE.CylinderGeometry(9.2,9.6,.5,72),solid('.55,.44,.35','.20,.11,.05'));
+// التاج: أربع أشرعة ذهبية وحلقة ومسبح
+const crown=new THREE.Group();crown.position.y=F+.15;S.add(crown);const topA=F*.0285;crown.rotation.y=-topA;
+const goldM=solid('.95,.66,.36','1.10,.62,.26',.86);
+const sail=()=>{const P=[],I=[],n=40;for(let i=0;i<=n;i++){const t=i/n,y=16.2*Math.sin(t*Math.PI/2)-.3,r=.25+6.0*Math.pow(Math.cos(t*Math.PI/2),.72)*(1+.10*Math.sin(t*Math.PI)),hw=1.0*Math.pow(1-t,.6)+.09,th=.30*(1-t)+.05;for(const [a,b] of [[-hw,0],[0,th],[hw,0],[0,-th]])P.push(r+b,y,a)}
+ for(let i=0;i<n;i++)for(let k=0;k<4;k++){const a=i*4+k,b=i*4+(k+1)%4;I.push(a,a+4,b,b,a+4,b+4)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);const q=g.toNonIndexed();q.computeVertexNormals();return q};
+const sg=sail();for(let i=0;i<4;i++){const m=new THREE.Mesh(sg,goldM);m.rotation.y=Math.PI/4+i*Math.PI/2;m.frustumCulled=false;crown.add(m)}
+const ring=new THREE.Mesh(new THREE.TorusGeometry(4.85,.11,12,96).rotateX(Math.PI/2),goldM);ring.position.y=8.6;crown.add(ring);
+const deck=new THREE.Mesh(new THREE.BoxGeometry(9.4,.12,9.4),solid('.50,.38,.28','.10,.055,.025'));deck.position.y=.08;crown.add(deck);
+const pool=new THREE.Mesh(new THREE.BoxGeometry(6.4,.1,3.6),mat(WP,`varying vec3 w;void main(){vec3 v=normalize(w-cameraPosition);vec2 p=w.xz*2.2;vec3 n=normalize(vec3((ns(p+T*.6)-.5)*.22,1.,(ns(p.yx-T*.5)-.5)*.22)),r=reflect(v,n);r.y=abs(r.y);float F=.04+.96*pow(1.-max(dot(-v,n),0.),5.);float k=pow(ns(p*1.6+T*.5)*ns(p*1.9-T*.4),1.2)*1.6;
+ vec3 c=mix(mix(vec3(.05,.34,.42),vec3(.05,.62,.80),N)*(.7+k),skyc(r,0.),F);gl_FragColor=vec4(c,1.);`));pool.position.set(0,.16,1.7);crown.add(pool);
+// ===== الكاميرا =====
+const K=[[0,132,17,-68,22,15,-40,31],[.13,94,14,-66,4,14,-28,32],[.24,58,13,-60,0,12,-3,35],[.38,26,18,-51,0,15,0,38],[.5,-20,28,-49,0,26,0,38],[.6,-47,42,-16,0,40,0,38],[.70,-31,53,38,0,47,0,38],[.79,13,68,46,0,58,0,38],[.90,38,82,8,0,62,0,38],[1,23,87,-33,0,61.5,0,38]];
+const cp=new THREE.CatmullRomCurve3(K.map(k=>new THREE.Vector3(k[1],k[2],k[3])),false,'centripetal'),ct=new THREE.CatmullRomCurve3(K.map(k=>new THREE.Vector3(k[4],k[5],k[6])),false,'centripetal');
+const P=new THREE.Vector3(),Q=new THREE.Vector3();
+function pose(p,asp,t){let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const u=(i+cl((p-K[i][0])/(K[i+1][0]-K[i][0])))/(K.length-1);cp.getPoint(u,P);ct.getPoint(u,Q);
+ if(asp<1){P.sub(Q).multiplyScalar(1+.28*(1-asp)*2*ss(.13,.3,p)).add(Q)}
+ const a=RM?0:Math.sin(t*.16)*.03;const dx=P.x-Q.x,dz=P.z-Q.z;P.x=Q.x+dx*Math.cos(a)-dz*Math.sin(a);P.z=Q.z+dx*Math.sin(a)+dz*Math.cos(a);cam.position.copy(P);cam.lookAt(Q);{const f=K[i][7]+(K[i+1][7]-K[i][7])*cl((p-K[i][0])/(K[i+1][0]-K[i][0]));cam.fov=asp<1?f+12:f}cam.rotateZ(RM?0:-.035*Math.sin(p*Math.PI*2)*(1-ss(.8,1,p)));cam.aspect=asp;cam.updateProjectionMatrix()}
+function state(p,t){G.N.value=ss(.73,.88,p);G.T.value=RM?0:t;const b=ss(.24,.70,p)*(F+.999);G.B.value=b;
+ core.scale.y=Math.max(.01,b>0?Math.min(b+2.4*ss(0,.03,b/F),F+.1):.01);core.visible=b>.01;halo.visible=b>.05&&b<F;halo.position.y=b+.5;halo.scale.setScalar(1-.1*Math.pow(b/F,1.6));
+ const c=ss(.68,.77,p);crown.visible=c>.001;crown.scale.set(1,Math.max(c,.001),1);R.toneMappingExposure=.84+.2*G.N.value}
+let comp=null,bloom=null;if(!mob){comp=new EffectComposer(R,new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:2}));comp.addPass(new RenderPass(S,cam));bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.32,.55,1.0);comp.addPass(bloom);comp.addPass(new OutputPass())}
+let px=Math.min(devicePixelRatio||1,mob?1.5:1.25),vw=0,vh=0;
+const size=()=>{const st=document.getElementById('stick');vw=st.clientWidth;vh=st.clientHeight;px=Math.min(px,Math.sqrt(1.5e6/(vw*vh)));R.setPixelRatio(px);R.setSize(vw,vh,false);if(comp){comp.setPixelRatio(px);comp.setSize(vw,vh)}};size();addEventListener('resize',size);
+// لو الجهاز ضعيف ننزل الدقة بدل ما يعلّق
+let ac=0,an=0,last=0;
+const frame=(p,t)=>{if(last){const d=t-last;if(d<.25){ac+=d;an++}if(an===50){if(ac/an>.028){if(bloom&&bloom.enabled&&px<1){bloom.enabled=false}else if(px>.6){px=Math.max(.6,px*.82);size()}}ac=an=0}}last=t;pose(p,vw/vh,t);state(p,t);if(bloom)bloom.strength=.22+.30*G.N.value;comp?comp.render():R.render(S,cam)};
+// صور الوحدات تطلع من نفس المجسم
+const shots={r1:[.70,[24,31,-37],[0,33,0],34],r2:[.62,[-46,40,44],[4,34,-10],36],r3:[1,[-22,72,-24],[0,66,0],38],end:[1,[-60,40,-75],[0,34,0],44]};
+const shoot=()=>{document.querySelectorAll('canvas.shot').forEach(c=>{const [p,a,b,f]=shots[c.dataset.s],w=Math.min(1600,Math.max(320,c.clientWidth*1.5)),h=w*c.clientHeight/Math.max(1,c.clientWidth);c.width=w;c.height=h;state(p,12);if(c.dataset.s==='r2'){G.B.value=F+1;core.scale.y=F;halo.visible=false;crown.visible=true;crown.scale.y=1}
+ cam.position.set(...a);cam.lookAt(...b);cam.fov=f;cam.aspect=w/h;cam.updateProjectionMatrix();const op=R.getPixelRatio();R.setPixelRatio(1);R.setSize(w,h,false);if(comp){comp.setPixelRatio(1);comp.setSize(w,h);comp.render()}else R.render(S,cam);c.getContext('2d').drawImage(cv,0,0,w,h);R.setPixelRatio(op)});size()};
+shoot();
+return {frame,shoot}}
+pr(100);setTimeout(()=>document.getElementById('ld').classList.add('out'),250);
+const story=document.getElementById('story');
 const ch=[['c1',-.1,.0,.08,.13],['c2',.15,.19,.25,.29],['c3',.33,.37,.5,.55],['c4',.6,.64,.72,.77],['c5',.84,.9,1.2,1.3]];
 const E=ch.map(c=>[document.getElementById(c[0]),...c.slice(1)]),fl=document.getElementById('fl'),fln=document.getElementById('fln'),rl=document.getElementById('rl'),cue=document.getElementById('cue');
-const ss=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)};
 function prog(){const r=story.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
-let lastP=-1;
-function tick(){const p=prog();tgt=p*(N-1);cur+=(tgt-cur)*.16;if(Math.abs(tgt-cur)<.01)cur=tgt;
- if(need||Math.abs(tgt-cur)>.001||p!==lastP){draw();need=false}
+let lastP=-1,cur=prog(),lt=0;
+function tick(ms){const p=prog(),t=ms/1000,dt=Math.min(.1,t-lt);lt=t;cur+=(p-cur)*(RM?1:1-Math.pow(.89,dt*60));if(Math.abs(p-cur)<1e-5)cur=p;
+ if(render3D&&!document.hidden&&story.getBoundingClientRect().bottom>0)render3D.frame(cur,t);
  if(p!==lastP){lastP=p;rl.style.height=p*100+'%';cue.style.opacity=1-ss(.01,.05,p);
-  for(const [el,a,b,c,d] of E){const o=ss(a,b,p)*(1-ss(c,d,p));const y=(1-ss(a,b,p))*40-ss(c,d,p)*40;el.style.opacity=o;el.style.transform=`translateY(${y}px)`;el.style.filter=`blur(${(1-o)*8}px)`}
-  const b=ss(.26,.7,p),f=Math.min(58,Math.floor(b*58+.0001));fl.style.opacity=ss(.27,.31,p)*(1-ss(.58,.62,p));fln.textContent=ar(f)}
+  for(const [el,a,b,c,d] of E){const o=ss(a,b,p)*(1-ss(c,d,p));const y=(1-ss(a,b,p))*40-ss(c,d,p)*40;el.style.opacity=o;el.style.visibility=o<.01?'hidden':'visible';el.style.transform=`translateY(${y}px)`;el.style.filter=o>.99?'none':`blur(${(1-o)*8}px)`}
+  const f=Math.min(58,Math.floor(ss(.24,.7,p)*58+.0001));fl.style.opacity=ss(.27,.31,p)*(1-ss(.58,.62,p));fln.textContent=ar(f)}
  requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
 // reveals + counters
