@@ -83,7 +83,7 @@ small{display:block;color:var(--mut);font-size:13px;margin-top:12px}
 <style>footer{background:var(--ink);color:#e5c7cc;padding:26px max(5vw,16px);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}</style>
 <footer><span>© نَدى للعطور</span><span>موقع تجريبي من تصميم <a href="../" style="color:inherit;font-weight:600">ويب كرافت</a>. البراند والأسعار للعرض فقط.</span></footer>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -119,51 +119,168 @@ const sc=document.getElementById('sc'),sz=document.getElementById('sizes');
 sc.innerHTML=SC.map((s,i)=>`<button type="button" id="c${i}" aria-pressed="${i==0}"><i style="background:${s.c}"></i><span><b>${s.n}</b><span>${s.d}</span></span></button>`).join('');
 sz.innerHTML=SZ.map((s,i)=>`<button type="button" id="z${i}" aria-pressed="${i==1}"><b>${s.v}</b><span>${s.p}</span></button>`).join('');
 const box=document.getElementById('gl'),load=document.getElementById('load');
-const R=makeR(box,{alpha:false,exposure:1,shadows:true});
-const S=new THREE.Scene();S.background=new THREE.Color('#f2d8d5');envOf(R,S,.02);
+const R=makeR(box,{alpha:false,exposure:1,shadows:true});R.toneMapping=THREE.NeutralToneMapping;
+const S=new THREE.Scene();
+// استوديو إضاءة: هو اللي ينعكس على الزجاج والسائل
+const ES=new THREE.Scene();
+ES.add(new THREE.Mesh(new THREE.SphereGeometry(20,48,32),new THREE.ShaderMaterial({side:THREE.BackSide,vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 v;void main(){float y=normalize(v).y;vec3 c=mix(vec3(.80,.56,.54),vec3(1.,.84,.80),smoothstep(-.5,.7,y));gl_FragColor=vec4(c,1.);}'})));
+const panel=(w,h,x,y,z,r,g,b)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(r,g,b),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);ES.add(m)};
+panel(3.2,11,-8,3,5,7,6.6,6.3);panel(1.1,11,8.5,2,4,9,8,7.6);panel(9,5,0,10,1,5,4.8,4.7);
+panel(9,8,1,2.5,-10,2.6,2.3,2.2);
+panel(1.6,12,-10.5,1,0,.10,.02,.04);panel(1.8,12,10.5,1,-1,.10,.02,.04);panel(1.4,10,-4.6,1,9.5,.22,.07,.09);
+const crt=new THREE.WebGLCubeRenderTarget(512,{type:THREE.HalfFloatType,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
+new THREE.CubeCamera(.1,50,crt).update(R,ES);
+{const p=new THREE.PMREMGenerator(R);S.environment=p.fromScene(ES,.012).texture;p.dispose()}
+S.add(new THREE.Mesh(new THREE.SphereGeometry(30,32,16),new THREE.MeshBasicMaterial({color:'#f7dedb',side:THREE.BackSide})));
 const cam=new THREE.PerspectiveCamera(28,1,.1,60);
-const key=new THREE.DirectionalLight(0xfff4ee,2.2);key.position.set(-3,6,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=8;key.shadow.bias=-.0005;Object.assign(key.shadow.camera,{left:-3,right:3,top:3,bottom:-3});S.add(key);
-const rim=new THREE.SpotLight(0xffc4d0,40,12,.6,.8);rim.position.set(3,3,-3);S.add(rim);
-const floorM=new THREE.ShadowMaterial({opacity:.12});const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),floorM);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
-const stoneM=new THREE.MeshStandardMaterial({color:'#e9c2bf',roughness:.55});
+const key=new THREE.DirectionalLight(0xfff4ee,1.9);key.position.set(-3,6,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=8;key.shadow.bias=-.0005;Object.assign(key.shadow.camera,{left:-3,right:3,top:3,bottom:-3});S.add(key);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({color:'#7a2036',opacity:.13}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+const stoneM=new THREE.MeshPhysicalMaterial({color:'#e9bdb9',roughness:.34,clearcoat:.5,clearcoatRoughness:.18,envMapIntensity:.6});
 const ped=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.25,.5,96),stoneM);ped.position.y=.25;ped.castShadow=ped.receiveShadow=true;S.add(ped);
-
-const arch=new THREE.Mesh(new THREE.TorusGeometry(1.7,.09,24,120,Math.PI),new THREE.MeshStandardMaterial({color:'#e9b7a9',metalness:1,roughness:.25}));arch.position.set(.4,.5,-2.4);S.add(arch);
-const pearlM=new THREE.MeshPhysicalMaterial({color:'#fff4f2',roughness:.15,clearcoat:1,sheen:1,sheenColor:new THREE.Color('#ffc9d6')});
-[[-1.7,.22,.6,.22],[-1.25,.12,1.05,.12],[1.35,.16,.9,.16],[-2.1,1.9,-1.2,.3]].forEach(([x,y,z,r])=>{const p=new THREE.Mesh(new THREE.SphereGeometry(r,48,32),pearlM);p.position.set(x,y,z);p.castShadow=true;S.add(p)});
-const B=new THREE.Group();B.position.y=.5;S.add(B);
-const BW=1.34,BH=1.62,BD=.8,LH=1.02;
-const shellM=new THREE.MeshStandardMaterial({color:'#ffffff',metalness:1,roughness:.04,transparent:true,opacity:.32,blending:THREE.AdditiveBlending,depthWrite:false,envMapIntensity:1.3});
-const shell=new THREE.Mesh(new RoundedBoxGeometry(BW,BH,BD,8,.18),shellM);shell.position.y=BH/2;shell.renderOrder=3;B.add(shell);
-const base=new THREE.Mesh(new RoundedBoxGeometry(BW-.02,.3,BD-.02,6,.14),new THREE.MeshPhysicalMaterial({color:'#ffffff',transmission:1,thickness:.7,roughness:.02,ior:1.5,attenuationColor:new THREE.Color('#e4f3ee'),attenuationDistance:1.2}));base.position.y=.15;base.castShadow=true;B.add(base);
-const liqM=new THREE.MeshPhysicalMaterial({color:'#ffffff',transmission:1,thickness:1.1,roughness:.03,ior:1.34,attenuationColor:new THREE.Color(SC[0].c),attenuationDistance:1.1,specularIntensity:.9});
-const liq=new THREE.Mesh(new RoundedBoxGeometry(BW-.14,LH,BD-.12,6,.12),liqM);liq.position.y=.3+LH/2;liq.castShadow=true;B.add(liq);
-const head=new THREE.Mesh(new RoundedBoxGeometry(BW-.06,BH-.32-LH,BD-.06,6,.14),new THREE.MeshPhysicalMaterial({color:'#ffffff',transmission:1,thickness:.25,roughness:0,ior:1.25}));head.position.y=.3+LH+(BH-.3-LH)/2;B.add(head);
-const tube=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,BH-.36,12),new THREE.MeshStandardMaterial({color:'#fdf7f5',roughness:.3}));tube.position.y=.33+(BH-.36)/2;B.add(tube);
-const gold=new THREE.MeshStandardMaterial({color:'#f8dccf',metalness:.85,roughness:.3,envMapIntensity:1.7});
+const gold=new THREE.MeshPhysicalMaterial({color:'#f0b99f',metalness:1,roughness:.16,clearcoat:.6,envMapIntensity:.95});
+const arch=new THREE.Mesh(new THREE.TorusGeometry(1.75,.07,24,120,Math.PI),gold);arch.scale.y=1.75;arch.position.set(.25,.0,-2.4);S.add(arch);
+// فقاعات صابون: غشاء قزحي، انعكاس الاستوديو من قدام وورا، ولب لؤلؤ أو ذهب في الكبار
+const pearlM=new THREE.MeshPhysicalMaterial({color:'#fbe9e6',roughness:.2,clearcoat:1,envMapIntensity:.7});
+const bubV=`uniform float t,sd;varying vec3 w,n,o;void main(){vec3 p=position,q=normalize(position);float k=sin(q.x*3.+t*1.3+sd)*.018+sin(q.y*4.-t*1.7+sd*2.)*.014+sin(q.z*3.5+t+sd*3.)*.014;p*=1.+k;o=q;vec4 W=modelMatrix*vec4(p,1.);w=W.xyz;n=normalize(mat3(modelMatrix)*q);gl_Position=projectionMatrix*viewMatrix*W;}`;
+const bubF=`uniform samplerCube env;uniform float t,sd,pop;uniform vec3 hit;varying vec3 w,n,o;
+float s3(vec3 p){return sin(p.x+sin(p.y*1.7+t*.35))+sin(p.y*1.3+sin(p.z*1.9-t*.28))+sin(p.z*1.5+sin(p.x*1.4+t*.3));}
+void main(){float edge=1.12-pop*2.4-dot(normalize(o),hit)+.10*sin(o.x*17.+sd)*sin(o.y*19.)*sin(o.z*15.+sd);if(pop>0.&&edge<0.)discard;vec3 v=normalize(w-cameraPosition),N=normalize(n);float c=clamp(dot(-v,N),0.,1.),f=.035+.965*pow(1.-c,3.2);
+float th=1.1+.30*s3(o*3.2+sd)+.12*s3(o*8.+sd*2.)-o.y*.55;
+vec3 film=.5+.5*cos(6.2832*(th*(1.1+.9*c)+vec3(0.,.33,.62)));film=mix(vec3(1.),film*1.35,.72);
+vec3 r=reflect(v,N),r2=reflect(v,-N*vec3(1.,-1.,1.));vec3 e=min(textureCube(env,r).rgb,vec3(7.)),e2=min(textureCube(env,normalize(vec3(r.x,-r.y,-r.z))).rgb,vec3(7.));
+float hot=smoothstep(2.4,5.,max(e.r,e.g)),hot2=smoothstep(3.,6.,e2.r);
+vec3 col=film*(e*f*.75+.10)+vec3(1.)*(hot*.75+hot2*.28)+film*pow(1.-c,2.)*.30;
+float al=clamp(.07+f*.62+hot*.7+hot2*.25,0.,.96);
+col=mix(col,vec3(.55,.16,.27),smoothstep(.32,.0,c)*.28);
+if(pop>0.){float k=smoothstep(.14,0.,edge);col+=k;al=max(al,k*.9);}gl_FragColor=vec4(clamp(col,0.,1.)*al,al);
+#include <colorspace_fragment>
+}`;
+const bubs=[];[[-1.75,.62,.7,.30,1],[-1.32,.24,1.15,.13,0],[1.42,.42,1.0,.19,2],[-2.15,2.35,-1.1,.40,2],[-1.5,3.35,-1.5,.20,0],[1.75,2.9,-1.3,.27,1],[-2.75,1.35,-1.6,.24,0],[1.2,3.75,-1.8,.15,0],[2.15,1.55,-.9,.13,0],[-1.15,1.75,-1.9,.12,0],[-2.45,3.5,-2.2,.14,0],[2.5,2.2,-2,.20,0],[-1.55,1.25,.5,.075,0],[1.3,1.15,.75,.06,0],[-1.05,2.75,-.9,.07,0],[1.05,2.35,-1.1,.08,0]].forEach(([x,y,z,r,core],i)=>{
+ const g=new THREE.Group(),m=new THREE.Mesh(new THREE.SphereGeometry(r,56,40),new THREE.ShaderMaterial({uniforms:{env:{value:crt.texture},t:{value:0},sd:{value:i*2.37},pop:{value:0},hit:{value:new THREE.Vector3(0,0,1)}},vertexShader:bubV,fragmentShader:bubF,transparent:true,depthWrite:false,premultipliedAlpha:true,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor}));
+ m.renderOrder=2;g.add(m);const inn=[];if(core){const k=new THREE.Mesh(new THREE.SphereGeometry(r*.34,40,28),core===1?gold:pearlM);k.castShadow=true;k.position.y=-r*.22;g.add(k);const d=new THREE.Mesh(new THREE.SphereGeometry(r*.12,24,18),core===1?pearlM:gold);d.position.set(r*.36,r*.12,r*.1);g.add(d);inn.push(k,d)}
+ g.position.set(x,y,z);S.add(g);bubs.push({g,m,y,x,i,r,z,inn:inn.map(o=>({o,p:o.position.clone(),v:new THREE.Vector3(),f:0})),st:0,a:0})});
+const B=new THREE.Group();B.position.y=.502;S.add(B);
+const BW=1.0,BH=2.3,BD=.7;
+// تجويف الزجاجة: السائل يُحسب بتتبع الضوء داخله (انكسار، امتصاص، سطح يتموّج)
+const CW=BW-.2,CH=1.9,CD=BD-.2,CY=.27+CH/2;
+const lin=c=>new THREE.Color(c),sig=c=>{const k=lin(c);return new THREE.Vector3(-Math.log(Math.max(k.r,.02)),-Math.log(Math.max(k.g,.02)),-Math.log(Math.max(k.b,.02))).multiplyScalar(.98)};
+const U={env:{value:crt.texture},cam:{value:new THREE.Vector3()},h:{value:new THREE.Vector3(CW/2,CH/2,CD/2)},L:{value:.5},s:{value:new THREE.Vector2()},e:{value:0},t:{value:0},sg:{value:sig(SC[0].c)},a:{value:0}};
+const liqM=new THREE.ShaderMaterial({uniforms:U,vertexShader:`varying vec3 vP,vN;void main(){vP=position;vN=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:`precision highp float;
+uniform samplerCube env;uniform vec3 cam,h,sg;uniform float L,e,t;uniform vec2 s;uniform mat4 modelMatrix;varying vec3 vP,vN;
+vec3 E(vec3 d){return min(textureCube(env,normalize(mat3(modelMatrix)*d)).rgb,vec3(6.));}
+vec2 wave(vec2 p){float a=.05+e;return a*vec2(cos(p.x*7.+t*1.9)+.6*cos(p.x*4.+p.y*11.-t*2.6),.8*cos(p.y*9.-t*1.6)+.6*cos(p.x*6.-p.y*7.+t*2.2));}
+float hgt(vec2 p){float a=.05+e;return L+dot(s,p)+a*.13*sin(p.x*7.+t*1.9)+a*.07*sin(p.y*9.-t*1.6);}
+void main(){
+ vec3 rd=normalize(vP-cam),n=normalize(vN),p=vP,acc=vec3(0.),T=vec3(1.);
+ bool inL=p.y<hgt(p.xz);
+ float men=smoothstep(.016,.0,abs(p.y-hgt(p.xz)-.004));
+ vec3 d=inL?refract(rd,n,.80):refract(rd,n,.97);
+ p-=n*.002;
+ for(int i=0;i<7;i++){
+  vec3 iv=1./(d+vec3(1e-6)),tb3=(sign(d)*h-p)*iv;float tb=min(tb3.x,min(tb3.y,tb3.z));
+  float den=d.y-dot(s,d.xz),ts=-(p.y-hgt(p.xz))/(abs(den)<1e-4?1e-4:den);
+  float A=dot(d.xz,d.xz),Bq=dot(p.xz,d.xz),C=dot(p.xz,p.xz)-.00055,q=Bq*Bq-A*C,tc=q>0.?(-Bq-sqrt(q))/max(A,1e-5):-1.;
+  int k=0;float m=max(tb,0.);if(ts>.0015&&ts<m){m=ts;k=1;}if(tc>.002&&tc<m){m=tc;k=2;}
+  if(inL)T*=exp(-sg*m);
+  p+=d*m;
+  if(k==2){vec3 tn=normalize(vec3(p.x,0.,p.z));acc+=T*(vec3(.62,.55,.54)+.5*E(reflect(d,tn))*pow(1.-abs(dot(d,tn)),2.));T=vec3(0.);break;}
+  if(k==1){
+   vec2 w=wave(p.xz);vec3 ns=normalize(vec3(-s.x-w.x,1.,-s.y-w.y));if(dot(ns,d)>0.)ns=-ns;
+   vec3 rf=refract(d,ns,inL?1.36:.735);float c=1.-abs(dot(d,ns)),F=.022+.978*c*c*c*c*c;
+   if(dot(rf,rf)<.01)d=reflect(d,ns);
+   else{acc+=T*F*E(reflect(d,ns));T*=1.-F;d=rf;inL=!inL;}
+   p+=d*.002;
+  }else{
+   vec3 u=p/h,nb=normalize(sign(u)*pow(abs(u),vec3(22.)));
+   vec3 rf=refract(d,-nb,inL?1.30:1.02);
+   if(dot(rf,rf)<.01){d=normalize(reflect(d,nb));T*=.95;p=clamp(p,-h*.997,h*.997);}
+   else{acc+=T*E(rf);T=vec3(0.);break;}
+  }
+ }
+ acc+=T*E(d);
+ acc=mix(acc,acc*.45+vec3(.5)*exp(-sg*.35),men*.55);
+ gl_FragColor=vec4(acc,1.);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+}`.replace('uniform mat4 modelMatrix;','uniform mat4 mw;').replace('mat3(modelMatrix)','mat3(mw)')});
+U.mw={value:new THREE.Matrix4()};
+const liq=new THREE.Mesh(new RoundedBoxGeometry(CW,CH,CD,8,.16),liqM);liq.position.y=CY;liq.castShadow=true;B.add(liq);
+const outer=new RoundedBoxGeometry(BW,BH,BD,12,.24);
+const glass=new THREE.Mesh(outer,new THREE.MeshPhysicalMaterial({color:'#ffffff',transmission:1,thickness:.22,roughness:0,ior:1.45,attenuationColor:new THREE.Color('#ffe3e0'),attenuationDistance:2.4,envMapIntensity:.85}));glass.position.y=BH/2;B.add(glass);
+// شريط ضوء يمشي على الزجاج
+const shine=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,vertexShader:'varying vec3 w,n;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*p;}',
+fragmentShader:`uniform float a;varying vec3 w,n;void main(){vec3 v=normalize(w-cameraPosition),N=normalize(n),r=reflect(v,N);float f=.05+.95*pow(1.-abs(dot(v,N)),4.);
+float x=atan(r.x,r.z)-a;x=atan(sin(x),cos(x));float k=smoothstep(.20,.15,abs(x))+.6*smoothstep(.04,.02,abs(x-.32));k*=smoothstep(-.35,-.2,r.y)*smoothstep(.8,.6,r.y);
+float g=pow(1.-abs(dot(v,N)),3.)*.42;vec3 st=sRGBTransferOETF(vec4(vec3(1.,.95,.92)*k*(.18+f*2.2),1.)).rgb;gl_FragColor=vec4(st+vec3(.50,.20,.27)*g,g);
+}`});
+const shell=new THREE.Mesh(outer,shine);shell.position.y=BH/2;shell.scale.setScalar(1.002);shell.renderOrder=3;B.add(shell);
 const collar=new THREE.Mesh(new THREE.CylinderGeometry(.2,.23,.15,48),gold);collar.position.y=BH+.07;B.add(collar);
-const cap=new THREE.Mesh(new RoundedBoxGeometry(.7,.64,.7,5,.08),gold);cap.position.y=BH+.47;cap.castShadow=true;B.add(cap);
-const lc=document.createElement('canvas');lc.width=512;lc.height=256;const lt=new THREE.CanvasTexture(lc);lt.colorSpace=THREE.SRGBColorSpace;
-const drawL=()=>{const x=lc.getContext('2d');x.clearRect(0,0,512,256);x.fillStyle='#ffffff';x.textAlign='center';x.font='700 140px "El Messiri",serif';x.fillText('نَدى',256,160);x.font='500 30px "IBM Plex Sans Arabic",sans-serif';x.fillText('ماء العطر  ·  ٥٠ مل',256,222);lt.needsUpdate=true};drawL();document.fonts.ready.then(drawL);
-const label=new THREE.Mesh(new THREE.PlaneGeometry(.92,.46),new THREE.MeshBasicMaterial({map:lt,transparent:true,depthWrite:false,opacity:.92}));label.position.set(0,.86,BD/2+.002);label.renderOrder=4;B.add(label);
+// الغطاء: قطرة ندى ذهبية ملتفّة، تنتهي بطرف مايل
+const cap=(()=>{const P=[],I=[],ny=120,na=168,H=1.12;
+for(let i=0;i<=ny;i++){const v=i/ny,y=H*v,body=Math.pow(Math.sin(Math.PI*Math.pow(v*.93+.07,.62)),.86),r=.012+.40*body*(1-.18*v),fl=.085*Math.sin(Math.PI*Math.min(1,v*1.06))*(1-v*.45),tw=v*2.5+v*v*.9,bx=.10*Math.pow(v,3.2),bz=.03*Math.pow(v,3);
+for(let j=0;j<=na;j++){const a=j/na*Math.PI*2,c=Math.abs(Math.cos((a-tw)*4.5)),q=r*(1+fl*(c*2-1));P.push(Math.cos(a)*q+bx,y,Math.sin(a)*q+bz)}}
+for(let i=0;i<ny;i++)for(let j=0;j<na;j++){const a=i*(na+1)+j,b=a+na+1;I.push(a,b,a+1,a+1,b,b+1)}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();
+const n=g.attributes.normal;for(let i=0;i<=ny;i++){const a=i*(na+1),b=a+na,x=n.getX(a)+n.getX(b),y=n.getY(a)+n.getY(b),z=n.getZ(a)+n.getZ(b),l=Math.hypot(x,y,z)||1;n.setXYZ(a,x/l,y/l,z/l);n.setXYZ(b,x/l,y/l,z/l)}
+return new THREE.Mesh(g,gold)})();cap.position.y=BH+.17;cap.castShadow=true;B.add(cap);
+{const m=new THREE.Mesh(new THREE.TorusGeometry(.27,.04,20,96).rotateX(Math.PI/2),gold);m.position.y=BH+.17;B.add(m);
+const ds=new THREE.SphereGeometry(1,24,18);for(let i=0;i<14;i++){const a=i/14*Math.PI*2,d=new THREE.Mesh(ds,pearlM);d.scale.setScalar(.03);d.position.set(Math.cos(a)*.305,BH+.17,Math.sin(a)*.305);B.add(d)}}
+// ضوء ملوّن يطلع من العطر على القاعدة
+const cau=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.9),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:U.t,c:{value:lin(SC[0].c)}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:`uniform float t;uniform vec3 c;varying vec2 u;void main(){vec2 p=(u-.5)*2.;float m=smoothstep(1.,.1,length(p));vec2 q=p*5.;float k=0.;for(int i=0;i<3;i++){float f=float(i);q+=vec2(sin(q.y*1.3+t*.7+f),cos(q.x*1.2-t*.6+f*2.));k+=.05/abs(sin(q.x+q.y*.6)+.04);}
+k=min(k,1.5);gl_FragColor=vec4(mix(c,vec3(1.,.93,.88),smoothstep(.55,1.4,k)*.8),m*(.28+k*.4));
+#include <colorspace_fragment>
+}`}));cau.rotation.x=-Math.PI/2;cau.rotation.z=-.6;cau.position.set(.5,.504,-.38);cau.scale.setScalar(.62);S.add(cau);
+const lc=document.createElement('canvas');lc.width=1024;lc.height=512;const lt=new THREE.CanvasTexture(lc);lt.colorSpace=THREE.SRGBColorSpace;lt.anisotropy=8;
+let ml=SZ[1].v;const drawL=()=>{const x=lc.getContext('2d');x.clearRect(0,0,1024,512);x.fillStyle='#ffffff';x.textAlign='center';x.font='700 280px "El Messiri",serif';x.fillText('نَدى',512,320);x.font='500 60px "IBM Plex Sans Arabic",sans-serif';x.fillText('ماء العطر  ·  '+ml,512,444);lt.needsUpdate=true};drawL();document.fonts.ready.then(drawL);
+const label=new THREE.Mesh(new THREE.PlaneGeometry(.8,.4),new THREE.MeshBasicMaterial({map:lt,transparent:true,depthWrite:false,opacity:.95}));label.position.set(0,1.02,BD/2+.004);label.renderOrder=4;B.add(label);
 load.remove();
-const KF=[{p:0,c:[2.4,2.4,7.6],t:[0,1.2,0],r:-.45,x:.2},{p:.33,c:[-1.3,2.9,4.4],t:[0,1.75,0],r:.8,x:-.2},{p:.66,c:[1.8,1.8,6],t:[0,1.15,0],r:-.15,x:.2},{p:1,c:[-2.4,2.2,6.6],t:[0,1.2,0],r:.4,x:-.2}];
-const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
+const KF=[{p:0,c:[2.8,4.3,9.6],t:[0,1.9,0],r:-.45,x:.2},{p:.33,c:[-1.7,4.1,5.9],t:[0,2.45,0],r:.8,x:-.2},{p:.66,c:[2.3,3.9,8],t:[0,1.8,0],r:-.15,x:.2},{p:1,c:[-2.9,4.2,9],t:[0,1.85,0],r:.4,x:-.2}];
+const cl01=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),clp=(x,m)=>Math.max(-m,Math.min(m,x));
 let sp=0;const onS=()=>{const m=document.documentElement.scrollHeight-innerHeight;sp=m>0?Math.min(1,scrollY/m):0};addEventListener('scroll',onS,{passive:true});onS();
-const cur={c:new THREE.Vector3(2.4,2.4,7.6),t:new THREE.Vector3(0,1.2,0),r:-.45,x:.2};let W=1,H=1;
+const cur={c:new THREE.Vector3(2.8,4.3,9.6),t:new THREE.Vector3(0,1.9,0),r:-.45,x:.2};let W=1,H=1;
 let mob=false;fit(R,cam,box,(w,h)=>{W=w;H=h;mob=w<760;cam.fov=mob?40:28;cam.updateProjectionMatrix()});
-let tc=new THREE.Color(SC[0].c),scale=1;
-sc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sc.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));tc=new THREE.Color(SC[+b.id.slice(1)].c)});
-sz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sz.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));scale=SZ[+b.id.slice(1)].s});
-const clk=new THREE.Clock(),tv=new THREE.Vector3(),cv=new THREE.Vector3();
-R.setAnimationLoop(()=>{if(!live())return;const t=clk.getElapsedTime();
+let ts=U.sg.value.clone(),tc=lin(SC[0].c),scale=1,mx=0;
+// هزّة السائل: نابض يتأثر بلف الزجاجة والسكرول والماوس
+const sl={x:0,z:0,vx:0,vz:0},kick=(x,z)=>{if(RM)return;sl.vx+=x;sl.vz+=z};
+addEventListener('pointermove',e=>{const n=e.clientX/innerWidth*2-1;kick(clp((n-mx)*.9,.25),0);mx=n},{passive:true});
+sc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sc.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));const c=SC[+b.id.slice(1)].c;ts=sig(c);tc=lin(c);kick(1.3,.7)});
+sz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sz.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));const z=SZ[+b.id.slice(1)];scale=z.s;ml=z.v;drawL();kick(.9,.5)});
+// ضغطة على الفقاعة: يتمزق الغشاء من مكان الضغطة، يطيّر رذاذ، ويطيح اللؤلؤ، وبعدها تكبر فقاعة جديدة
+const DN=220,drops=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,10),new THREE.MeshPhysicalMaterial({color:'#ffeef2',roughness:.05,clearcoat:1,envMapIntensity:1.1}),DN),dr=Array.from({length:DN},()=>({p:new THREE.Vector3(),v:new THREE.Vector3(),s:0,l:0,m:1})),dm=new THREE.Matrix4();let dk=0;
+drops.frustumCulled=false;for(let i=0;i<DN;i++)drops.setMatrixAt(i,dm.makeScale(0,0,0));S.add(drops);
+const rc=new THREE.Raycaster(),nd=new THREE.Vector2(),sph=new THREE.Sphere(),hp=new THREE.Vector3();
+const pick=(e,pad)=>{const el=e.target;if(!el.closest||el.closest('a,button')||(mob&&el.closest('.t')))return null;const q=box.getBoundingClientRect();nd.set((e.clientX-q.left)/q.width*2-1,1-(e.clientY-q.top)/q.height*2);rc.setFromCamera(nd,cam);
+let best=null,bd=1e9;for(const b of bubs){if(b.st)continue;sph.set(b.g.position,Math.max(b.r*1.12,b.r+pad));const h=rc.ray.intersectSphere(sph,hp);if(h){const d=h.distanceTo(cam.position);if(d<bd){bd=d;best={b,at:h.clone()}}}}return best};
+const burst=({b,at})=>{b.st=1;b.a=0;const d=at.sub(b.g.position).normalize();b.m.material.uniforms.hit.value.copy(d).applyQuaternion(b.g.quaternion.clone().invert());
+for(const k of b.inn){k.v.set((Math.random()-.5)*.6,.5,(Math.random()-.5)*.5);k.f=1}
+if(RM)return;const n=Math.round(14+b.r*60);for(let i=0;i<n;i++){const q=dr[dk++%DN];const u=Math.random()*2-1,a=Math.random()*6.283,s=Math.sqrt(1-u*u);q.v.set(s*Math.cos(a),u,s*Math.sin(a));q.p.copy(b.g.position).addScaledVector(q.v,b.r);q.v.multiplyScalar(.5+Math.random()*1.3).addScaledVector(d,-.5);q.s=.007+Math.random()*.018*(.6+b.r*2);q.l=q.m=.55+Math.random()*.6}};
+addEventListener('click',e=>{const h=pick(e,mob?.09:.03);if(h)burst(h)});
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')document.documentElement.style.cursor=pick(e,.03)?'pointer':''},{passive:true});
+const stepBubs=dt=>{for(const b of bubs){const U1=b.m.material.uniforms;if(!b.st)continue;b.a+=dt;
+if(b.st===1){U1.pop.value=RM?1:Math.min(1,b.a/.16);b.m.scale.setScalar(1+Math.min(b.a,.16)*.7);b.m.visible=b.a<.17&&!RM;
+ for(const k of b.inn){k.v.y-=5.5*dt;k.o.position.addScaledVector(k.v,dt);const R0=k.o.geometry.parameters.radius,wx=b.g.position.x+k.o.position.x,wz=b.g.position.z+k.o.position.z,fy=Math.hypot(wx,wz)<1.25?.5:0,low=fy+R0-b.g.position.y;if(k.o.position.y<low){k.o.position.y=low;k.v.y=Math.abs(k.v.y)*.45;k.v.x*=.8;k.v.z*=.8}k.o.scale.setScalar(Math.max(.001,1-ease(cl01((b.a-2.2)/.6))))}
+ if(b.a>3.2){b.st=2;b.a=0;U1.pop.value=0;b.m.visible=true;for(const k of b.inn)k.o.position.copy(k.p)}}
+else{const s=Math.max(.001,RM?1:1+Math.pow(2,-7*b.a)*Math.sin((b.a*2.4-.25)*6.283)*-(b.a<.02?1:1));const k=b.a<.12?b.a/.12*s:s;const v=Math.max(.001,Math.min(1.12,k)*ease(cl01(b.a/.5)));b.m.scale.setScalar(v);for(const q of b.inn)q.o.scale.setScalar(v);if(b.a>1.4){b.m.scale.setScalar(1);for(const q of b.inn)q.o.scale.setScalar(1);b.st=0}}}
+let any=false;for(let i=0;i<DN;i++){const q=dr[i];if(q.l<=0)continue;any=true;q.l-=dt;q.v.y-=2.6*dt;q.v.multiplyScalar(1-1.4*dt);q.p.addScaledVector(q.v,dt);const s=q.l>0?q.s*Math.min(1,q.l/q.m*2):0;drops.setMatrixAt(i,dm.makeScale(s,s,s).setPosition(q.p))}if(any)drops.instanceMatrix.needsUpdate=true};
+const clk=new THREE.Clock(),tv=new THREE.Vector3(),cv=new THREE.Vector3();let lr=cur.r,ls=sp,tilt=0;
+R.setAnimationLoop(()=>{const dt=Math.min(clk.getDelta(),.033);if(!live())return;const t=clk.elapsedTime,f=1-Math.pow(.93,dt*60);
 let i=0;while(i<KF.length-2&&sp>KF[i+1].p)i++;const a=KF[i],b=KF[i+1],u=ease(Math.min(1,Math.max(0,(sp-a.p)/(b.p-a.p))));
 cv.set(lerp(a.c[0],b.c[0],u),lerp(a.c[1],b.c[1],u),lerp(a.c[2],b.c[2],u));tv.set(0,lerp(a.t[1],b.t[1],u),0);
 if(mob)cv.multiplyScalar(1.15);
-cur.c.lerp(cv,.07);cur.t.lerp(tv,.07);cur.r=lerp(cur.r,lerp(a.r,b.r,u)+(RM?0:Math.sin(t*.4)*.12),.07);
-cur.x=lerp(cur.x,mob?0:lerp(a.x,b.x,u),.07);cam.position.copy(cur.c);cam.lookAt(cur.t);cam.setViewOffset(W,H,cur.x*W,mob?H*.17:0,W,H);B.rotation.y=cur.r;
-const s=lerp(B.scale.x,scale,.08);B.scale.setScalar(s);
-liqM.attenuationColor.lerp(tc,.06);
+cur.c.lerp(cv,f);cur.t.lerp(tv,f);cur.r=lerp(cur.r,lerp(a.r,b.r,u)+(RM?0:Math.sin(t*.4)*.12+mx*.12),f);
+cur.x=lerp(cur.x,mob?0:lerp(a.x,b.x,u),f);cam.position.copy(cur.c);cam.lookAt(cur.t);cam.setViewOffset(W,H,cur.x*W,mob?H*.17:0,W,H);
+const dr=cur.r-lr,ds=clp(sp-ls,.05);lr=cur.r;ls=sp;kick(dr*2.2+ds*7,dr*1.4-ds*4);
+sl.vx+=(-sl.x*70-sl.vx*2.1)*dt;sl.vz+=(-sl.z*95-sl.vz*2.3)*dt;sl.x=clp(sl.x+sl.vx*dt,.24);sl.z=clp(sl.z+sl.vz*dt,.24);
+tilt=lerp(tilt,RM?0:clp(ds*3,.05)+Math.sin(t*.7)*.006,f);
+B.rotation.set(0,cur.r,tilt);
+U.s.value.set(sl.x-Math.tan(tilt),sl.z);U.e.value=RM?0:Math.min(.09,(Math.abs(sl.vx)+Math.abs(sl.vz))*.035);U.t.value=RM?0:t;
+U.a.value=RM?.5:Math.sin(t*.45)*1.5+sp*2;
+const s=lerp(B.scale.x,scale,f);B.scale.setScalar(s);
+U.sg.value.lerp(ts,f*.8);cau.material.uniforms.c.value.lerp(tc,f*.8);
+stepBubs(dt);for(const q of bubs){const k=RM?0:t;q.m.material.uniforms.t.value=k;if(q.st===1)continue;q.g.position.y=q.y+Math.sin(k*.6+q.i*1.9)*.07;q.g.position.x=q.x+Math.cos(k*.4+q.i)*.04+(mob?0:(.2-cur.x)*2.6);q.g.rotation.z=Math.sin(k*.3+q.i)*.3}
+B.updateMatrixWorld(true);U.mw.value.copy(liq.matrixWorld);liq.worldToLocal(U.cam.value.copy(cam.position));
 R.render(S,cam)});
 </script>
 </body>
