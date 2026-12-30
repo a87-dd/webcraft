@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>فيستا كويت | تصميم مقترح من ويب كرافت</title><meta name="description" content="تصميم مقترح لفيستا كويت، متجر مستلزمات حفلات في السالمية.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--f:"Cairo";--bg:#ffd21f;--ink:#1f1450;--ac:#e8265f;--on:#fff;--ln:#1f145055;--fd:#fff;--r:999px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f),"Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.75;overflow-x:hidden}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.bar{background:#0c0e10;color:#e9ecee;text-align:center;font-size:13px;padding:8px 16px;line-height:1.5}
+h1,h2,h3{line-height:1.25;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:0;border-radius:var(--r);background:var(--ac);color:var(--on);font:600 17px var(--f),sans-serif;text-decoration:none;cursor:pointer;transition:filter .2s,transform .15s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+fieldset{border:0;padding:0;min-width:0}
+legend,.lb{display:block;font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.os{display:flex;flex-wrap:wrap;gap:8px}
+.o{position:relative;cursor:pointer}
+.o input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.o span{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--ln);border-radius:var(--r);transition:background .2s,color .2s,border-color .2s}
+.o:hover span{border-color:currentColor}
+.o input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.o input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
+.in{width:100%;min-height:48px;padding:8px 14px;border:1.5px solid var(--ln);border-radius:var(--r);background:var(--fd);color:var(--ink);font:inherit}
+.fg{display:grid;gap:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wa{background:#dfeedd;color:#12301c;border-radius:16px;padding:20px;align-self:start}
+.wa b{display:block;margin-bottom:10px;font-size:15px}
+#m{white-space:pre-wrap;background:#fff;border-radius:14px 2px 14px 14px;padding:14px 16px;font-size:16px;overflow-wrap:anywhere}
+#ok{min-height:1.7em;margin-top:10px;font-size:14px}
+.src{font-size:13px;opacity:.75;padding:20px 0 28px}
+@media(max-width:760px){body{font-size:16px}.two{grid-template-columns:1fr}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.in{border-radius:16px;padding-inline:18px}
+h1,h2,.nm{font-family:Lalezar,Cairo,sans-serif;font-weight:400}
+.hero .w{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding:24px 0 72px}
+.nm{font-size:30px}h1{font-size:clamp(46px,6.6vw,98px);line-height:1.12;margin:14px 0 12px}.ld{font-size:19px;font-weight:600;margin-bottom:24px;max-width:28em}
+.sky{display:block;width:100%;height:auto;background:#52c7ea;border-radius:32px}
+input[type=range]{display:block;width:100%;height:44px;accent-color:var(--ac)}
+.o i{display:flex;gap:3px}.o i u{width:13px;height:16px;border-radius:50%}
+.ord{background:#fff;padding:84px 0}.ord .w{display:grid;grid-template-columns:1.2fr .8fr;gap:56px}h2{font-size:clamp(34px,4.4vw,60px)}
+.vis{background:var(--ink);color:#fff;padding:72px 0 0}.vis dl{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.vis dt{color:#ffd21f;font-weight:700}.vis dd{margin:0;font-size:21px;font-weight:600}
+@media(max-width:860px){.hero .w,.ord .w,.vis dl{grid-template-columns:1fr}.hero .w{gap:26px;padding-bottom:56px}.ord,.vis{padding-top:60px}.ord{padding-bottom:60px}}
+</style></head><body>
+<div class="bar">تصميم مقترح من ويب كرافت لفيستا كويت، وليس الموقع الرسمي</div>
+<main><header class="hero"><div class="w"><div><div class="nm">فيستا كويت</div><h1>اكتب الاسم ونبدأ الحفلة</h1><p class="ld">بالونات ومستلزمات حفلات في السالمية. تستلمها من المحل أو نوصلها لك.</p>
+<div class="fg"><label><span class="lb">اسم صاحب الحفلة</span><input class="in" form="f" name="اسم صاحب الحفلة" value="نورة" maxlength="12" autocomplete="off"></label>
+<fieldset><legend>ألوان البالونات</legend><div class="os"><label class="o"><input form="f" type="radio" name="الألوان" value="مشكّل" checked><span><i><u style="background:#e8265f"></u><u style="background:#ffd21f"></u><u style="background:#fff"></u></i>مشكّل</span></label><label class="o"><input form="f" type="radio" name="الألوان" value="وردي"><span><i><u style="background:#ff9cc0"></u><u style="background:#e8265f"></u></i>وردي</span></label><label class="o"><input form="f" type="radio" name="الألوان" value="أزرق"><span><i><u style="background:#1d4fc4"></u><u style="background:#fff"></u></i>أزرق</span></label></div></fieldset>
+<label><span class="lb">عدد البالونات: <output id="bn"></output></span><input form="f" type="range" name="البالونات" min="6" max="40" step="2" value="24"></label></div></div>
+<svg class="sky" viewBox="0 0 600 600" role="img" aria-label="بالونات ولوحة عليها اسم صاحب الحفلة"><g id="bl"></g><path d="M0 548h600v52H0z" fill="#1f1450"/><path d="M70 392h460v112H70z" fill="#fff"/><path d="M70 392H28l24 56-24 56h42zM530 392h42l-24 56 24 56h-42z" fill="#e8265f"/><text id="nt" x="300" y="474" text-anchor="middle" direction="rtl" font-family="Lalezar,Cairo" font-size="74" fill="#1f1450"></text></svg></div></header>
+<section class="ord" id="order"><div class="w"><form id="f" class="fg" data-open="السلام عليكم، أبي أجهز حفلة."><h2>كمّل طلبك</h2>
+<fieldset><legend>شنو المناسبة؟</legend><div class="os"><label class="o"><input type="radio" name="المناسبة" value="عيد ميلاد" checked><span>عيد ميلاد</span></label><label class="o"><input type="radio" name="المناسبة" value="تخرج"><span>تخرج</span></label><label class="o"><input type="radio" name="المناسبة" value="استقبال مولود"><span>استقبال مولود</span></label></div></fieldset>
+<fieldset><legend>كيف تستلم؟</legend><div class="os"><label class="o"><input type="radio" name="الاستلام" value="من المحل" checked><span>من المحل</span></label><label class="o"><input type="radio" name="الاستلام" value="توصيل"><span>توصيل</span></label></div></fieldset>
+<div class="two"><label><span class="lb">تاريخ الحفلة</span><input class="in" type="date" name="التاريخ"></label><label><span class="lb">المنطقة</span><input class="in" name="المنطقة" autocomplete="off"></label></div><div><button class="btn">أرسل الطلب</button></div></form>
+<div class="wa"><b>الرسالة اللي توصل للمحل</b><div id="m"></div><p id="ok" role="status"></p></div></div></section></main>
+<footer class="vis"><div class="w"><dl><div><dt>المحل</dt><dd>مجمع البستان، السرداب، شارع سالم المبارك، السالمية</dd></div><div><dt>الجوال</dt><dd><span dir="ltr">+965 6077 7344</span></dd></div><div><dt>الدوام</dt><dd>نفتح الساعة 10 الصبح</dd></div></dl><p class="src">البيانات من قوقل ماب. الرسمة والألوان والخيارات توضيحية.</p></div></footer>
+<script>
+const C={'مشكّل':['#e8265f','#ffd21f','#fff','#7b3fe4','#ff8a1f'],'وردي':['#ff9cc0','#e8265f','#fff','#ffc9dc'],'أزرق':['#1d4fc4','#fff','#0d2a78','#ffd21f']};
+window.paint=d=>{const n=+d['البالونات'],c=C[d['الألوان']];document.querySelector('#bn').textContent=n;document.querySelector('#nt').textContent=d['اسم صاحب الحفلة']||'اسمك هنا';let t='',b='';
+for(let i=0;i<n;i++){const a=i*2.39996,r=Math.sqrt((i+.5)/40),x=300+225*r*Math.cos(a),y=196+138*r*Math.sin(a),k=c[i%c.length];
+t+=`<path d="M${x} ${y+40}Q${(x+300)/2+14} 320 ${x<300?200:400} 394" stroke="#fff" stroke-width="1.5" fill="none" opacity=".7"/>`;
+b+=`<path d="M${x-6} ${y+46}l6-9 6 9z" fill="${k}"/><ellipse cx="${x}" cy="${y}" rx="33" ry="40" fill="${k}" stroke="#1f1450" stroke-opacity=".14" stroke-width="2"/><ellipse cx="${x-11}" cy="${y-15}" rx="6" ry="10" fill="#fff" opacity=".6" transform="rotate(24 ${x-11} ${y-15})"/>`}
+document.querySelector('#bl').innerHTML=t+b};
+const f=document.querySelector('#f'),m=document.querySelector('#m'),ok=document.querySelector('#ok');
+function up(){const d={};for(const[k,v]of new FormData(f))if(v)d[k]=d[k]?d[k]+'، '+v:v;
+m.textContent=f.dataset.open+'\n'+Object.entries(d).map(([k,v])=>k+': '+v).join('\n');if(window.paint)paint(d)}
+document.addEventListener('input',()=>{ok.textContent='';up()});
+f.addEventListener('submit',e=>{e.preventDefault();ok.textContent='هذا نموذج عرض، فما انرسل شي. في الموقع الفعلي ينفتح واتساب المحل بهالرسالة.'});
+up();
+
+</script></body></html>
